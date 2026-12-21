@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sat Auto — народный автосалон в Астане: кредит в 11 банках, trade-in, выкуп</title>
+  <meta name="description" content="Народный автосалон Sat Auto в Астане: новые и подержанные авто любых марок, заявка на кредит сразу в 11 банков, trade-in, выкуп и продажа вашей машины. пр. Мангилик Ел, 37.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0b12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sat Auto — дорога открыта каждому">
+  <meta property="og:description" content="Новые и с пробегом, любые марки. Одна заявка на кредит — сразу в 11 банков, оформление за день. Астана, пр. Мангилик Ел, 37.">
+  <meta property="og:url" content="https://forsakenflame.github.io/sat-auto-demo/">
+  <meta property="og:image" content="https://forsakenflame.github.io/sat-auto-demo/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="gate.js?v=1"></script>
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#catalog" data-i18n="skip">Перейти к каталогу</a>
+
+  <!-- Общие рисунки: силуэты кузовов и колесо -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="silShade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+        <stop offset=".42" stop-color="#fff" stop-opacity=".06"/>
+        <stop offset=".5" stop-color="#000" stop-opacity=".12"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".6"/>
+      </linearGradient>
+      <!-- cars:start — машины каталога и фильтра, собирает sat-auto-tools/cars_gen.py (правки — там) -->
+      <linearGradient id="cShadeV" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".16" stop-color="#fff" stop-opacity=".16"/>
+        <stop offset=".38" stop-color="#fff" stop-opacity=".02"/><stop offset=".47" stop-color="#000" stop-opacity=".1"/>
+        <stop offset=".53" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity=".04"/>
+        <stop offset=".8" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".62"/>
+      </linearGradient>
+      <linearGradient id="cShadeH" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#000" stop-opacity=".34"/><stop offset=".1" stop-color="#000" stop-opacity="0"/>
+        <stop offset=".42" stop-color="#fff" stop-opacity=".07"/><stop offset=".9" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".4"/>
+      </linearGradient>
+      <linearGradient id="cGlass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a5b6e"/><stop offset=".45" stop-color="#18212b"/><stop offset="1" stop-color="#080b0f"/>
+      </linearGradient>
+      <linearGradient id="cHead" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#cfe3f7"/><stop offset="1" stop-color="#6f8296"/>
+      </linearGradient>
+      <linearGradient id="cTail" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#6d0f18"/><stop offset=".5" stop-color="#e3313f"/><stop offset="1" stop-color="#ff6b6b"/>
+      </linearGradient>
+      <linearGradient id="cSpoke" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f1f4f7"/><stop offset=".55" stop-color="#a9b3bd"/><stop offset="1" stop-color="#5d6772"/>
+      </linearGradient>
+      <radialGradient id="cTire"><stop offset=".64" stop-color="#000"/><stop offset=".7" stop-color="#2c3238"/><stop offset=".84" stop-color="#121519"/><stop offset="1" stop-color="#050607"/></radialGradient>
+      <radialGradient id="cShadow"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset=".6" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="tLamp"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#cfe6ff" stop-opacity=".9"/><stop offset="1" stop-color="#6fb2ff" stop-opacity="0"/></radialGradient>
+      <symbol id="cw" viewBox="-30 -30 60 60">
+        <circle r="29.4" fill="url(#cTire)"/>
+        <path d="M-24.11 -11.24A26.6 26.6 0 0 1 24.11 -11.24" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.2"/>
+        <circle r="20.2" fill="#0d1014"/>
+        <circle r="16.4" fill="#4b535d"/><circle r="12.6" fill="none" stroke="#2c323a" stroke-width="2.4" stroke-dasharray="1.2 1.6"/>
+        <path d="M-16.42 -4.40A17 17 0 0 1 -7.18 -15.41L-4.86 -10.42A11.5 11.5 0 0 0 -11.11 -2.98Z" fill="#b8323c"/>
+        <path d="M0.57 -5.65L-0.38 -18.75L-5.12 -18.04L-2.20 -5.23Z M2.20 -5.23L5.12 -18.04L0.38 -18.75L-0.57 -5.65Z M5.55 -1.20L17.72 -6.15L15.57 -10.45L4.30 -3.71Z M5.66 0.47L18.74 -0.70L17.95 -5.44L5.19 -2.29Z M2.86 4.90L11.33 14.95L14.75 11.58L4.85 2.94Z M1.30 5.53L6.46 17.61L10.72 15.39L3.78 4.23Z M-3.78 4.23L-10.72 15.39L-6.46 17.61L-1.30 5.53Z M-4.85 2.94L-14.75 11.58L-11.33 14.95L-2.86 4.90Z M-5.19 -2.29L-17.95 -5.44L-18.74 -0.70L-5.66 0.47Z M-4.30 -3.71L-15.57 -10.45L-17.72 -6.15L-5.55 -1.20Z" fill="url(#cSpoke)"/>
+        <circle r="19.6" fill="none" stroke="url(#cSpoke)" stroke-width="1.6"/>
+        <circle r="20.6" fill="none" stroke="#000" stroke-opacity=".6" stroke-width=".6"/>
+        <circle r="4.4" fill="url(#cSpoke)"/><circle r="4.4" fill="none" stroke="#1b2026" stroke-width=".6"/><circle cx="1.53" cy="-2.10" r=".55" fill="#2a3038"/><circle cx="2.47" cy="0.80" r=".55" fill="#2a3038"/><circle cx="0.00" cy="2.60" r=".55" fill="#2a3038"/><circle cx="-2.47" cy="0.80" r=".55" fill="#2a3038"/><circle cx="-1.53" cy="-2.10" r=".55" fill="#2a3038"/>
+      </symbol>
+      <symbol id="car-sedan" viewBox="0 0 400 160" overflow="visible"><ellipse cx="200" cy="155" rx="194" ry="7" fill="url(#cShadow)"/><ellipse cx="88" cy="155.4" rx="33" ry="3.2" fill="#000" opacity=".7"/><ellipse cx="306" cy="155.4" rx="33" ry="3.2" fill="#000" opacity=".7"/><circle cx="88" cy="127" r="34" fill="#06080b"/><circle cx="306" cy="127" r="34" fill="#06080b"/><path d="M22 138C16 136 13 130 13 122L14 112C14 106 17 103 24 101L60 95C80 92 104 90 128 88C146 76 164 64 186 60C210 56 244 55 266 58C290 62 312 74 334 85L368 89C378 90 384 95 385 102L387 120C387 130 384 136 378 138H338A34 34 0 0 0 274 138H120A34 34 0 0 0 56 138Z" fill="var(--car, #9aa6b4)"/><path d="M22 138C16 136 13 130 13 122L14 112C14 106 17 103 24 101L60 95C80 92 104 90 128 88C146 76 164 64 186 60C210 56 244 55 266 58C290 62 312 74 334 85L368 89C378 90 384 95 385 102L387 120C387 130 384 136 378 138H338A34 34 0 0 0 274 138H120A34 34 0 0 0 56 138Z" fill="url(#cShadeV)"/><path d="M22 138C16 136 13 130 13 122L14 112C14 106 17 103 24 101L60 95C80 92 104 90 128 88C146 76 164 64 186 60C210 56 244 55 266 58C290 62 312 74 334 85L368 89C378 90 384 95 385 102L387 120C387 130 384 136 378 138H338A34 34 0 0 0 274 138H120A34 34 0 0 0 56 138Z" fill="url(#cShadeH)"/><path d="M26 104C120 98 262 96 382 100" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="M26 104C120 98 262 96 382 100" transform="translate(0 2)" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/><path d="M120 133H274V138H120Z" fill="#0c0f13" opacity=".85"/><path d="M141 89C155 77 171 68 190 64.5C214 61 242 60.5 262 62.5C281 65.5 300 75 317 86.6Z" fill="url(#cGlass)"/><path d="M221 61.6 219 88" stroke="#0b0e12" stroke-width="5.5"/><path d="M293 70 296 86.8" stroke="var(--car)" stroke-width="4"/><path d="M141 89C155 77 171 68 190 64.5C214 61 242 60.5 262 62.5C281 65.5 300 75 317 86.6" fill="none" stroke="#d7dee6" stroke-opacity=".55" stroke-width="1.1"/><path d="M130 90.5 333 87.4" stroke="#d7dee6" stroke-opacity=".5" stroke-width="1"/><path d="M150 80C164 68 178 62 196 59C222 56 248 56 268 59C288 63 306 72 326 82" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/><path d="M268 57.6 276 54.6 280 58.4" fill="#1a1f25"/><circle cx="331" cy="100" r="4.6" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1"/><path d="M133 92C132 104 128 116 122 126" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M221 89V136" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M296 88C294 100 288 112 279 122" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><rect x="180" y="97.5" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="180" y="96.9" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><rect x="262" y="96" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="262" y="95.4" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><path d="M150 89C147 83 151 79.5 159 80.5L164 89Z" fill="var(--car, #9aa6b4)"/><path d="M150 89C147 83 151 79.5 159 80.5L164 89Z" fill="#000" opacity=".3"/><path d="M15 106C24 101 40 98 59 96.5L56 103C41 104.5 27 106.5 16 110.5Z" fill="url(#cHead)"/><path d="M17 106.2C28 101.8 42 99.4 58 98" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M371 90.5C378 91.5 383.5 95 385 101.5L364 100.6C362.5 96.5 365 92 371 90.5Z" fill="url(#cTail)"/><path d="M14 124C22 124 34 125 45 127.5L43 134C33 134 23 133 16 131Z" fill="#090c10"/><path d="M14 124C22 124 34 125 45 127.5L43 134C33 134 23 133 16 131Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".8"/><rect x="23" y="127.6" width="10" height="2.8" rx="1.4" fill="#e9f3ff" opacity=".85"/><use href="#cw" x="59" y="98" width="58" height="58"/><use href="#cw" x="277" y="98" width="58" height="58"/></symbol>
+      <symbol id="car-suv" viewBox="0 0 400 160" overflow="visible"><ellipse cx="200" cy="155" rx="194" ry="7" fill="url(#cShadow)"/><ellipse cx="92" cy="155.4" rx="35" ry="3.2" fill="#000" opacity=".7"/><ellipse cx="306" cy="155.4" rx="35" ry="3.2" fill="#000" opacity=".7"/><g transform="translate(0 -7)"><circle cx="92" cy="125" r="36" fill="#06080b"/><circle cx="306" cy="125" r="36" fill="#06080b"/><path d="M20 134C14 132 11 126 11 118L12 104C12 97 16 93 24 91L64 84C86 80 104 78 124 76C140 62 156 50 176 44C190 41 210 40 236 40L320 41C338 41 352 44 362 52C370 60 377 70 382 80L386 96C388 102 389 108 389 114V124C389 130 386 134 380 134H341A36 36 0 0 0 271 134H127A36 36 0 0 0 57 134Z" fill="var(--car, #9aa6b4)"/><path d="M20 134C14 132 11 126 11 118L12 104C12 97 16 93 24 91L64 84C86 80 104 78 124 76C140 62 156 50 176 44C190 41 210 40 236 40L320 41C338 41 352 44 362 52C370 60 377 70 382 80L386 96C388 102 389 108 389 114V124C389 130 386 134 380 134H341A36 36 0 0 0 271 134H127A36 36 0 0 0 57 134Z" fill="url(#cShadeV)"/><path d="M20 134C14 132 11 126 11 118L12 104C12 97 16 93 24 91L64 84C86 80 104 78 124 76C140 62 156 50 176 44C190 41 210 40 236 40L320 41C338 41 352 44 362 52C370 60 377 70 382 80L386 96C388 102 389 108 389 114V124C389 130 386 134 380 134H341A36 36 0 0 0 271 134H127A36 36 0 0 0 57 134Z" fill="url(#cShadeH)"/><path d="M24 96C120 90 262 88 386 93" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="M24 96C120 90 262 88 386 93" transform="translate(0 2)" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/><path d="M127 127H271V138H127Z" fill="#0c0f13" opacity=".85"/><path d="M136 77C150 64 163 54 180 48.5C194 46 214 45.5 238 45.5L316 46C332 46.5 344 49 352 55C358 61 362 68 365 75Z" fill="url(#cGlass)"/><path d="M228 45.6 227 77" stroke="#0b0e12" stroke-width="6"/><path d="M304 46 306 76" stroke="var(--car)" stroke-width="7"/><path d="M136 77C150 64 163 54 180 48.5C194 46 214 45.5 238 45.5L316 46C332 46.5 344 49 352 55C358 61 362 68 365 75" fill="none" stroke="#d7dee6" stroke-opacity=".55" stroke-width="1.1"/><path d="M126 78.5 368 76.6" stroke="#d7dee6" stroke-opacity=".5" stroke-width="1"/><path d="M146 66C158 55 170 48 186 44.5C204 42.6 226 42.4 250 42.4L318 43C334 43.6 346 47 354 53" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/><path d="M184 38.6C204 36 300 35.6 340 37.8" fill="none" stroke="#14181d" stroke-width="3" stroke-linecap="round"/><path d="M190 39.6V41.4M330 38.6V40.8" stroke="#14181d" stroke-width="3"/><path d="M55 134A37.5 37.5 0 0 1 129 134M269 134A37.5 37.5 0 0 1 343 134" fill="none" stroke="#12161b" stroke-width="7"/><path d="M127 129H271V134H127Z" fill="#12161b"/><path d="M128 80C127 96 124 108 120 118" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M227 77V132" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M306 76C305 92 301 106 294 116" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><rect x="180" y="86" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="180" y="85.4" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><rect x="266" y="85" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="266" y="84.4" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><path d="M146 78C143 71 147 67.5 156 68.5L161 78Z" fill="var(--car, #9aa6b4)"/><path d="M146 78C143 71 147 67.5 156 68.5L161 78Z" fill="#000" opacity=".3"/><path d="M14 98C26 93 44 89 63 87L61 93C45 95 29 97 15 101Z" fill="url(#cHead)"/><path d="M15 98.4C28 93.6 44 90.2 62 88.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M371 60C377.5 68 382.5 78 385.5 90L378.5 91.5C375.5 80 371.5 70 366 62.6Z" fill="url(#cTail)"/><path d="M12 116C22 116 36 117 48 119.5L46 128C34 128 22 127 15 125Z" fill="#090c10"/><path d="M12 116C22 116 36 117 48 119.5L46 128C34 128 22 127 15 125Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".8"/><rect x="25" y="120.6" width="10" height="2.8" rx="1.4" fill="#e9f3ff" opacity=".85"/></g><use href="#cw" x="61" y="94" width="62" height="62"/><use href="#cw" x="275" y="94" width="62" height="62"/></symbol>
+      <symbol id="car-hatch" viewBox="0 0 400 160" overflow="visible"><ellipse cx="200" cy="155" rx="194" ry="7" fill="url(#cShadow)"/><ellipse cx="91" cy="155.4" rx="32" ry="3.2" fill="#000" opacity=".7"/><ellipse cx="300" cy="155.4" rx="32" ry="3.2" fill="#000" opacity=".7"/><circle cx="91" cy="128" r="33" fill="#06080b"/><circle cx="300" cy="128" r="33" fill="#06080b"/><path d="M26 138C20 136 17 130 17 122L18 112C18 106 21 103 28 101L62 95C84 92 106 90 126 88C142 74 158 62 180 57C200 54 236 53 268 54C288 55 302 58 312 64C322 72 330 84 336 96L344 100C350 103 352 108 352 114V128C352 134 349 138 343 138H333A33 33 0 0 0 267 138H124A33 33 0 0 0 58 138Z" fill="var(--car, #9aa6b4)"/><path d="M26 138C20 136 17 130 17 122L18 112C18 106 21 103 28 101L62 95C84 92 106 90 126 88C142 74 158 62 180 57C200 54 236 53 268 54C288 55 302 58 312 64C322 72 330 84 336 96L344 100C350 103 352 108 352 114V128C352 134 349 138 343 138H333A33 33 0 0 0 267 138H124A33 33 0 0 0 58 138Z" fill="url(#cShadeV)"/><path d="M26 138C20 136 17 130 17 122L18 112C18 106 21 103 28 101L62 95C84 92 106 90 126 88C142 74 158 62 180 57C200 54 236 53 268 54C288 55 302 58 312 64C322 72 330 84 336 96L344 100C350 103 352 108 352 114V128C352 134 349 138 343 138H333A33 33 0 0 0 267 138H124A33 33 0 0 0 58 138Z" fill="url(#cShadeH)"/><path d="M30 104C120 98 262 97 348 101" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="M30 104C120 98 262 97 348 101" transform="translate(0 2)" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/><path d="M124 133H267V138H124Z" fill="#0c0f13" opacity=".85"/><path d="M139 89C153 77 167 67 185 62C205 59 236 58 266 59C282 60 294 63 302 68C310 75 316 82 320 89Z" fill="url(#cGlass)"/><path d="M224 59.4 223 89" stroke="#0b0e12" stroke-width="5.5"/><path d="M286 60.6 290 89" stroke="var(--car)" stroke-width="9"/><path d="M139 89C153 77 167 67 185 62C205 59 236 58 266 59C282 60 294 63 302 68C310 75 316 82 320 89" fill="none" stroke="#d7dee6" stroke-opacity=".55" stroke-width="1.1"/><path d="M128 90.5 328 89.6" stroke="#d7dee6" stroke-opacity=".5" stroke-width="1"/><path d="M150 78C162 68 174 61 190 58C210 55.4 240 55 268 56C286 57 298 60 306 65" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/><path d="M300 64.6C308 65.4 314 67 318 69.4" stroke="#1a1f25" stroke-width="2.4" stroke-linecap="round"/><path d="M131 92C130 104 127 116 121 126" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M223 89V136" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M290 89C288 101 283 111 276 120" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><rect x="178" y="97.5" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="178" y="96.9" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><rect x="258" y="97" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="258" y="96.4" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><path d="M148 89C145 83 149 79.5 157 80.5L162 89Z" fill="var(--car, #9aa6b4)"/><path d="M148 89C145 83 149 79.5 157 80.5L162 89Z" fill="#000" opacity=".3"/><path d="M19 106C28 101 44 98 62 96.5L59 103C44 104.5 31 106.5 20 110.5Z" fill="url(#cHead)"/><path d="M21 106.2C32 101.8 46 99.4 61 98" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M333 92C339 96 345 99 350 103L348 110C342 107 335 103 330 99Z" fill="url(#cTail)"/><path d="M18 124C26 124 38 125 49 127.5L47 134C37 134 27 133 20 131Z" fill="#090c10"/><path d="M18 124C26 124 38 125 49 127.5L47 134C37 134 27 133 20 131Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".8"/><rect x="27" y="127.6" width="10" height="2.8" rx="1.4" fill="#e9f3ff" opacity=".85"/><use href="#cw" x="63" y="100" width="56" height="56"/><use href="#cw" x="272" y="100" width="56" height="56"/></symbol>
+      <symbol id="car-van" viewBox="0 0 400 160" overflow="visible"><ellipse cx="200" cy="155" rx="194" ry="7" fill="url(#cShadow)"/><ellipse cx="88" cy="155.4" rx="33" ry="3.2" fill="#000" opacity=".7"/><ellipse cx="316" cy="155.4" rx="33" ry="3.2" fill="#000" opacity=".7"/><circle cx="88" cy="127" r="34" fill="#06080b"/><circle cx="316" cy="127" r="34" fill="#06080b"/><path d="M20 138C14 136 12 130 12 122L13 110C13 103 17 99 25 97L54 92C66 90 78 88 90 87C104 68 120 52 140 44C152 39 168 38 186 38L360 38C374 38 382 42 385 52L388 70V124C388 132 385 138 378 138H350A34 34 0 0 0 282 138H122A34 34 0 0 0 54 138Z" fill="var(--car, #9aa6b4)"/><path d="M20 138C14 136 12 130 12 122L13 110C13 103 17 99 25 97L54 92C66 90 78 88 90 87C104 68 120 52 140 44C152 39 168 38 186 38L360 38C374 38 382 42 385 52L388 70V124C388 132 385 138 378 138H350A34 34 0 0 0 282 138H122A34 34 0 0 0 54 138Z" fill="url(#cShadeV)"/><path d="M20 138C14 136 12 130 12 122L13 110C13 103 17 99 25 97L54 92C66 90 78 88 90 87C104 68 120 52 140 44C152 39 168 38 186 38L360 38C374 38 382 42 385 52L388 70V124C388 132 385 138 378 138H350A34 34 0 0 0 282 138H122A34 34 0 0 0 54 138Z" fill="url(#cShadeH)"/><path d="M24 100C120 95 262 94 386 96" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/><path d="M24 100C120 95 262 94 386 96" transform="translate(0 2)" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.4"/><path d="M122 133H282V138H122Z" fill="#0c0f13" opacity=".85"/><path d="M100 86C112 70 126 57 144 50C156 46 170 45 188 45L356 45C366 45 372 48 374 55L376 84Z" fill="url(#cGlass)"/><path d="M190 45 189 86" stroke="#0b0e12" stroke-width="6"/><path d="M276 45 276 85" stroke="#0b0e12" stroke-width="5"/><path d="M338 45 340 84.6" stroke="var(--car)" stroke-width="6"/><path d="M100 86C112 70 126 57 144 50C156 46 170 45 188 45L356 45C366 45 372 48 374 55L376 84" fill="none" stroke="#d7dee6" stroke-opacity=".55" stroke-width="1.1"/><path d="M96 88.4 378 86" stroke="#d7dee6" stroke-opacity=".5" stroke-width="1"/><path d="M112 72C124 60 136 52 150 47.4C162 43.6 174 42.6 190 42.4L356 42.2C368 42.4 376 45 380 52" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/><path d="M104 90C103 104 100 116 94 126" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M189 86V136" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M276 86V131" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><path d="M200 100H272" fill="none" stroke="#000" stroke-opacity=".38" stroke-width="1"/><rect x="160" y="96" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="160" y="95.4" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><rect x="262" y="95" width="15" height="3.4" rx="1.7" fill="#000" fill-opacity=".35"/><rect x="262" y="94.4" width="15" height="1.4" rx=".7" fill="#fff" fill-opacity=".35"/><path d="M112 87C109 80 113 76.5 121 77.5L126 87Z" fill="var(--car, #9aa6b4)"/><path d="M112 87C109 80 113 76.5 121 77.5L126 87Z" fill="#000" opacity=".3"/><path d="M15 104C24 99 38 96 54 94.5L51 101C38 102.5 26 104.5 16 108.5Z" fill="url(#cHead)"/><path d="M17 104.2C26 99.8 38 97.4 53 96" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/><path d="M380 52L386.4 54L388 98L381.6 97Z" fill="url(#cTail)"/><path d="M14 122C22 122 34 123 45 125.5L43 133C33 133 23 132 16 130Z" fill="#090c10"/><path d="M14 122C22 122 34 123 45 125.5L43 133C33 133 23 132 16 130Z" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width=".8"/><rect x="23" y="125.6" width="10" height="2.8" rx="1.4" fill="#e9f3ff" opacity=".85"/><use href="#cw" x="59" y="98" width="58" height="58"/><use href="#cw" x="287" y="98" width="58" height="58"/></symbol>
+      <!-- cars:end -->
+    </defs>
+  </svg>
+
+  <header class="header" id="header">
+    <div class="header__in">
+      <a class="logo" href="#top" aria-label="Sat Auto — наверх" data-i18n-aria="logoAria">
+        <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#08080c"/><circle cx="50" cy="50" r="46" fill="none" stroke="#e42b38" stroke-opacity=".55" stroke-width="2"/><path d="M14 55C24 44 38 37 54 36.5C68 36 79 40.5 87 48C77 44.6 66 43.4 55 44.4C41 45.6 27 50 14 55Z" fill="#e42b38"/><path d="M30 50.6C42 46.4 55 45.4 67 46.6C60 47.6 52 49.6 45 52.6Z" fill="#08080c"/><path d="M20 63.5H72" stroke="#e42b38" stroke-width="3.4" stroke-linecap="round"/><path d="M60 69.5H82" stroke="#fff" stroke-opacity=".85" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <span class="logo__word"><b class="logo__sat">SAT</b>AUTO</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Разделы" data-i18n-aria="navAria">
+        <a href="#catalog" data-i18n="navCatalog">Каталог</a>
+        <a href="#credit" data-i18n="navCredit">Кредит</a>
+        <a href="#approve" data-i18n="navApprove">Одобрение</a>
+        <a href="#sell" data-i18n="navSell">Продать авто</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+      </nav>
+      <div class="header__end">
+        <div class="lang" role="group" aria-label="Язык / Тіл">
+          <button type="button" class="lang__btn" data-lang="kk">KZ</button>
+          <button type="button" class="lang__btn" data-lang="ru">RU</button>
+        </div>
+        <a class="btn btn--small btn--ghost wa-link header__wa" href="#" target="_blank" rel="noopener" data-wa="general">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.03 15.02A8.6 8.6 0 1 1 8.37 19.59L3.7 20.2Z"/><path transform="translate(7.6 7.4) scale(.37)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="write">Написать</span>
+        </a>
+        <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню" data-i18n-aria="menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ========== Первый экран ========== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__light" aria-hidden="true"></div>
+      <div class="hero__grain" aria-hidden="true"></div>
+      <div class="hero__text">
+        <p class="hero__place" data-i18n="heroPlace">Народный автосалон · Астана, Мангилик&nbsp;Ел,&nbsp;37</p>
+        <h1 class="hero__title" id="heroTitle" data-i18n-html="heroTitle">Дорога открыта <em>каждому</em></h1>
+        <p class="hero__lead" data-i18n="heroLead">Новые и&nbsp;с&nbsp;пробегом, любые марки&nbsp;— от&nbsp;Changan и&nbsp;Haval до&nbsp;Toyota и&nbsp;Zeekr. Одна заявка на&nbsp;кредит уходит сразу в&nbsp;11&nbsp;банков, оформление&nbsp;— за&nbsp;один день.</p>
+        <div class="hero__btns">
+          <a class="btn btn--accent" href="#catalog" data-i18n="ctaPick">Выбрать авто</a>
+          <a class="btn btn--ghost" href="#credit" data-i18n="ctaCalc">Рассчитать платёж</a>
+        </div>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="stage__floor"></div>
+        <div class="stage__road"><div class="stage__dash"></div></div>
+        <svg class="stage__swoosh" viewBox="0 0 400 60"><path d="M8 52C70 24 150 9 232 8C300 7 356 17 394 36C340 25 286 20 232 21C160 22 82 36 8 52Z"/></svg>
+        <div class="stage__car" id="heroCar">
+          <div class="stage__go" id="heroGo">
+          <div class="stage__shadow"></div>
+          <svg class="hcar" viewBox="0 0 420 170">
+            <defs>
+              <symbol id="sTire" viewBox="-30 -30 60 60">
+                <circle r="29" fill="#07090c"/>
+                <circle r="27.8" fill="none" stroke="#20262e" stroke-width="1.4"/>
+                <path d="M-24.71 -9.00A26.3 26.3 0 0 1 24.71 -9.00" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
+                <circle r="22" fill="#12161b"/>
+                <circle r="18" fill="#4b535d"/>
+                <circle r="15.6" fill="none" stroke="#2b3138" stroke-width="2.2" stroke-dasharray="1.1 2.4"/>
+                <circle r="18" fill="none" stroke="#6b747f" stroke-width=".6"/>
+                <circle r="13" fill="none" stroke="#262c34" stroke-width="4"/>
+              </symbol>
+              <symbol id="sSpokes" viewBox="-30 -30 60 60">
+                <path d="M0.51 -6.12L-0.43 -20.92L-5.00 -20.32L-2.07 -5.78Z M2.07 -5.78L5.00 -20.32L0.43 -20.92L-0.51 -6.12Z M5.98 -1.41L19.76 -6.88L17.78 -11.03L4.86 -3.76Z M6.14 0.18L20.87 -1.53L20.03 -6.05L5.66 -2.37Z M3.19 5.25L12.65 16.67L15.99 13.50L5.07 3.46Z M1.72 5.89L7.90 19.38L11.95 17.18L4.01 4.65Z M-4.01 4.65L-11.95 17.18L-7.90 19.38L-1.72 5.89Z M-5.07 3.46L-15.99 13.50L-12.65 16.67L-3.19 5.25Z M-5.66 -2.37L-20.03 -6.05L-20.87 -1.53L-6.14 0.18Z M-4.86 -3.76L-17.78 -11.03L-19.76 -6.88L-5.98 -1.41Z" fill="#c2cbd5" stroke="#4d5661" stroke-width=".5" stroke-linejoin="round"/>
+                <path d="M-0.91 -6.94L-2.56 -19.43 M0.91 -6.94L2.56 -19.43 M6.32 -3.01L17.69 -8.44 M6.88 -1.28L19.27 -3.57 M4.82 5.08L13.49 14.22 M3.34 6.15L9.35 17.22 M-3.34 6.15L-9.35 17.22 M-4.82 5.08L-13.49 14.22 M-6.88 -1.28L-19.27 -3.57 M-6.32 -3.01L-17.69 -8.44" stroke="#f1f4f7" stroke-opacity=".7" stroke-width=".6" stroke-linecap="round"/>
+                <circle r="21.4" fill="none" stroke="#d9e0e8" stroke-width="1.7"/>
+                <circle r="20.3" fill="none" stroke="#3a424b" stroke-width=".6"/>
+                <circle r="5.4" fill="#9aa5b1" stroke="#2a3038" stroke-width=".7"/>
+                <circle r="2.5" fill="#2a3038"/><circle cx="2.29" cy="-3.16" r=".75" fill="#e3e8ee"/><circle cx="3.71" cy="1.21" r=".75" fill="#e3e8ee"/><circle cx="0.00" cy="3.90" r=".75" fill="#e3e8ee"/><circle cx="-3.71" cy="1.21" r=".75" fill="#e3e8ee"/><circle cx="-2.29" cy="-3.16" r=".75" fill="#e3e8ee"/>
+              </symbol>
+              <linearGradient id="hBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffc2c6"/>
+                <stop offset=".22" stop-color="#f43a46"/>
+                <stop offset=".55" stop-color="#c8111f"/>
+                <stop offset=".82" stop-color="#5e0610"/>
+                <stop offset="1" stop-color="#1c0206"/>
+              </linearGradient>
+              <linearGradient id="hGlass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3b4f68"/>
+                <stop offset=".45" stop-color="#0c1118"/>
+                <stop offset="1" stop-color="#1b2a3d"/>
+              </linearGradient>
+              <linearGradient id="hKnife" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".6" stop-color="#ffd6d9" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+              </linearGradient>
+              <radialGradient id="hHaunch" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#ff9aa2" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#ff9aa2" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hShine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="hLamp">
+                <stop offset="0" stop-color="#fff"/>
+                <stop offset=".4" stop-color="#cfe6ff"/>
+                <stop offset="1" stop-color="#7fb8ff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hHood" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="hWheelLight" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+                <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".42"/>
+              </linearGradient>
+              <linearGradient id="hFloor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffb0b6" stop-opacity="0"/>
+                <stop offset="1" stop-color="#ffb0b6" stop-opacity=".22"/>
+              </linearGradient>
+              <filter id="hGlow" x="-40%" y="-300%" width="180%" height="700%"><feGaussianBlur stdDeviation="2.4"/></filter>
+              <clipPath id="hClip"><path id="hBodyPath" d="M14 132C11 128 10 122 11 117C12 111 16 106 24 102C36 90 68 78.2 111.4 78.7C112.6 78.6 113.4 78.8 114 79C138 66 158 55 182 50C200 47 232 47 250 48.5C280 52 310 58 334 62L372 64L398 60C402 59.6 404 61.5 403.4 64.5L401 74C404 86 406 100 406 116C406 126 404 132 400 136H369.6A37 37 0 0 0 298.4 136H122A35 35 0 0 0 54 136H20C17 136 15 134.4 14 132Z"/></clipPath>
+            </defs>
+            <ellipse class="hcar__shadow" cx="210" cy="160" rx="202" ry="8" fill="#000" opacity=".7"/>
+            <circle cx="88" cy="128" r="34.5" fill="#06080a"/><circle cx="334" cy="126" r="36.5" fill="#06080a"/>
+            <use href="#hBodyPath" fill="url(#hBody)"/>
+            <g clip-path="url(#hClip)">
+              <!-- блики: «плечо» над задним колесом и острая грань от переднего колеса к воздухозаборнику -->
+              <ellipse cx="318" cy="76" rx="52" ry="10" fill="url(#hHaunch)"/>
+              <path d="M126 123C170 115 220 106 262 101.5L263 104C221 109.5 172 118 128 126Z" fill="url(#hKnife)"/>
+              <path d="M26 103.2C38 91.6 68 79.6 113 79.9C86 83.6 52 95.4 29 107.4Z" fill="url(#hHood)"/>
+              <path d="M34 99C50 89.4 76 82.6 114 82.4" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M36 101.6C54 92.6 80 86 116 85.4" fill="none" stroke="#4a0710" stroke-opacity=".35" stroke-width="1"/>
+              <ellipse cx="90" cy="93" rx="36" ry="7.5" transform="rotate(-11 90 93)" fill="url(#hHaunch)"/>
+              <path d="M62 100C80 93.5 98 88.6 118 86.6" fill="none" stroke="#ffd0d4" stroke-opacity=".32" stroke-width="1"/>
+              <path d="M25.5 101.6C37.5 90 68 78.6 112 79" fill="none" stroke="#ffe3e5" stroke-opacity=".8" stroke-width="1.1"/>
+              <path d="M300 92C322 85.6 352 81.6 386 81" fill="none" stroke="#ffd0d4" stroke-opacity=".3" stroke-width="1"/>
+              <path d="M140 112C170 108 200 104.6 214 103.4" fill="none" stroke="#4a0710" stroke-opacity=".3" stroke-width="1"/>
+              <path d="M184 49.4C204 46.9 232 46.9 250 48.2" fill="none" stroke="#ffd0d4" stroke-opacity=".55" stroke-width="1"/>
+              <path d="M128 134.4H294" stroke="#ff6b75" stroke-opacity=".3" stroke-width=".8"/>
+              <path d="M16 117C120 111 262 105 406 101" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="9"/>
+              <rect x="0" y="118" width="420" height="22" fill="url(#hFloor)"/>
+            </g>
+            <path d="M54 131A34.5 34.5 0 0 1 122 131" fill="none" stroke="#ff8a93" stroke-opacity=".45" stroke-width="1.2"/>
+            <path d="M298 131A36.5 36.5 0 0 1 370 131" fill="none" stroke="#ff8a93" stroke-opacity=".45" stroke-width="1.2"/>
+            <!-- стёкла: сильно заваленное лобовое, короткая крыша -->
+            <path d="M115 80.5C138 68 158 57.5 181 52.6C200 50 228 50 246 51.5L266 66.5C232 70 192 74.5 158 79.8L140 81.6C130 82 121 81.8 115 80.5Z" fill="url(#hGlass)"/>
+            <path d="M205.5 64V58.6C205.5 55.4 208 53.6 211.6 53.6S217.6 55.4 217.6 58.6V64.6Z" fill="#1c242e"/>
+            <path d="M207 56.4C208.6 55 211 54.6 213.4 55" stroke="#3a4757" stroke-width=".8" fill="none"/>
+            <ellipse cx="168" cy="69" rx="2.4" ry="7" transform="rotate(-24 168 69)" fill="none" stroke="#1f2833" stroke-width="2"/>
+            <path d="M196 54.4C214 53 230 53 242 53.8" stroke="#fff" stroke-opacity=".1" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M140 81.8C182 76.2 226 70.8 266.5 66.6" fill="none" stroke="#0b0d11" stroke-width="1.8"/>
+            <path d="M140 83.2C182 77.6 226 72.2 266.5 68" fill="none" stroke="#ffc4c9" stroke-opacity=".45" stroke-width=".7"/>
+            <path d="M234 51 249 69" stroke="#8c0a15" stroke-width="4.5"/>
+            <path d="M128 76C146 66 162 59 180 55" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- чёрная полоса крышки мотора до спойлера -->
+            <path d="M252 50.5C282 53.5 310 59.5 336 63.3L371 65.4" fill="none" stroke="#0c0f13" stroke-width="3"/>
+            <path d="M373 64.6 399 60.8" stroke="#4a0710" stroke-width="1.4"/>
+            <!-- зеркало -->
+            <path d="M141 81C142 76 148 73.5 155 74.5L157.5 81Z" fill="#c8111f"/>
+            <path d="M141.5 80.5 157 80.5" stroke="#2e0409" stroke-width="1.2"/>
+            <path d="M149.5 81.2v2.6" stroke="#2e0409" stroke-width="1.6"/>
+            <path d="M143 77.4C145.4 75.5 149.4 74.8 153.8 75.4" fill="none" stroke="#ff9aa2" stroke-opacity=".7" stroke-width=".8"/>
+            <!-- ручка двери под воздухозаборником, боковые габариты -->
+            <path d="M193 95.6h13" stroke="#2e0409" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M193 94.6h13" stroke="#ffb8be" stroke-opacity=".35" stroke-width=".7" stroke-linecap="round"/>
+            <path d="M45 115.6h6" stroke="#ffad33" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M389 109.5h7" stroke="#c4101d" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- стекло над мотором с рёбрами -->
+            <path d="M268 58.4C290 60.8 310 64 330 66.8L329 70.6C309 68.2 289 65.4 266.5 62.6Z" fill="#11161c"/>
+            <path d="M276 60.2 275 64.4M286 61.4 285 65.6M296 62.7 295 66.9M306 64 305 68.2M316 65.3 315 69.4" stroke="#39414b" stroke-width="1"/>
+            <!-- дверь, лючок -->
+            <path d="M132 83 135 132" stroke="#2e0409" stroke-width="1.2" stroke-opacity=".7"/>
+            <path d="M248.6 70C246.6 76 245.4 82 245.2 88.4" fill="none" stroke="#2e0409" stroke-width="1.2" stroke-opacity=".7"/>
+            <path d="M124.6 100C126 106 126.4 113 125.6 120" fill="none" stroke="#0b0d11" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M127.4 100.4C128.6 106 128.9 112.6 128.2 119.4" fill="none" stroke="#ffb8be" stroke-opacity=".35" stroke-width=".7"/>
+            <circle cx="276" cy="83" r="4.2" fill="none" stroke="#2e0409" stroke-opacity=".55" stroke-width="1"/>
+            <!-- «клинок» бокового воздухозаборника -->
+            <path d="M214 88.5C236 86.8 252 88 267 91L285 111C287 114 285.5 117 282 119L272 123L262 103.5C250 97.5 234 93.5 216 92.3Z" fill="#090b0e"/>
+            <path d="M262 103.5 272 123" stroke="#2a3038" stroke-width="1.2"/>
+            <path d="M216 88.6C237 86.9 252.5 88.1 267.2 91.2L285.2 111.4" fill="none" stroke="#ffc4c9" stroke-opacity=".7" stroke-width="1.1"/>
+            <!-- передний воздухозаборник, сплиттер, порог, диффузор -->
+            <path d="M13 120.5C20 118.5 31 118.5 41 119.5L43 131C33 132.2 22 132.2 15.5 131Z" fill="#0b0d11"/>
+            <path d="M18 123.5h20M18 127h21" stroke="#2a3038" stroke-width="1"/>
+            <path d="M11 134C22 137.5 40 138.5 56 138" stroke="#0b0d11" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M124 138H297" stroke="#0b0d11" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M128 136.4H293" stroke="#4a525c" stroke-opacity=".7" stroke-width=".7"/>
+            <path d="M13 133.8C24 136.8 40 137.4 54 137" fill="none" stroke="#5b636d" stroke-opacity=".8" stroke-width=".8"/>
+            <path d="M371 135.5C385 135.5 397 133.5 404 128" stroke="#0b0d11" stroke-width="4" stroke-linecap="round"/>
+            <!-- фара: корпус есть всегда, свет включается после остановки -->
+            <path class="hcar__head" d="M14 110.5C18 104.5 26 101.4 35 99.6L60 93.2C62.2 92.7 63.4 94 62.2 95.6L58.8 99.2C50 101.4 40 103.6 31 105.8C24 107.6 18.5 109.8 15.2 112.6Z"/>
+            <path class="hcar__headoff" d="M19 107C26 103.2 34 101.2 43 99.3L58.5 95.3"/>
+            <circle cx="31" cy="104.2" r="2.3" fill="#0e1319" stroke="#8e9aa6" stroke-width=".7"/>
+            <circle cx="41" cy="102" r="2.1" fill="#0e1319" stroke="#8e9aa6" stroke-width=".7"/>
+            <path class="hcar__lampline" d="M19 107C26 103.2 34 101.2 43 99.3L58.5 95.3" stroke="#f4f9ff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <!-- задний фонарь -->
+            <path d="M380 77.5 401.5 82" stroke="#ff2b3b" stroke-width="4" stroke-linecap="round"/>
+            <path d="M380 77.5 401.5 82" stroke="#ff2b3b" stroke-width="11" stroke-linecap="round" opacity=".18"/>
+            <path d="M384 84.5 402.5 88.3" stroke="#d3101f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M386.5 76.8 385.7 80.6M392 78 391.2 81.8M397.5 79.1 396.7 82.9" stroke="#8a0c16" stroke-width=".9"/>
+            <path d="M376 129.6V134.4M381 129V134M386 128.2V133.2" stroke="#2a3038" stroke-width="1.2"/>
+            <rect x="391" y="126.5" width="12" height="5" rx="2.5" fill="#1a1f26" stroke="#8e98a4" stroke-width=".8"/>
+            <g clip-path="url(#hClip)"><rect class="hcar__shine" x="-120" y="0" width="90" height="170" fill="url(#hShine)" transform="skewX(-18)"/></g>
+            <g class="hcar__lamp">
+              <path d="M19 107C26 103.2 34 101.2 43 99.3L58.5 95.3" stroke="#cfe6ff" stroke-width="6" stroke-linecap="round" fill="none" filter="url(#hGlow)"/>
+              <circle cx="31" cy="104.2" r="4" fill="#dcecff" filter="url(#hGlow)"/>
+              <circle cx="41" cy="102" r="3.8" fill="#dcecff" filter="url(#hGlow)"/>
+              <circle cx="31" cy="104.2" r="1.5" fill="#fff"/>
+              <circle cx="41" cy="102" r="1.4" fill="#fff"/>
+            </g>
+          </svg>
+          <div class="hwheel hwheel--f"><svg viewBox="-33 -33 66 66"><use href="#sTire" x="-33" y="-33" width="66" height="66"/><path d="M-15.2 -6.4A16.5 16.5 0 0 1 -6.4 -15.2" stroke="#d9dde4" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg><div class="hcar__spin"><svg class="hcar__roll" viewBox="-33 -33 66 66"><use href="#sSpokes" x="-33" y="-33" width="66" height="66"/></svg></div><svg class="hwheel__light" viewBox="-33 -33 66 66"><circle r="21.6" fill="url(#hWheelLight)"/></svg></div>
+          <div class="hwheel hwheel--r"><svg viewBox="-35 -35 70 70"><use href="#sTire" x="-35" y="-35" width="70" height="70"/><path d="M-15.5 -6.6A16.8 16.8 0 0 1 -6.6 -15.5" stroke="#d9dde4" stroke-width="5.5" fill="none" stroke-linecap="round"/></svg><div class="hcar__spin"><svg class="hcar__roll" viewBox="-35 -35 70 70"><use href="#sSpokes" x="-35" y="-35" width="70" height="70"/></svg></div><svg class="hwheel__light" viewBox="-35 -35 70 70"><circle r="21.6" fill="url(#hWheelLight)"/></svg></div>
+          <div class="stage__beam"></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero__rating" id="heroRating" href="#" target="_blank" rel="noopener">
+        <span class="hero__score">4,8</span>
+        <span class="hero__stars" aria-hidden="true">★★★★★</span>
+        <span data-i18n="heroRating">67 оценок в 2ГИС</span>
+      </a>
+    </section>
+
+    <!-- ========== Каталог ========== -->
+    <section class="section catalog" id="catalog" aria-labelledby="catTitle">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 class="sec-title" id="catTitle" data-i18n="catTitle">Машины в наличии</h2>
+          <p class="sec-lead" data-i18n="catLead">Новые машины и&nbsp;с&nbsp;пробегом&nbsp;— все проверены и&nbsp;юридически чистые. Платёж в&nbsp;месяц посчитан без первоначального взноса.</p>
+        </div>
+        <div class="finder reveal">
+          <div class="finder__top">
+            <label class="search">
+              <span class="sr" data-i18n="searchLabel">Поиск по марке и модели</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="q" type="search" placeholder="Марка или модель" data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search" maxlength="40">
+            </label>
+            <label class="pick">
+              <span class="sr" data-i18n="brandLabel">Марка</span>
+              <select id="brand"></select>
+            </label>
+          </div>
+          <div class="finder__row">
+            <div class="finder__group finder__group--body">
+              <p class="finder__label" id="bodyLbl" data-i18n="bodyAria">Кузов</p>
+              <div class="tiles" id="bodyChips" role="group" aria-labelledby="bodyLbl"></div>
+            </div>
+            <div class="finder__group finder__group--price">
+              <p class="finder__label" id="priceLbl" data-i18n="priceAria">Цена</p>
+              <div class="seg" id="priceChips" role="group" aria-labelledby="priceLbl"></div>
+            </div>
+          </div>
+        </div>
+        <div class="results">
+          <div class="results__count">
+            <p class="found" id="found" aria-live="polite"></p>
+            <button type="button" class="reset-link" id="resetBtn" hidden data-i18n="resetShort">Сбросить</button>
+          </div>
+          <div class="results__tools">
+            <button type="button" class="fav-toggle" id="favOnly" aria-pressed="false" hidden><svg class="icon heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span data-i18n="favOnly">Избранное</span> <b id="favCount">0</b></button>
+            <label class="pick pick--ghost">
+              <span class="sr" data-i18n="sortLabel">Сортировка</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14m0 0-3-3m3 3 3-3M17 19V5m0 0-3 3m3-3 3 3"/></svg>
+              <select id="sort">
+                <option value="new" data-i18n="sortNew">Сначала новые</option>
+                <option value="cheap" data-i18n="sortCheap">Сначала дешевле</option>
+                <option value="dear" data-i18n="sortDear">Сначала дороже</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="cars" id="cars"></div>
+        <div class="cars__more">
+          <button type="button" class="btn btn--ghost" id="more" data-i18n="more" hidden>Показать ещё</button>
+        </div>
+        <div class="pickreq reveal" id="pickReq">
+          <div class="pickreq__text">
+            <h3 class="pickreq__title" data-i18n="pickT">Не нашли нужную машину?</h3>
+            <p class="pickreq__lead" data-i18n="pickLead">Напишите, что ищете и на какой бюджет, — подберём из машин на площадке и напишем, когда появится подходящая.</p>
+          </div>
+          <form class="pickreq__form" id="pickForm" novalidate>
+            <label class="field field--wide">
+              <span data-i18n="pWish">Какую машину ищете</span>
+              <input name="wish" autocomplete="off" required maxlength="80" placeholder="Например, Toyota Camry не старше 2019" data-i18n-ph="pWishPh">
+              <em class="field__err" data-i18n="errWish">Напишите хотя бы марку или тип машины</em>
+            </label>
+            <label class="field">
+              <span data-i18n="pBudget">Бюджет до, ₸</span>
+              <input name="budget" inputmode="numeric" maxlength="14" placeholder="12 000 000">
+            </label>
+            <label class="field">
+              <span data-i18n="pBody">Кузов</span>
+              <select name="body">
+                <option value="" data-i18n="pBodyAny">Любой</option>
+                <option value="sedan">Седан</option>
+                <option value="suv">Кроссовер</option>
+                <option value="hatch">Хэтчбек</option>
+                <option value="van">Минивэн</option>
+              </select>
+            </label>
+            <button class="btn btn--accent btn--wide" type="submit" data-i18n="pickSend">Подобрать в WhatsApp</button>
+            <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
+          </form>
+        </div>
+        <p class="demo-note" data-i18n="demoCars">Демо: машины, цены и фото условные. В настоящем сайте каталог ведут менеджеры в Google Таблице.</p>
+      </div>
+    </section>
+
+    <!-- ========== Кредит ========== -->
+    <section class="section credit" id="credit" aria-labelledby="credTitle">
+      <div class="wrap credit__grid">
+        <div class="credit__text reveal">
+          <h2 class="sec-title" id="credTitle" data-i18n-html="credTitle">Посчитайте платёж <em>до визита</em></h2>
+          <p class="sec-lead" data-i18n="credLead">Выберите цену машины, взнос и&nbsp;срок. Взнос можно поставить на&nbsp;ноль&nbsp;— кредит без первоначального взноса возможен, если его одобрит банк.</p>
+          <ul class="ticks">
+            <li data-i18n="credT1">Одна заявка&nbsp;— сразу в&nbsp;11 банков-партнёров</li>
+            <li data-i18n="credT2">Одобрение и&nbsp;оформление&nbsp;— за&nbsp;один день</li>
+            <li data-i18n="credT3">Платите картой, наличными, через банк или по&nbsp;QR</li>
+          </ul>
+        </div>
+        <form class="calc reveal" id="calc" onsubmit="return false">
+          <div class="calc__row">
+            <label for="cPrice" data-i18n="cPrice">Цена авто</label>
+            <output id="cPriceOut"></output>
+            <input type="range" id="cPrice" min="3000000" max="40000000" step="10000" value="12000000">
+          </div>
+          <div class="calc__row">
+            <label for="cDown" data-i18n="cDown">Первоначальный взнос</label>
+            <output id="cDownOut"></output>
+            <input type="range" id="cDown" min="0" max="50" step="5" value="0">
+          </div>
+          <div class="calc__row">
+            <span class="calc__label" id="cTermLabel" data-i18n="cTerm">Срок</span>
+            <div class="terms" id="terms" role="radiogroup" aria-labelledby="cTermLabel"></div>
+          </div>
+          <div class="calc__result">
+            <span data-i18n="cMonthly">Платёж в месяц</span>
+            <strong id="cMonthly">—</strong>
+            <small id="cNote"></small>
+          </div>
+          <a class="btn btn--accent btn--wide wa-link" href="#" target="_blank" rel="noopener" data-wa="credit" data-i18n="cSend">Отправить расчёт менеджеру</a>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== Одобрение: одна заявка — 11 банков (из их Instagram) ========== -->
+    <section class="section approve" id="approve" aria-labelledby="apTitle">
+      <div class="wrap approve__grid">
+        <div class="approve__text reveal">
+          <h2 class="sec-title" id="apTitle" data-i18n-html="apTitle">Отказали в&nbsp;банке? <em>Отправим заявку в&nbsp;11</em></h2>
+          <p class="sec-lead" data-i18n="apLead">Испорченная кредитная история&nbsp;— ещё не&nbsp;приговор. Если сейчас нет просрочек, подаём одну заявку сразу во&nbsp;все банки-партнёры и&nbsp;выбираем лучший ответ.</p>
+          <ul class="ticks">
+            <li data-i18n="ap1">Вы&nbsp;заполняете анкету один раз&nbsp;— не&nbsp;нужно ездить по&nbsp;банкам</li>
+            <li data-i18n="ap2">Показываем все ответы банков и&nbsp;честно говорим, нужен ли взнос</li>
+            <li data-i18n="ap3">Поможем подобрать машину под одобренную сумму</li>
+          </ul>
+          <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="approve" data-i18n="apCta">Проверить шансы в WhatsApp</a>
+          <p class="approve__note" data-i18n="apNote">Решение о&nbsp;кредите и&nbsp;первоначальном взносе всегда принимает банк&nbsp;— мы&nbsp;помогаем получить лучший из&nbsp;ответов.</p>
+        </div>
+        <div class="fan" id="fan" aria-hidden="true">
+          <div class="fan__card">
+            <p class="fan__cap" data-i18n="fanCap">Заявка на кредит</p>
+            <span class="fan__ln"></span><span class="fan__ln fan__ln--s"></span><span class="fan__ln"></span><span class="fan__ln fan__ln--s"></span>
+            <span class="fan__stamp fan__stamp--no" data-i18n="fanNo">Отказ</span>
+            <span class="fan__stamp fan__stamp--yes" data-i18n="fanYes">Одобрено</span>
+          </div>
+          <svg class="fan__wires" viewBox="0 0 100 352" preserveAspectRatio="none"><g class="fan__base"><path d="M0 176C46 176 54 14 100 14" style="--i:0"/><path d="M0 176C46 176 54 46 100 46" style="--i:1"/><path d="M0 176C46 176 54 78 100 78" style="--i:2"/><path d="M0 176C46 176 54 110 100 110" style="--i:3"/><path d="M0 176C46 176 54 142 100 142" style="--i:4"/><path d="M0 176C46 176 54 174 100 174" style="--i:5"/><path d="M0 176C46 176 54 206 100 206" style="--i:6"/><path d="M0 176C46 176 54 238 100 238" style="--i:7"/><path d="M0 176C46 176 54 270 100 270" style="--i:8"/><path d="M0 176C46 176 54 302 100 302" style="--i:9"/><path d="M0 176C46 176 54 334 100 334" style="--i:10"/></g><g class="fan__hot"><path d="M0 176C46 176 54 14 100 14" style="--i:0"/><path d="M0 176C46 176 54 46 100 46" style="--i:1"/><path d="M0 176C46 176 54 78 100 78" style="--i:2"/><path d="M0 176C46 176 54 110 100 110" style="--i:3"/><path d="M0 176C46 176 54 142 100 142" style="--i:4"/><path d="M0 176C46 176 54 174 100 174" style="--i:5"/><path d="M0 176C46 176 54 206 100 206" style="--i:6"/><path d="M0 176C46 176 54 238 100 238" style="--i:7"/><path d="M0 176C46 176 54 270 100 270" style="--i:8"/><path d="M0 176C46 176 54 302 100 302" style="--i:9"/><path d="M0 176C46 176 54 334 100 334" style="--i:10"/></g></svg>
+          <ol class="fan__banks"><li style="--i:0"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">1</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:1"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">2</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:2"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">3</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:3"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">4</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:4"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">5</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:5"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">6</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:6"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">7</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:7"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">8</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:8"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">9</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:9"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">10</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:10"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">11</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li></ol>
+          <p class="fan__sum"><b>1</b> <span data-i18n="fanSum1">заявка</span> → <b>11</b> <span data-i18n="fanSum2">банков</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Как проходит покупка (по отзывам в 2ГИС и фото из салона) ========== -->
+    <section class="section gifts" id="gifts" aria-labelledby="giftsTitle">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="giftsTitle" data-i18n-html="giftsTitle">Ключи&nbsp;— <em>с красным бантом</em></h2>
+        <p class="sec-lead reveal" data-i18n="giftsLead">Как проходит покупка в&nbsp;Sat Auto&nbsp;— по&nbsp;отзывам покупателей в&nbsp;2ГИС и&nbsp;фото из&nbsp;салона:</p>
+        <ul class="gifts__list">
+          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/><path d="M8.5 21c5 1.5 10 2 15.5 2s10.5-.5 15.5-2M22 27.5l-5.5 11M26 27.5l5.5 11"/></svg></span><h3 data-i18n="g1">Тест-драйв</h3><p data-i18n="g1t">Сначала прокатитесь, потом решайте. Покажем и&nbsp;расскажем всё о&nbsp;машине.</p></li>
+          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4M19 6h10M24 6v4"/></svg></span><h3 data-i18n="g2">За один день</h3><p data-i18n="g2t">Многие покупатели оформляют машину и&nbsp;уезжают на&nbsp;ней в&nbsp;тот же день.</p></li>
+          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="19" width="32" height="8" rx="2"/><path d="M11 27v13h26V27M24 19v21M24 19c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3"/></svg></span><h3 data-i18n="g3">Подарки и&nbsp;бонусы</h3><p data-i18n="g3t">Покупатели пишут, что получили подарки и&nbsp;бонусы к&nbsp;машине.</p></li>
+          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-6-9-16-11-16-4s10 5 16 4c6 1 16 3 16-4s-10-5-16 4Z"/><circle cx="24" cy="22" r="3"/><path d="M22 24.5 16 40l4-2 2 4 2.5-16.5M26 24.5 32 40l-4-2-2 4"/></svg></span><h3 data-i18n="g4">Красный бант</h3><p data-i18n="g4t">Машину вручаем с&nbsp;большим красным бантом&nbsp;— для фото на&nbsp;память.</p></li>
+        </ul>
+        <p class="gifts__note reveal" data-i18n="giftsNote">Набор подарков и&nbsp;бонусов зависит от&nbsp;машины и&nbsp;текущей акции&nbsp;— уточняйте у&nbsp;менеджера.</p>
+      </div>
+    </section>
+
+    <section class="section honest" id="honest" aria-labelledby="honTitle">
+      <div class="wrap honest__grid">
+        <div class="honest__text reveal">
+          <p class="draft-note" data-i18n="draftNote">Черновик: пункты и суммы согласовать с салоном</p>
+          <h2 class="sec-title" id="honTitle" data-i18n-html="honTitle">Честно <em>о цене</em></h2>
+          <p class="sec-lead" data-i18n="honLead">Самая частая жалоба на автосалоны — неожиданные платежи при оформлении. Поэтому из чего складывается сумма, говорим до подписания договора.</p>
+          <ul class="promises">
+            <li><b data-i18n="hon1T">Цена в WhatsApp = цена в салоне</b><span data-i18n="hon1">То, что написал менеджер, не меняется, когда вы приехали.</span></li>
+            <li><b data-i18n="hon2T">Комиссия — заранее</b><span data-i18n="hon2">Сумму комиссии называем до того, как вы поедете смотреть машину.</span></li>
+            <li><b data-i18n="hon4T">Без взноса — если одобрит банк</b><span data-i18n="hon4">Не обещаем того, что решает банк. Сразу показываем ответы банков и говорим, нужен ли первоначальный взнос.</span></li>
+            <li><b data-i18n="hon3T">Платёж — по условиям банка</b><span data-i18n="hon3">Калькулятор на сайте примерный: точную ставку и платёж показываем в документах банка.</span></li>
+          </ul>
+        </div>
+        <div class="receipt reveal">
+          <p class="receipt__title" data-i18n="rcT">Из чего складывается сумма</p>
+          <dl class="receipt__rows">
+            <div><dt data-i18n="rc1">Цена машины</dt><dd data-i18n="rc1v">как на сайте</dd></div>
+            <div><dt data-i18n="rc2">Комиссия салона</dt><dd><span class="blank" data-i18n="blank">впишет салон</span></dd></div>
+            <div><dt data-i18n="rc3">Оформление кредита</dt><dd><span class="blank" data-i18n="blank">впишет салон</span></dd></div>
+            <div><dt data-i18n="rc4">Переоформление и номера</dt><dd><span class="blank" data-i18n="blank">впишет салон</span></dd></div>
+          </dl>
+          <div class="receipt__total"><span data-i18n="rcTotal">Итого</span><b data-i18n="rcTotalV">называем до подписания договора</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Почему мы ========== -->
+    <section class="section why" aria-labelledby="whyTitle">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="whyTitle" data-i18n="whyTitle">Почему выбирают Sat Auto</h2>
+        <ol class="why__list">
+          <li class="why__item reveal">
+            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M12 30l4-9c1-2 2-3 5-3h6c3 0 4 1 5 3l4 9M10 30v6h5v-3h18v3h5v-6"/></svg>
+            <h3 data-i18n="why1">Любые марки</h3>
+            <p data-i18n="why1t">Changan, Chery, Haval, Geely, Jetour, Zeekr, Toyota, Hyundai, Kia и&nbsp;другие&nbsp;— новые и&nbsp;с&nbsp;пробегом. Нет нужной&nbsp;— подберём под ваш бюджет.</p>
+          </li>
+          <li class="why__item reveal">
+            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/></svg>
+            <h3 data-i18n="why2">Оформление за день</h3>
+            <p data-i18n="why2t">Кредит и&nbsp;документы&nbsp;— в&nbsp;день обращения. Об&nbsp;этом в&nbsp;отзывах пишут чаще всего.</p>
+          </li>
+          <li class="why__item reveal">
+            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 10 12v10c0 9 6 16 14 19 8-3 14-10 14-19V12Z"/><path d="m18 24 4.5 4.5L31 20"/></svg>
+            <h3 data-i18n="why3">Юридически чистые</h3>
+            <p data-i18n="why3t">Машины с&nbsp;пробегом проверяем до&nbsp;продажи: залоги, аресты, ограничения. Юридическую чистоту гарантируем.</p>
+          </li>
+          <li class="why__item reveal">
+            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="8"/><path d="M20 33V16h6a5 5 0 0 1 0 10h-6"/></svg>
+            <h3 data-i18n="why4">Парковка на&nbsp;100 мест</h3>
+            <p data-i18n="why4t">Пр. Мангилик Ел,&nbsp;37. Рядом бесплатная парковка на&nbsp;100 машин&nbsp;— приезжайте на&nbsp;своей, оценим её&nbsp;для trade-in.</p>
+          </li>
+        </ol>
+        <a class="rating reveal" id="rating" href="#" target="_blank" rel="noopener">
+          <span class="rating__num">4,8</span>
+          <span class="rating__text">
+            <b data-i18n="ratingT">Рейтинг в 2ГИС</b>
+            <span data-i18n="ratingS">67 оценок · читать отзывы покупателей</span>
+          </span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ========== Отзывы (настоящие, из 2ГИС, без имён; текст отзывов не переводится) ========== -->
+    <section class="section revs" id="reviews" aria-labelledby="revsTitle">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="revsTitle" data-i18n-html="revsTitle">Уезжают <em>в&nbsp;тот же день</em></h2>
+        <p class="sec-lead reveal" data-i18n="revsLead">Несколько отзывов из&nbsp;2ГИС&nbsp;— как есть, без правок.</p>
+        <ul class="revs__list">
+          <li class="rev reveal"><span class="rev__stars" aria-label="5 из 5">★★★★★</span><blockquote>Приехал. Показали, рассказали, сделал тест-драйв. Помогли в оформлении авто от начала и до конца. Дали подарочки и бонусы. Спасибо. Советую!</blockquote><p class="rev__who" data-i18n="rev1">Покупатель · октябрь&nbsp;2025</p></li>
+          <li class="rev reveal"><span class="rev__stars" aria-label="5 из 5">★★★★★</span><blockquote>Приобрел машину Changan X5 plus, ребята молодцы, быстро все сделали, четко объяснили, показали, приемлемые ставки 👍👍👍</blockquote><p class="rev__who" data-i18n="rev2">Купил Changan X5 Plus · ноябрь&nbsp;2025</p></li>
+          <li class="rev reveal"><span class="rev__stars" aria-label="5 из 5">★★★★★</span><blockquote>Я продала машину вечером и на следующий день уже получила оплату, все чисто и без рисков. А покупателю компания помогла оформить кредит на авто без первоначального взноса…</blockquote><p class="rev__who" data-i18n="rev3">Продала свою машину · январь&nbsp;2026</p></li>
+          <li class="rev reveal"><span class="rev__stars" aria-label="5 из 5">★★★★★</span><blockquote>Улкен ракмет айтам Sat Auto салонына! БИР КУНДЕ МАШИНА ШЫГАРЫП БЕРДИ👍 ЖУМЫСТАРЫНЫЗГА САТТИЛИК</blockquote><p class="rev__who" data-i18n="rev4">Покупатель · январь&nbsp;2026</p></li>
+        </ul>
+        <a class="btn btn--ghost revs__all reveal" href="https://2gis.kz/astana/firm/70000001080403596/tab/reviews" target="_blank" rel="noopener"><span data-i18n="revsAll">Все отзывы в 2ГИС</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ========== Продать авто ========== -->
+    <section class="section sell" id="sell" aria-labelledby="sellTitle">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2 class="sec-title" id="sellTitle" data-i18n-html="sellTitle">Не&nbsp;получается продать авто? <em>Продадим за&nbsp;7&nbsp;дней</em></h2>
+          <p class="sec-lead" data-i18n="sellLead">Комиссионная продажа: ставим машину в&nbsp;салон, снимаем обзор и&nbsp;публикуем в&nbsp;нашем Instagram. Не&nbsp;хотите ждать&nbsp;— выкупим по&nbsp;рыночной цене или зачтём в&nbsp;новую по&nbsp;trade-in.</p>
+        </div>
+        <div class="road" id="road">
+          <div class="road__track" aria-hidden="true">
+            <div class="road__fill" id="roadFill"></div>
+            <svg class="road__car" id="roadCar" viewBox="0 0 64 28"><path d="M4 19c0-3 1-4 4-4.5L18 13c3-3.5 6-6 10-6h14c4 0 6 3 8.5 6.5L58 15c2 .5 3 1.5 3 3.5V22H4Z" fill="var(--accent)"/><circle cx="16" cy="22" r="4.5" fill="#0c0f13" stroke="var(--accent)" stroke-width="2"/><circle cx="48" cy="22" r="4.5" fill="#0c0f13" stroke="var(--accent)" stroke-width="2"/></svg>
+          </div>
+          <ol class="road__steps">
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s1">Заявка</h3><p data-i18n="s1t">Пишете в WhatsApp или оставляете заявку ниже.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s2">Осмотр и цена</h3><p data-i18n="s2t">Проверяем машину и&nbsp;документы, вместе решаем, за&nbsp;сколько продавать.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s3">Реклама и&nbsp;показ</h3><p data-i18n="s3t">Публикуем обзор в&nbsp;Instagram (12&nbsp;тыс. подписчиков) и&nbsp;показываем в&nbsp;салоне. Покупателю поможем с&nbsp;кредитом.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s4">Деньги вам</h3><p data-i18n="s4t">Оформляем сделку и&nbsp;переводим деньги на&nbsp;ваш счёт&nbsp;— обычно в&nbsp;течение 7&nbsp;дней.</p></li>
+          </ol>
+        </div>
+
+        <form class="form sell__form reveal" id="sellForm" novalidate>
+          <h3 class="form__title" data-i18n="sellFormT">Оценить мою машину</h3>
+          <div class="modes" role="radiogroup" aria-label="Как продать" data-i18n-aria="modeAria">
+            <label class="mode"><input type="radio" name="mode" value="com" checked><span><b data-i18n="mCom">Комиссия</b><small data-i18n="mComS">продадим за 7 дней</small></span></label>
+            <label class="mode"><input type="radio" name="mode" value="buy"><span><b data-i18n="mBuy">Выкуп</b><small data-i18n="mBuyS">деньги сразу</small></span></label>
+            <label class="mode"><input type="radio" name="mode" value="tin"><span><b data-i18n="mTin">Trade-in</b><small data-i18n="mTinS">зачтём в новую</small></span></label>
+          </div>
+          <div class="form__grid">
+            <label class="field">
+              <span data-i18n="fCar">Марка и модель</span>
+              <input name="car" autocomplete="off" required placeholder="Toyota Camry" maxlength="60">
+              <em class="field__err" data-i18n="errCar">Напишите марку и модель</em>
+            </label>
+            <label class="field">
+              <span data-i18n="fYear">Год</span>
+              <input name="year" inputmode="numeric" required placeholder="2019" maxlength="4">
+              <em class="field__err" data-i18n="errYear">Год от 1990 до нынешнего</em>
+            </label>
+            <label class="field">
+              <span data-i18n="fWant">Желаемая цена, ₸</span>
+              <input name="want" inputmode="numeric" placeholder="9 500 000" maxlength="14">
+            </label>
+            <label class="field">
+              <span data-i18n="fPhone">Телефон</span>
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+7 (7__) ___-__-__">
+              <em class="field__err" data-i18n="errPhone">Нужен номер из 11 цифр</em>
+            </label>
+          </div>
+          <button class="btn btn--accent btn--wide" type="submit" data-i18n="sellSend">Отправить в WhatsApp</button>
+          <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
+          <p class="form__note" data-i18n="sellNote">Условия и&nbsp;комиссию менеджер называет до&nbsp;того, как машина встанет в&nbsp;салон. Срок продажи зависит от&nbsp;машины и&nbsp;цены.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========== Контакты ========== -->
+    <section class="section contacts" id="contacts" aria-labelledby="contTitle">
+      <div class="wrap contacts__grid">
+        <div class="contacts__main reveal">
+          <h2 class="sec-title" id="contTitle" data-i18n-html="contTitle">Приезжайте <em>посмотреть вживую</em></h2>
+          <dl class="info">
+            <div><dt data-i18n="addrT">Адрес</dt><dd data-i18n="addr">Астана, пр. Мангилик Ел, 37 · рядом бесплатная парковка</dd></div>
+            <div><dt data-i18n="hoursT">Часы</dt><dd data-i18n="hours">Ежедневно 10:00–20:00</dd></div>
+            <div id="phoneRow" hidden><dt data-i18n="phoneT">Телефон</dt><dd><a class="phone-link" id="phoneLink" href="#"></a></dd></div>
+          </dl>
+          <div class="contacts__btns">
+            <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="general" data-i18n="ctaWa">Написать в WhatsApp</a>
+            <a class="btn btn--ghost" id="gisRoute" href="#" target="_blank" rel="noopener" data-i18n="route">Маршрут в 2ГИС</a>
+          </div>
+          <a class="insta" href="https://www.instagram.com/sat_auto_ast/" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+            @sat_auto_ast
+          </a>
+        </div>
+        <div class="map reveal">
+          <iframe id="mapFrame" title="Карта: Sat Auto" loading="lazy" tabindex="-1"></iframe>
+          <span class="map__pin" aria-hidden="true"></span>
+          <small class="map__copy">© OpenStreetMap</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__in">
+      <span>© Sat Auto, Астана</span>
+      <span class="footer__demo" data-i18n="footDemo">Демо-версия сайта. Машины и цены условные.</span>
+    </div>
+  </footer>
+
+  <!-- Карточка машины -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__back" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button type="button" class="modal__x" data-close aria-label="Закрыть" data-i18n-aria="close">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__pic gal" id="mPic">
+        <div class="gal__track" id="galTrack"></div>
+        <button type="button" class="gal__btn gal__btn--prev" id="galPrev" aria-label="Предыдущее фото" data-i18n-aria="prevPhoto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button type="button" class="gal__btn gal__btn--next" id="galNext" aria-label="Следующее фото" data-i18n-aria="nextPhoto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <div class="gal__dots" id="galDots" aria-hidden="true"></div>
+        <button type="button" class="gal__full" id="galFull" aria-label="Открыть фото на весь экран" data-i18n-aria="fullPhoto" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/></svg></button>
+        <span class="gal__tag" id="galTag"></span>
+      </div>
+      <div class="modal__body">
+        <h3 class="modal__title" id="mTitle"></h3>
+        <p class="modal__price" id="mPrice"></p>
+        <p class="modal__month" id="mMonth"></p>
+        <dl class="specs" id="mSpecs"></dl>
+        <div class="modal__btns">
+          <a class="btn btn--accent wa-link" id="mWa" href="#" target="_blank" rel="noopener" data-i18n="mAsk">Узнать в WhatsApp</a>
+          <button type="button" class="btn btn--ghost" id="mCalc" data-i18n="mCalc">Рассчитать кредит</button>
+        </div>
+        <div class="modal__mini">
+          <button type="button" class="mini" id="mFav" aria-pressed="false"><svg class="icon heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span id="mFavText"></span></button>
+          <button type="button" class="mini" id="mCmp" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13m0 0-3.5-3.5M17 8l-3.5 3.5M20 16H7m0 0 3.5-3.5M7 16l3.5 3.5"/></svg><span id="mCmpText"></span></button>
+          <button type="button" class="mini" id="mShare"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="17" cy="5.5" r="2.5"/><circle cx="7" cy="12" r="2.5"/><circle cx="17" cy="18.5" r="2.5"/><path d="m9.2 10.8 5.6-3.6M9.2 13.2l5.6 3.6"/></svg><span id="mShareText"></span></button>
+        </div>
+        <input class="share-field" id="mShareField" type="text" readonly aria-label="Ссылка на машину" data-i18n-aria="linkAria" hidden>
+      </div>
+    </div>
+  </div>
+
+  <!-- Нижняя панель на телефоне -->
+  <div class="mbar" id="mbar">
+    <a class="btn btn--ghost" id="callBtn" href="#">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+      <span data-i18n="call">Позвонить</span>
+    </a>
+    <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="general">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.03 15.02A8.6 8.6 0 1 1 8.37 19.59L3.7 20.2Z"/><path transform="translate(7.6 7.4) scale(.37)" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" fill="currentColor" stroke="none"/></svg>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Сравнение машин -->
+  <div class="cmpbar" id="cmpbar">
+    <span class="cmpbar__txt" id="cmpTxt" aria-live="polite"></span>
+    <button type="button" class="btn btn--accent btn--small" id="cmpOpen" data-i18n="cmpOpen">Сравнить</button>
+    <button type="button" class="cmpbar__x" id="cmpClear" aria-label="Очистить сравнение" data-i18n-aria="cmpClear"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="modal cmp" id="cmp" hidden>
+    <div class="modal__back" data-cclose></div>
+    <div class="modal__box cmp__box" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
+      <button type="button" class="modal__x" data-cclose aria-label="Закрыть" data-i18n-aria="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h3 class="cmp__title" id="cmpTitle" data-i18n="cmpTitle">Сравнение</h3>
+      <p class="cmp__hint" data-i18n="cmpBest">Зелёным отмечено лучшее значение</p>
+      <div class="cmp__scroll"><table class="cmp__table" id="cmpTable"></table></div>
+    </div>
+  </div>
+
+  <!-- Фото на весь экран (открывается кликом по фото в окне машины) -->
+  <div class="lb" id="lb" tabindex="-1" hidden role="dialog" aria-modal="true" aria-label="Фото на весь экран" data-i18n-aria="lbAria">
+    <div class="lb__stage" id="lbStage"><img class="lb__img" id="lbImg" alt="" referrerpolicy="no-referrer"></div>
+    <p class="lb__top"><span id="lbName"></span><span class="lb__count" id="lbCount"></span></p>
+    <button type="button" class="lb__btn lb__btn--prev" id="lbPrev" aria-label="Предыдущее фото" data-i18n-aria="prevPhoto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    <button type="button" class="lb__btn lb__btn--next" id="lbNext" aria-label="Следующее фото" data-i18n-aria="nextPhoto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button type="button" class="lb__x" id="lbX" aria-label="Закрыть" data-i18n-aria="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <script src="data.js?v=1"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="script.js?v=1"></script>
+</body>
+</html>
