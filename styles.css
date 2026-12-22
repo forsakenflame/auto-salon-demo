@@ -946,21 +946,19 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 .btn--accent:active { box-shadow: 0 4px 10px -4px rgba(228, 43, 56, .9), inset 0 3px 8px rgba(80, 0, 8, .55); }
 @media (hover: hover) { .btn--accent:hover { background: linear-gradient(180deg, #f24a56, #d81f2d); } }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: linear-gradient(180deg, #080a18 0%, #141a3c 38%, #3a1f45 54%, #0c0d18 54.3%); padding-inline: max(var(--pad), calc(50vw - 640px)); padding-bottom: 0; }
-.hero__city { position: absolute; z-index: -2; left: 0; right: 0; bottom: 45.5%; width: 100%; height: clamp(110px, 20vh, 210px); fill: #0a0c1a; overflow: visible; -webkit-mask: linear-gradient(90deg, transparent 34%, #000 56%); mask: linear-gradient(90deg, transparent 34%, #000 56%); }
+.hero__city { position: absolute; z-index: -2; left: 0; right: 0; bottom: 45.5%; width: 100%; height: max(clamp(110px, 20vh, 210px), 14.6vw); fill: #0a0c1a; overflow: visible; -webkit-mask: linear-gradient(90deg, transparent 34%, #000 56%); mask: linear-gradient(90deg, transparent 34%, #000 56%); }
 .hero__road { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 45.7%; overflow: hidden; }
-.hero__road::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #1b1d2b, #12131d); clip-path: polygon(66% 0, 68% 0, 118% 100%, 2% 100%); }
-.hero__road::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #e42b38, #e42b38); clip-path: polygon(66% 0, 66.15% 0, 3.4% 100%, 2% 100%); }
-.dash { position: absolute; inset: 0; clip-path: polygon(66.9% 0, 67.1% 0, 62.4% 100%, 58% 100%); overflow: hidden; }
-.dash i { position: absolute; inset: -100% 0 0; background: repeating-linear-gradient(180deg, #e9ebf4 0 60px, transparent 60px 150px); animation: dash .9s linear 4 cubic-bezier(.1, .4, .4, 1); opacity: .8; }
-@keyframes dash { from { transform: none; } to { transform: translateY(150px); } }
-@media (prefers-reduced-motion: reduce) { .dash i { animation: none; } }
+.hero__road canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* свет фар, пока машина едет издалека */
+.c3[data-move="bend"]::after { content: ""; position: absolute; left: 50%; top: 58%; width: 56%; aspect-ratio: 2 / 1; transform: translate(-50%, -50%); pointer-events: none; opacity: var(--beam, 0); background: radial-gradient(closest-side, #fff 0 14%, rgba(255, 244, 220, .55) 30%, transparent) 0 50% / 62% 100% no-repeat, radial-gradient(closest-side, #fff 0 14%, rgba(255, 244, 220, .55) 30%, transparent) 100% 50% / 62% 100% no-repeat; }
 .hero__text { position: relative; z-index: 2; pointer-events: none; } .hero__text a { pointer-events: auto; }
 .hero__place { color: #c4c8da; font-size: 16px; font-weight: 500; }
 .hero__title { font: italic 800 clamp(42px, 6.6vw, 104px)/.95 var(--font-d); letter-spacing: -.04em; margin-top: 12px; }
 .hero__title span { display: block; } .hero__title em { color: #ff4552; }
 .hero__lead { margin-top: 18px; color: #c4c8da; max-width: 46ch; }
 .hero__btns { margin-top: 24px; } .hero__rating { color: #c4c8da; margin-top: 8px; } .hero__stars { color: #ff4552; }
-.hero .c3 { width: min(840px, 66vw); align-self: end; justify-self: end; margin: -15vh -3vw 3vh 0; transform-origin: 50% 80%; }
+.hero .c3 { width: min(840px, 66vw); align-self: end; justify-self: end; margin: -15vh -3vw 3vh 0; }
+.hero .c3[data-move="bend"] { transform-origin: 50% 78%; }
 @media (max-width: 860px) {
   .hero { background: linear-gradient(180deg, #080a18 0%, #141a3c 44%, #3a1f45 71%, #0c0d18 71.2%); }
   .hero__city { -webkit-mask: none; mask: none; bottom: 28.8%; height: 54px; opacity: .9; } .hero__road { height: 29%; }
@@ -977,3 +975,5 @@ h2 em { font-style: inherit; }
   .hero .hero__rating { display: none; }
   .hero .c3 { margin-top: 0; margin-bottom: 0; }
 }
+
+@media (min-width: 601px) and (max-width: 860px) { .hero .c3 { width: 84%; margin: 4% 0 3%; } }

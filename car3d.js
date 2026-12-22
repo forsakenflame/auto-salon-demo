@@ -707,8 +707,8 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
     el,
     face(a = aim) { cur = a; anim = null; lights(1); draw(); },
     // приезжает боком, у остановки клюёт носом, поворачивается к зрителю и зажигает фары
-    driveIn(ms = 1900, metres = 13, a0 = 0) {
-      cur = a0; lights(0);
+    driveIn(ms = 1900, metres = 13, a0 = 0, lit = false) {
+      cur = a0; lights(lit ? 1 : 0);
       run(ms + 900, (t) => {
         const s = t * (ms + 900), d = outCubic(clamp(s / ms));
         spin = -(1 - d) * metres / WY;
@@ -716,11 +716,12 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
         cur = mix(a0, aim, k);
         const w = Math.sin(Math.PI * k) * 0.3; steers.forEach((g) => { g.rotation.y = w; });
         const q = (s - ms * 0.55) / 1000; dive = q > 0 ? 0.014 * Math.sin(q * 5.2) * Math.exp(-q * 2.6) : 0;
-        const l = (s - ms * 0.8) / 600; lights(l < 0 ? 0 : l < 0.25 ? l * 4 : l < 0.45 ? 0.35 : clamp(0.35 + (l - 0.45) * 1.4));   // фары моргают и загораются
+        const l = (s - ms * 0.8) / 600; lights(lit ? 1 : l < 0 ? 0 : l < 0.25 ? l * 4 : l < 0.45 ? 0.35 : clamp(0.35 + (l - 0.45) * 1.4));   // фары моргают и загораются
         if (t === 1) dive = 0;
       });
     },
     // k — насколько машина повернулась (0…1) к углу a, metres — сколько проехала; без своей анимации, кадр в кадр с прокруткой
+    steer(a) { steers.forEach((g) => { g.rotation.y = a; }); },   // повернуть передние колёса
     follow(k, metres, a = 0) { cur = Math.atan2(Math.sin(cur), Math.cos(cur)); leanK = k; leanS = metres / WY; leanTo = a; if (!raf && !dead) draw(); },
     turnTo(a = aim, ms = 1400) { const c0 = cur; run(ms, (t) => { cur = mix(c0, a, inOut(t)); }); },
     paint(hex, f, instant) {
