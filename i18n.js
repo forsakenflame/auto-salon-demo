@@ -9,7 +9,8 @@
 window.RA_I18N = {
   kk: {
     skip: 'Каталогқа өту',
-    logoAria: 'Sat Auto — жоғарыға',
+    logoAria: 'SAT AUTO — жоғарыға',
+    waAria: 'WhatsApp-қа жазу',
     navAria: 'Бөлімдер',
     navCatalog: 'Каталог',
     navCredit: 'Несие',

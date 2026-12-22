@@ -1047,7 +1047,7 @@
   let months = credit.defaultMonths;
   const renderTerms = () => {
     $('#terms').innerHTML = credit.months.map((m) =>
-      `<button type="button" class="chip" role="radio" data-m="${m}" aria-checked="${m === months}" aria-pressed="${m === months}">${esc(t().months(m))}</button>`).join('');
+      `<button type="button" class="chip" role="radio" data-m="${m}" aria-checked="${m === months}">${esc(t().months(m))}</button>`).join('');
   };
   $('#terms').addEventListener('click', (e) => {
     const b = e.target.closest('[data-m]'); if (!b) return;
