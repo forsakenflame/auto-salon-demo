@@ -274,7 +274,7 @@
   const carsEl = $('#cars');
   const moreBtn = $('#more');
   const PAGE = 8;
-  let fBody = 'all', fPrice = 'any', sortBy = 'new', shown = PAGE, fBrand = 'all', query = '', favOnly = false;
+  let fBody = 'all', fMax = Infinity, sortBy = 'new', shown = PAGE, fBrand = 'all', query = '', favOnly = false;
   // список сравнения (до 3 машин) тоже хранится в браузере
   let cmp = [];
   try { cmp = JSON.parse(localStorage.getItem('sa:cmp') || '[]').slice(0, 3); } catch (e) {}
@@ -286,72 +286,136 @@
   const ALIAS = { 'тойот': 'toyota', 'хенд': 'hyundai', 'хунд': 'hyundai', 'хёнд': 'hyundai', 'хюнд': 'hyundai', 'киа': 'kia', 'лексус': 'lexus', 'шевр': 'chevrolet', 'чанган': 'changan', 'бид': 'byd', 'бюд': 'byd', 'мерс': 'mercedes', 'бмв': 'bmw', 'ауди': 'audi', 'фольц': 'volkswagen', 'фольксваг': 'volkswagen', 'нисс': 'nissan', 'нис': 'nissan', 'мазд': 'mazda', 'хавал': 'haval', 'джил': 'geely', 'чери': 'chery', 'шкод': 'skoda', 'рено': 'renault', 'лада': 'lada', 'субар': 'subaru', 'митсуб': 'mitsubishi', 'мицуб': 'mitsubishi', 'хонд': 'honda', 'камри': 'camry', 'прадо': 'prado', 'крузер': 'cruiser', 'крузак': 'cruiser', 'зикр': 'zeekr', 'ли авто': 'li' };
   const queryWords = (q) => String(q || '').toLowerCase().replace(/ё/g, 'е').split(/\s+/).filter(Boolean)
     .map((w) => { const k = Object.keys(ALIAS).sort((a, b) => b.length - a.length).find((a) => w.startsWith(a)); return k ? ALIAS[k] : w; });
-  const PRICE = { any: () => true, p1: (p) => p <= 8e6, p2: (p) => p > 8e6 && p <= 15e6, p3: (p) => p > 15e6 };
+  const inBudget = (p) => p <= fMax;
 
-  // маленькие иконки кузова для плиток (машина смотрит влево)
-  // плитка «Кузов»: серебристая машина, поверх неё такая же синяя (видна у выбранной) и свет фар
-  const LAMP = { sedan: [15, 106], suv: [14, 91], hatch: [19, 106], van: [15, 104] };
-  const tileCar = (b) => `<use href="#car-${b}" style="--car:#aeb7c2"/><use class="tc__on" href="#car-${b}" style="--car:#e42b38"/>`
-    + `<ellipse class="tc__lamp" cx="${LAMP[b][0]}" cy="${LAMP[b][1]}" rx="26" ry="11" fill="url(#tLamp)"/>`;
-  const BODY_IC = Object.fromEntries(BODIES.map((b) => [b, tileCar(b)]));
-  BODY_IC.all = BODIES.map((b, i) => `<g transform="translate(${i % 2 ? 204 : 0} ${i < 2 ? 22 : 92}) scale(.49)">${tileCar(b)}</g>`).join('');
   // сколько машин даст каждая плитка с учётом остальных фильтров
-  const matchOthers = (c, skip) => (skip === 'body' || fBody === 'all' || c.body === fBody) && PRICE[fPrice](c.price)
+  const matchOthers = (c, skip) => (skip === 'body' || fBody === 'all' || c.body === fBody) && (skip === 'price' || inBudget(c.price))
     && (fBrand === 'all' || c.brand === fBrand) && (!favOnly || favs.has(c.slug))
     && queryWords(query).every((w) => `${c.name} ${c.year}`.toLowerCase().includes(w));
-  const filtersOn = () => fBody !== 'all' || fPrice !== 'any' || fBrand !== 'all' || !!query.trim() || favOnly;
-  const PRICES = ['any', 'p1', 'p2', 'p3'];
-  const seg = $('#priceChips');
-  const placeThumb = (instant) => {
-    const th = $('.seg__thumb', seg); if (!th) return;
-    const cols = parseInt(getComputedStyle(seg).getPropertyValue('--cols'), 10) || 4;
-    const i = Math.max(0, PRICES.indexOf(fPrice));
-    if (instant) th.classList.add('no-anim');
-    seg.style.setProperty('--c', i % cols);
-    seg.style.setProperty('--r', Math.floor(i / cols));
-    if (instant) { void th.offsetWidth; th.classList.remove('no-anim'); }
-  };
-  const updateCounts = () => { // числа на плитках кузова и кнопка «Сбросить»
-    const base = cars.filter((c) => matchOthers(c, 'body'));
-    $$('.tile', $('#bodyChips')).forEach((tl) => {
-      const b = tl.dataset.body, n = b === 'all' ? base.length : base.filter((c) => c.body === b).length;
-      const num = $('.tile__n', tl);
-      num.textContent = loading ? '' : n; // пока каталог грузится — без чисел
-      if (loading) num.removeAttribute('aria-label'); else num.setAttribute('aria-label', t().found(n));
-      tl.classList.toggle('is-zero', !loading && !n);
+  const filtersOn = () => fBody !== 'all' || fMax !== Infinity || fBrand !== 'all' || !!query.trim() || favOnly;
+
+  /* ---------- Мини-шоурум: кузов листается свайпом, бюджет — ползунком ---------- */
+  const reel = $('#showTrack'), tabsEl = $('#bodyChips'), budget = $('#budget'), barsEl = $('#budgetBars');
+  const BARS = 16;
+  let slides = ['all'], cur = 0, lock = -1, settleT = 0, bMin = 0, bMax = 1, STEP = 5e5;
+  const mln = (v) => (v / 1e6).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
+  const bodyImg = (b, cls = '') => `<img class="${cls}" src="img/body-${b}.webp" alt="" width="1080" height="600" loading="lazy" decoding="async" draggable="false">`;
+  const slideX = (i) => { const el = reel.children[i]; return el ? el.offsetLeft - (reel.clientWidth - el.offsetWidth) / 2 : 0; };
+  // положение каждой машины зависит только от прокрутки: в центре крупная, по краям меньше и темнее
+  const paintTrack = () => {
+    const mid = reel.scrollLeft + reel.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    [...reel.children].forEach((el, i) => {
+      const d = Math.max(-2, Math.min(2, (el.offsetLeft + el.offsetWidth / 2 - mid) / el.offsetWidth)), a = Math.min(1, Math.abs(d));
+      el.firstElementChild.style.transform = `translate3d(${(-d * 18).toFixed(2)}%, ${(-a * 5).toFixed(2)}%, 0) scale(${(1 - a * 0.36).toFixed(3)})`;
+      el.firstElementChild.style.opacity = (1 - a * 0.68).toFixed(3);
+      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
     });
+    return best;
+  };
+  const setCur = (i, force) => { // подпись, значки и стрелки
+    if (i === cur && !force) return;
+    cur = i;
+    const b = slides[i];
+    $('#showName').textContent = b === 'all' ? t().allCars : t()[b];
+    if (!force) { const h = $('.show__head'); h.classList.remove('is-swap'); void h.offsetWidth; h.classList.add('is-swap'); }
+    $$('.show__tab', tabsEl).forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+    [...reel.children].forEach((x, k) => { x.classList.toggle('is-on', k === i); });
+    tabsEl.style.setProperty('--c', i);
+    $('#showPrev').disabled = i === 0; $('#showNext').disabled = i === slides.length - 1;
+    showInfo();
+  };
+  const showInfo = () => {
+    const b = slides[cur], list = cars.filter((c) => matchOthers(c, 'body') && (b === 'all' || c.body === b));
+    $('#showInfo').textContent = loading ? '' : list.length ? t().showInfo(list.length, mln(Math.min(...list.map((c) => c.price)))) : t().showNone;
+  };
+  const applyBody = (b) => { if (b === fBody) return; fBody = b; shown = PAGE; updateCounts(); renderCars(true); };
+  const goSlide = (i, instant) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const x = slideX(i), soft = !instant && !reduced;
+    lock = soft && Math.abs(reel.scrollLeft - x) > 2 ? i : -1;
+    setCur(i, instant);
+    reel.scrollTo({ left: x, behavior: soft ? 'smooth' : 'instant' });
+    if (!soft) paintTrack();
+    applyBody(slides[i]);
+  };
+  let trackRaf = 0;
+  reel.addEventListener('scroll', () => {
+    if (!trackRaf) trackRaf = requestAnimationFrame(() => { trackRaf = 0; const i = paintTrack(); if (lock < 0) setCur(i); });
+    clearTimeout(settleT);
+    settleT = setTimeout(() => { lock = -1; setCur(paintTrack()); applyBody(slides[cur]); }, 140); // остановились — применяем
+  }, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel'].forEach((ev) => reel.addEventListener(ev, () => { lock = -1; }, { passive: true }));
+  reel.addEventListener('click', (e) => { const el = e.target.closest('.show__slide'); if (el) goSlide([...reel.children].indexOf(el)); });
+  tabsEl.addEventListener('click', (e) => { const b = e.target.closest('.show__tab'); if (b) goSlide(slides.indexOf(b.dataset.body)); });
+  $('#showPrev').addEventListener('click', () => goSlide(cur - 1));
+  $('#showNext').addEventListener('click', () => goSlide(cur + 1));
+  let trackW = 0;
+  const onTrackSize = () => { if (reel.clientWidth === trackW) return; trackW = reel.clientWidth; reel.scrollTo({ left: slideX(cur), behavior: 'instant' }); paintTrack(); };
+  if ('ResizeObserver' in window) new ResizeObserver(onTrackSize).observe(reel); else window.addEventListener('resize', onTrackSize);
+
+  const updateCounts = () => { // числа под значками, столбики бюджета, кнопка «Показать»
+    const d = t(), base = cars.filter((c) => matchOthers(c, 'body'));
+    $$('.show__tab', tabsEl).forEach((x) => {
+      const b = x.dataset.body, n = b === 'all' ? base.length : base.filter((c) => c.body === b).length;
+      $('.show__n', x).textContent = loading ? '' : n;
+      x.setAttribute('aria-label', d[b] + (loading ? '' : `. ${d.found(n)}`));
+      x.classList.toggle('is-zero', !loading && !n);
+    });
+    showInfo();
+    const bins = Array(BARS).fill(0), w = (bMax - bMin) / BARS;
+    cars.forEach((c) => { if (matchOthers(c, 'price')) bins[Math.max(0, Math.min(BARS - 1, Math.ceil((c.price - bMin) / w) - 1))]++; });
+    const top = Math.max(1, ...bins);
+    [...barsEl.children].forEach((el, i) => {
+      el.style.transform = `scaleY(${bins[i] ? 0.2 + 0.8 * bins[i] / top : 0.06})`;
+      el.classList.toggle('is-on', !i || bMin + i * w < fMax);
+    });
+    const n = cars.filter((c) => matchOthers(c)).length, go = $('#goCars');
+    go.textContent = loading ? d.loading : n ? d.goCars(n) : d.goNone;
+    go.classList.toggle('is-none', !loading && !n);
     $('#resetBtn').hidden = !filtersOn();
   };
+  const showBudget = () => {
+    const d = t(), any = fMax === Infinity;
+    budget.value = any ? bMax : fMax;
+    budget.style.setProperty('--p', ((budget.value - bMin) / (bMax - bMin) * 100).toFixed(2) + '%');
+    $('#budgetSum').textContent = any ? d.anyPrice : d.budgetTo(mln(fMax));
+    $('#budgetMonth').textContent = any ? d.budgetAny : d.perMonth(fmt(monthly(fMax, credit.defaultMonths)));
+    budget.setAttribute('aria-valuetext', any ? d.anyPrice : d.budgetTo(mln(fMax)));
+  };
+  let budgetT = 0;
+  budget.addEventListener('input', () => {
+    const v = +budget.value;
+    fMax = v >= bMax ? Infinity : v; shown = PAGE;
+    showBudget(); updateCounts();
+    clearTimeout(budgetT); budgetT = setTimeout(() => renderCars(true), 160); // карточки — когда палец замедлился
+  });
+  $('#goCars').addEventListener('click', () => { if (loading) return; if (cars.some((c) => matchOthers(c))) goTo('results'); else resetFilters(); });
+
   const renderChips = () => {
     const d = t();
     // пока каталог грузится, показываем все виды кузова
     const bodies = BODIES.filter((b) => loading || cars.some((c) => c.body === b));
     if (fBody !== 'all' && !bodies.includes(fBody)) fBody = 'all';
-    const tiles = ['all', ...bodies];
-    const bodyEl = $('#bodyChips');
-    bodyEl.style.setProperty('--n', tiles.length);
-    bodyEl.innerHTML = tiles.map((b) => `<button type="button" class="tile" data-body="${b}" aria-pressed="${b === fBody}">
-        <svg class="tile__ic" viewBox="0 30 400 130" aria-hidden="true">${BODY_IC[b]}</svg>
-        <span class="tile__name">${esc(d[b])}</span><span class="tile__n"></span></button>`).join('');
-    seg.innerHTML = '<span class="seg__thumb" aria-hidden="true"></span>' + PRICES.map((k) =>
-      `<button type="button" class="seg__btn" data-price="${k}" aria-pressed="${k === fPrice}">${esc(d[k === 'any' ? 'anyPrice' : k])}</button>`).join('');
-    placeThumb(true);
-    updateCounts();
+    const next = ['all', ...bodies];
+    if (next.join() !== slides.join() || !reel.children.length) {
+      slides = next;
+      reel.innerHTML = slides.map((b) => `<div class="show__slide" data-body="${b}"><div class="show__car">${b === 'all'
+        ? `<div class="show__all" data-n="${Math.min(3, bodies.length)}">${bodies.slice(0, 3).map((x, i) => bodyImg(x, 'p' + i)).join('')}</div>` : bodyImg(b)}</div></div>`).join('');
+    }
+    tabsEl.style.setProperty('--n', slides.length);
+    tabsEl.innerHTML = '<span class="show__thumb" aria-hidden="true"></span>' + slides.map((b) => `<button type="button" class="show__tab" data-body="${b}" aria-pressed="false">${b === 'all'
+      ? '<svg class="show__ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg>'
+      : `<svg class="show__ic show__ic--car" viewBox="0 20 400 135" aria-hidden="true" style="--car:#c9ced8"><use href="#car-${b}"/></svg>`}<span class="show__lbl">${esc(d[b])}</span><span class="show__n"></span></button>`).join('');
+    const prices = cars.map((c) => c.price).filter((p) => p > 0);
+    bMin = Math.ceil((prices.length ? Math.min(...prices) : 5e6) / STEP) * STEP;
+    bMax = Math.max(bMin + STEP * 4, Math.ceil((prices.length ? Math.max(...prices) : 25e6) / STEP) * STEP);
+    if (fMax >= bMax) fMax = Infinity; else if (fMax < bMin) fMax = bMin;
+    Object.assign(budget, { min: bMin, max: bMax, step: STEP });
+    if (barsEl.children.length !== BARS) barsEl.innerHTML = '<i></i>'.repeat(BARS);
+    showBudget(); updateCounts();
+    goSlide(slides.indexOf(fBody), true);
   };
-  $('#bodyChips').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-body]'); if (!b || b.dataset.body === fBody) return;
-    fBody = b.dataset.body; shown = PAGE;
-    $$('.tile', $('#bodyChips')).forEach((tl) => tl.setAttribute('aria-pressed', String(tl === b)));
-    updateCounts(); renderCars(true);
-  });
-  seg.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-price]'); if (!b || b.dataset.price === fPrice) return;
-    fPrice = b.dataset.price; shown = PAGE;
-    $$('.seg__btn', seg).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    placeThumb(false);
-    updateCounts(); renderCars(true);
-  });
-  matchMedia('(max-width: 760px)').addEventListener('change', () => placeThumb(true));
   $('#resetBtn').addEventListener('click', () => resetFilters());
   $('#sort').addEventListener('change', (e) => { sortBy = e.target.value; renderCars(true); });
   const renderBrands = () => {
@@ -386,7 +450,7 @@
     if (favOnly) { updateCounts(); if (!on) renderCars(false); }
   };
   const resetFilters = () => {
-    fBody = 'all'; fPrice = 'any'; fBrand = 'all'; query = ''; favOnly = false; shown = PAGE;
+    fBody = 'all'; fMax = Infinity; fBrand = 'all'; query = ''; favOnly = false; shown = PAGE;
     $('#q').value = ''; $('#brand').value = 'all';
     renderChips(); renderFavBtn(); renderCars(true);
   };
@@ -394,7 +458,7 @@
 
   const filtered = () => {
     const words = queryWords(query);
-    const list = cars.filter((c) => (fBody === 'all' || c.body === fBody) && PRICE[fPrice](c.price)
+    const list = cars.filter((c) => (fBody === 'all' || c.body === fBody) && inBudget(c.price)
       && (fBrand === 'all' || c.brand === fBrand)
       && (!favOnly || favs.has(c.slug))
       && words.every((w) => `${c.name} ${c.year}`.toLowerCase().includes(w)));
@@ -1176,7 +1240,7 @@
     const wish = [fBrand !== 'all' ? fBrand : '', query.trim()].filter(Boolean).join(' ');
     if (wish && !pickForm.wish.value) pickForm.wish.value = wish;
     if (fBody !== 'all') pickForm.body.value = fBody;
-    const cap = { p1: 8e6, p2: 15e6 }[fPrice];
+    const cap = fMax === Infinity ? 0 : fMax;
     if (cap && !pickForm.budget.value) pickForm.budget.value = cap.toLocaleString('ru-RU').replace(/\s/g, ' ');
     goTo('pickReq');
     setTimeout(() => pickForm.wish.focus({ preventScroll: true }), 1300);

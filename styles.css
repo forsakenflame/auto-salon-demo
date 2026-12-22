@@ -148,14 +148,12 @@ main, .footer { overflow-x: clip; }
 
 /* Панель подбора */
 .finder {
-  --fp: 22px;
-  display: grid; gap: 22px; padding: var(--fp); border-radius: var(--r);
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)), var(--surface);
-  border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 24px 50px -30px rgba(0,0,0,.8);
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); border-radius: 26px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 34px 70px -40px rgba(0,0,0,.9);
 }
-.finder__top { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 10px; }
-.finder__row { display: grid; gap: 20px; }
-.finder__group { min-width: 0; }
+.finder__side { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: clamp(18px, 2.6vw, 34px); min-width: 0; }
+.finder__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 10px; }
+.finder__go { min-height: 56px; font-variant-numeric: tabular-nums; }
 .finder__label { margin: 0 0 10px; font-size: 13px; font-weight: 500; color: var(--ink-soft); letter-spacing: .02em; }
 
 .search { position: relative; display: block; }
@@ -184,63 +182,66 @@ main, .footer { overflow-x: clip; }
 /* iPhone увеличивает страницу при нажатии на поле со шрифтом меньше 16px */
 @media (hover: none) { .pick--ghost select { font-size: 16px; } }
 
-/* Кузов — плитки-«боксы шоурума»: объёмный силуэт машины на подсвеченном полу.
-   Выбранная машина становится синей и включает фары; при наведении фары тоже загораются. */
-.tiles { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; }
-.tile {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 8px;
-  min-height: 112px; padding: 10px 14px 12px; border-radius: 14px; border: 1px solid var(--line); overflow: hidden;
-  background: radial-gradient(85% 50% at 50% 72%, rgba(160, 190, 230, .09), transparent 70%), linear-gradient(180deg, #171a2a, #0c0e17);
-  color: var(--ink-soft); text-align: left; cursor: pointer;
-  transition: border-color .18s var(--ease), transform .14s var(--ease);
-}
-/* подсветка пола выбранной плитки — отдельным слоем, чтобы менялась плавно (фон сам не анимируется) */
-.tile::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s var(--ease);
-  background: radial-gradient(85% 55% at 50% 72%, rgba(228, 43, 56, .26), transparent 70%), linear-gradient(180deg, rgba(228, 43, 56, .07), transparent 60%);
-}
-.tile__ic { position: relative; grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 400 / 130; overflow: visible; transition: transform .5s var(--ease); }
-.tile__ic .tc__on, .tile__ic .tc__lamp { opacity: 0; will-change: opacity; transition: opacity .35s var(--ease); }
-.tile__name { position: relative; font-size: 15px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile__n {
-  position: relative; min-width: 24px; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, .06);
-  font-size: 12px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink-soft);
-}
-.tile__n:empty { visibility: hidden; }
-.tile[aria-pressed="true"] { border-color: var(--accent); }
-.tile[aria-pressed="true"]::before { opacity: 1; }
-.tile[aria-pressed="true"] .tc__on, .tile[aria-pressed="true"] .tc__lamp { opacity: 1; }
-.tile[aria-pressed="true"] .tile__n { background: var(--accent); color: var(--accent-ink); }
-.tile.is-zero { opacity: .45; }
-.tile:active { transform: scale(.97); }
+/* Мини-шоурум: машина на подсвеченном полу, кузов листается свайпом */
+.show { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2.2vw, 28px) 0 clamp(14px, 1.6vw, 20px); background: radial-gradient(60% 34% at 50% 68%, rgba(228, 43, 56, .34), transparent 72%), linear-gradient(180deg, #1b1f38 0%, #12152a 58%, #0b0c14 66%, #10121c 100%); }
+.show__head { position: relative; z-index: 2; padding: 0 clamp(18px, 2.6vw, 32px); }
+.show__name { margin: 0; font: italic 800 clamp(34px, 4.4vw, 60px)/1 var(--font-d); letter-spacing: -.03em; }
+.show__info { margin: 8px 0 0; min-height: 1.4em; color: #c4c8da; font-size: 16px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.show__head.is-swap > * { animation: showSwap .4s var(--ease) both; }
+@keyframes showSwap { from { opacity: 0; transform: translateX(18px); } }
+.show__stage { position: relative; margin-top: -10px; }
+.show__track { position: relative; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-inline: 13%; -webkit-tap-highlight-color: transparent; }
+.show__track::-webkit-scrollbar { display: none; }
+.show__slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; cursor: pointer; }
+.show__slide.is-on { position: relative; z-index: 2; cursor: default; }
+.show__car { will-change: transform, opacity; transform-origin: 50% 70%; }
+.show__car img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.show__all { position: relative; aspect-ratio: 1080 / 600; }
+.show__all img { position: absolute; width: 66%; }
+.show__all .p0 { left: 17%; bottom: 0; width: 70%; z-index: 3; }
+.show__all .p1 { left: -5%; bottom: 25%; width: 60%; z-index: 1; }
+.show__all .p2 { right: -5%; bottom: 27%; width: 57%; z-index: 2; }
+.show__nav { position: absolute; z-index: 3; top: 50%; width: 48px; height: 48px; margin-top: -24px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(226, 230, 236, .18); background: rgba(12, 13, 22, .72); color: var(--ink); cursor: pointer; transition: transform .16s var(--ease), opacity .2s var(--ease), background-color .16s var(--ease); }
+.show__nav--prev { left: 18px; } .show__nav--next { right: 18px; }
+.show__nav:disabled { opacity: 0; pointer-events: none; }
+.show__nav:active { transform: scale(.9); background: var(--accent); }
+.show__tabs { position: relative; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); margin: 12px clamp(12px, 2vw, 24px) 0; padding: 5px; border-radius: 18px; background: rgba(5, 6, 12, .72); }
+.show__thumb { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / var(--n, 5)); border-radius: 13px; background: linear-gradient(180deg, #ee3a47, #cf1826); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 20px -10px rgba(228, 43, 56, .9); transform: translateX(calc(var(--c, 0) * 100%)); transition: transform .45s var(--ease); }
+.show__tab { position: relative; display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 66px; padding: 6px 2px; border: 0; border-radius: 13px; background: none; color: #c4c8da; cursor: pointer; transition: color .2s var(--ease), transform .14s var(--ease), opacity .2s var(--ease); -webkit-tap-highlight-color: transparent; }
+.show__tab[aria-pressed="true"] { color: #fff; }
+.show__tab.is-zero:not([aria-pressed="true"]) { opacity: .5; }
+.show__tab:active { transform: scale(.94); }
+.show__ic { height: 22px; width: 22px; fill: currentColor; } .show__ic--car { width: min(62px, 92%); }
+.show__lbl { font-size: 13px; font-weight: 600; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.show__n { font-size: 13px; line-height: 1.2; min-height: 1.2em; font-variant-numeric: tabular-nums; }
 @media (hover: hover) {
-  .tile:not([aria-pressed="true"]):hover { border-color: rgba(226, 230, 236, .28); }
-  .tile:hover .tc__lamp { opacity: 1; }
-  .tile:hover .tile__ic { transform: translateX(-4px); }
+  .show__nav:hover { background: var(--accent); }
+  .show__tab:not([aria-pressed="true"]):hover { color: #fff; }
 }
 
-
-/* Цена — переключатель со скользящей подсветкой */
-.seg {
-  --cols: 4; --rows: 1;
-  position: relative; display: inline-grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); padding: 4px;
-  border-radius: 14px; border: 1px solid var(--line); background: var(--bg);
+/* Бюджет: столбики показывают, где сколько машин */
+.budget__top { display: grid; grid-template-columns: minmax(0, 1fr); }
+.budget .finder__label { margin: 0 0 4px; font-size: 15px; }
+.budget__sum { font: italic 800 clamp(30px, 3vw, 40px)/1.1 var(--font-d); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.budget__month { margin: 6px 0 0; color: var(--ink-soft); font-size: 15px; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.budget__bars { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; height: 54px; margin: 10px 13px -13px; }
+.budget__bars i { border-radius: 4px 4px 0 0; background: rgba(226, 230, 236, .16); transform: scaleY(.06); transform-origin: 50% 100%; transition: transform .4s var(--ease), background-color .2s var(--ease); }
+.budget__bars i.is-on { background: #e22a37; }
+.budget input[type=range] { display: block; height: 44px; touch-action: pan-y; }
+.budget input[type=range]::-webkit-slider-thumb { width: 32px; height: 32px; margin-top: -13px; }
+@media (max-width: 960px) {
+  .finder { grid-template-columns: minmax(0, 1fr); }
 }
-.seg__thumb {
-  position: absolute; left: 4px; top: 4px; border-radius: 10px; background: var(--accent);
-  width: calc((100% - 8px) / var(--cols)); height: calc((100% - 8px) / var(--rows));
-  transform: translate(calc(var(--c, 0) * 100%), calc(var(--r, 0) * 100%)); transition: transform .45s var(--ease);
-  box-shadow: 0 6px 18px -6px rgba(228, 43, 56, .6);
+@media (max-width: 600px) {
+  .finder { margin-inline: calc(8px - var(--pad)); border-radius: 22px; }
+  .finder__side { padding: 18px 16px 16px; gap: 16px; }
+  .show__track { padding-inline: 8%; }
+  .show__stage { margin-top: 0; }
+  .show__nav { display: none; } /* на телефоне листают пальцем */
+  .show__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* название крупно написано над машиной */
+  .show__tab { min-height: 58px; }
 }
-.seg__thumb.no-anim { transition: none; }
-.seg__btn {
-  position: relative; z-index: 1; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: none;
-  color: var(--ink-soft); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer;
-  transition: color .25s var(--ease), transform .14s var(--ease);
-}
-.seg__btn[aria-pressed="true"] { color: var(--accent-ink); }
-.seg__btn:active { transform: scale(.96); }
-@media (hover: hover) { .seg__btn:not([aria-pressed="true"]):hover { color: var(--ink); } }
+@media (prefers-reduced-motion: reduce) { .show__head.is-swap > * { animation: none; } .show__thumb, .budget__bars i { transition: none; } }
 
 /* Строка результата */
 .results { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 26px 0 18px; }
@@ -253,18 +254,7 @@ main, .footer { overflow-x: clip; }
 }
 @media (hover: hover) { .reset-link:hover { text-decoration-color: var(--accent); } }
 
-@media (max-width: 1060px) {
-  /* плитки кузова — одна листаемая строка */
-  .tiles { display: flex; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--fp)); padding-inline: var(--fp); scroll-padding-inline: var(--fp); scroll-snap-type: x proximity; }
-  .tiles::-webkit-scrollbar { display: none; }
-  .tile { flex: 0 0 auto; min-width: 158px; min-height: 104px; scroll-snap-align: start; } /* длинное казахское название расширяет плитку */
-  .tile__ic { width: 130px; justify-self: center; }
-}
 @media (max-width: 760px) {
-  .finder { --fp: 16px; gap: 18px; }
-  .finder__top { grid-template-columns: minmax(0, 1fr); }
-  .seg { --cols: 2; --rows: 2; display: grid; }
-  .seg__btn { padding: 0 8px; }
   .results__tools { width: 100%; }
   .results__tools .pick--ghost { flex: 1 1 auto; }
   .results__tools .fav-toggle { flex: 0 0 auto; }

@@ -57,7 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -99,7 +99,6 @@
       </linearGradient>
       <radialGradient id="cTire"><stop offset=".64" stop-color="#000"/><stop offset=".7" stop-color="#2c3238"/><stop offset=".84" stop-color="#121519"/><stop offset="1" stop-color="#050607"/></radialGradient>
       <radialGradient id="cShadow"><stop offset="0" stop-color="#000" stop-opacity=".8"/><stop offset=".6" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      <radialGradient id="tLamp"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#cfe6ff" stop-opacity=".9"/><stop offset="1" stop-color="#6fb2ff" stop-opacity="0"/></radialGradient>
       <symbol id="cw" viewBox="-30 -30 60 60">
         <circle r="29.4" fill="url(#cTire)"/>
         <path d="M-24.11 -11.24A26.6 26.6 0 0 1 24.11 -11.24" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.2"/>
@@ -174,29 +173,43 @@
           <p class="sec-lead" data-i18n="catLead">Новые машины и&nbsp;с&nbsp;пробегом&nbsp;— все проверены и&nbsp;юридически чистые. Платёж в&nbsp;месяц посчитан без первоначального взноса.</p>
         </div>
         <div class="finder reveal">
-          <div class="finder__top">
-            <label class="search">
-              <span class="sr" data-i18n="searchLabel">Поиск по марке и модели</span>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-              <input id="q" type="search" placeholder="Марка или модель" data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search" maxlength="40">
-            </label>
-            <label class="pick">
-              <span class="sr" data-i18n="brandLabel">Марка</span>
-              <select id="brand"></select>
-            </label>
+          <div class="show" id="show">
+            <div class="show__head">
+              <p class="show__name" id="showName"></p>
+              <p class="show__info" id="showInfo"></p>
+            </div>
+            <div class="show__stage">
+              <div class="show__track" id="showTrack"></div>
+              <button type="button" class="show__nav show__nav--prev" id="showPrev" aria-label="Предыдущий кузов" data-i18n-aria="showPrev"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+              <button type="button" class="show__nav show__nav--next" id="showNext" aria-label="Следующий кузов" data-i18n-aria="showNext"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+            </div>
+            <div class="show__tabs" id="bodyChips" role="group" aria-label="Кузов" data-i18n-aria="bodyAria"></div>
           </div>
-          <div class="finder__row">
-            <div class="finder__group finder__group--body">
-              <p class="finder__label" id="bodyLbl" data-i18n="bodyAria">Кузов</p>
-              <div class="tiles" id="bodyChips" role="group" aria-labelledby="bodyLbl"></div>
+          <div class="finder__side">
+            <div class="budget">
+              <div class="budget__top">
+                <label class="finder__label" for="budget" data-i18n="budgetLbl">Бюджет</label>
+                <output class="budget__sum" id="budgetSum" for="budget"></output>
+                <p class="budget__month" id="budgetMonth"></p>
+              </div>
+              <div class="budget__bars" id="budgetBars" aria-hidden="true"></div>
+              <input type="range" id="budget" min="0" max="100" value="100">
             </div>
-            <div class="finder__group finder__group--price">
-              <p class="finder__label" id="priceLbl" data-i18n="priceAria">Цена</p>
-              <div class="seg" id="priceChips" role="group" aria-labelledby="priceLbl"></div>
+            <div class="finder__top">
+              <label class="search">
+                <span class="sr" data-i18n="searchLabel">Поиск по марке и модели</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+                <input id="q" type="search" placeholder="Поиск" data-i18n-ph="searchPh" autocomplete="off" enterkeyhint="search" maxlength="40">
+              </label>
+              <label class="pick">
+                <span class="sr" data-i18n="brandLabel">Марка</span>
+                <select id="brand"></select>
+              </label>
             </div>
+            <button type="button" class="btn btn--accent btn--wide finder__go" id="goCars"></button>
           </div>
         </div>
-        <div class="results">
+        <div class="results" id="results">
           <div class="results__count">
             <p class="found" id="found" aria-live="polite"></p>
             <button type="button" class="reset-link" id="resetBtn" hidden data-i18n="resetShort">Сбросить</button>
@@ -547,8 +560,8 @@
     <button type="button" class="lb__x" id="lbX" aria-label="Закрыть" data-i18n-aria="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <script src="data.js?v=1" defer></script>
-  <script src="i18n.js?v=3" defer></script>
-  <script src="script.js?v=3" defer></script>
+  <script src="i18n.js?v=4" defer></script>
+  <script src="script.js?v=4" defer></script>
   <script type="module" src="car.js?v=4"></script>
 </body>
 </html>
