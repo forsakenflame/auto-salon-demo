@@ -184,6 +184,8 @@
     const s = String(v || '').trim().split(/\s+/)[0] || '';
     const m = /^https?:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(s);
     if (m) return `https://lh3.googleusercontent.com/d/${m[1]}=w${w}`;
+    // свои фото лежат в двух размерах: имя.webp — для окна машины, имя-s.webp — для карточки
+    if (w <= 800 && /^img\/cars\/.+\.webp$/.test(s)) return s.replace(/\.webp$/, '-s.webp');
     return /^https?:\/\/|^img\//.test(s) ? s : '';
   };
   // Фото с Диска грузим без адреса сайта (referrerpolicy): по нему Google ограничивает частые запросы.
@@ -618,11 +620,18 @@
   const looped = () => slideCount > 1;
   const off = () => (looped() ? Math.min(slideCount, 3) : 0);
   const galW = () => track.getBoundingClientRect().width || 1; // точная ширина кадра (clientWidth округляет)
-  const cloneOf = (html) => html.replace('<div class="gal__slide', '<div aria-hidden="true" class="is-clone gal__slide');
+  const cloneOf = (html) => html.replace('<div class="gal__slide', '<div aria-hidden="true" class="is-clone gal__slide').replace(/<a /g, '<a tabindex="-1" ');
+  // Подпись под фото-примером: автор и лицензия (RA_CREDITS в data.js). У фото салона подписи нет.
+  const creditHTML = (src) => {
+    const m = /^img\/cars\/(.+)\.webp$/.exec(src), k = m && (window.RA_CREDITS || {})[m[1]];
+    if (!k) return '';
+    const link = (href, text) => (href ? `<a href="${esc(href)}" target="_blank" rel="noopener nofollow">${esc(text)}</a>` : esc(text));
+    return `<span class="gal__credit"><span class="gal__credit-t">${esc(t().photoDemo)}</span> · ${link(k[2], k[0])}, ${link(k[3], k[1])}</span>`;
+  };
   const fillGallery = (c) => {
     const d = t();
     const slides = c.photosBig.length
-      ? c.photosBig.map((src, i) => `<div class="gal__slide gal__slide--photo"><img class="gal__bg" src="${esc(src)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" ${i ? 'loading="lazy"' : ''} onerror="raImgErr(this)">${imgHTML(src, c, i === 0)}</div>`)
+      ? c.photosBig.map((src, i) => `<div class="gal__slide gal__slide--photo"><img class="gal__bg" src="${esc(src)}" alt="" aria-hidden="true" referrerpolicy="no-referrer" ${i ? 'loading="lazy"' : ''} onerror="raImgErr(this)">${imgHTML(src, c, i === 0)}${creditHTML(src)}</div>`)
       : [silSVG(c.body, c.hex), viewSVG(c, false), viewSVG(c, true)].map((svg, i) =>
           `<div class="gal__slide">${svg}<span class="gal__cap" data-v="${i}">${esc([d.views.side, d.views.front, d.views.rear][i])} · ${esc(d.drawNote)}</span></div>`);
     slideCount = slides.length; slideNow = 0;
@@ -804,7 +813,7 @@
     lbTimer = setTimeout(() => { lb.hidden = true; lbImg.style.cssText = ''; }, 300);
     if (lbFocus && lbFocus.isConnected) lbFocus.focus({ preventScroll: true });
   };
-  track.addEventListener('click', (e) => { if (e.target.closest('.gal__slide--photo')) openLb(slideNow); });
+  track.addEventListener('click', (e) => { if (!e.target.closest('a') && e.target.closest('.gal__slide--photo')) openLb(slideNow); });
   $('#galFull').addEventListener('click', (e) => openLb(slideNow, e.detail === 0));
   $('#lbX').addEventListener('click', closeLb);
   $('#lbPrev').addEventListener('click', () => lbStep(-1));
@@ -868,6 +877,7 @@
   const fillModal = (c, keepSlide) => {
     const d = t();
     if (keepSlide) { // при смене языка подписи меняем, а листалку не сбрасываем
+      $$('.gal__credit-t', track).forEach((x) => { x.textContent = d.photoDemo; });
       $$('.gal__cap', track).forEach((cap) => { const i = +cap.dataset.v; cap.textContent = `${[d.views.side, d.views.front, d.views.rear][i]} · ${d.drawNote}`; });
       $('#galTag').innerHTML = tag(c);
     } else fillGallery(c);

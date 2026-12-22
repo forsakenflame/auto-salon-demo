@@ -365,7 +365,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <datalist id="brands"></datalist>
 
-  <script src="data.js?v=72"></script>
+  <script src="data.js?v=73"></script>
   <script>
   (() => {
     'use strict';
@@ -507,6 +507,7 @@
       const s = String(p || '');
       const m = /^https?:\/\/(?:drive|docs)\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/.exec(s);
       if (m) return `https://lh3.googleusercontent.com/d/${m[1]}=w${w}`;
+      if (/^img\/cars\/.+\.webp$/.test(s)) return s.replace(/\.webp$/, '-s.webp');
       return /^(https:\/\/|img\/)/.test(s) ? s : '';
     };
     const CAR_IC = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40v-6l6-2 7-9h20l8 9 7 2v6"/><path d="M8 40h48"/><circle cx="19" cy="41" r="5"/><circle cx="45" cy="41" r="5"/></svg>';

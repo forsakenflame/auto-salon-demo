@@ -967,3 +967,10 @@ h2 em { font-style: inherit; }
 }
 
 @media (min-width: 601px) and (max-width: 860px) { .hero .c3 { width: 84%; margin: 4% 0 3%; } }
+
+/* Подпись автора на фото-примере (окно машины) */
+.gal__credit { position: absolute; left: 10px; bottom: 28px; z-index: 1; max-width: calc(100% - 76px); padding: 5px 9px; border-radius: 8px; background: rgba(8, 10, 14, .72); color: #fff; font: 500 12px/1.35 var(--font-t); letter-spacing: 0; cursor: default; overflow-wrap: anywhere; }
+.gal__credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (hover: hover) { .gal__credit a:hover { text-decoration-thickness: 2px; } }
+.gal__track:has(.gal__slide--photo) ~ .gal__dots span { background: rgba(255, 255, 255, .55); box-shadow: 0 0 3px rgba(0, 0, 0, .6); }
+.gal__track:has(.gal__slide--photo) ~ .gal__dots span.is-on { background: #fff; }
