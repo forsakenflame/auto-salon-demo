@@ -260,6 +260,16 @@ const line = (g, pts, w = 0.008, c = SEAM) => { g.beginPath(); if (typeof pts ==
 const along = (pts) => { if (pts.length === 2) return (k) => [mix(pts[0][0], pts[1][0], k), mix(pts[0][1], pts[1][1], k)]; const c = new THREE.CatmullRomCurve3(pts.map(([a, b]) => new THREE.Vector3(a, b, 0)), false, 'centripetal'); return (k) => { const p = c.getPoint(clamp(k)); return [p.x, p.y]; }; };
 const spline = (pts, n) => { const f = along(pts); return Array.from({ length: n + 1 }, (_, i) => f(i / n)); };
 
+// где проходит шов двери на высоте y (rear — задний, он огибает арку) — ручка ставится перед ним и никогда его не пересекает
+const bez = (a, b, c, d, t) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d;
+function seamX(S, y, rear) {
+  const [, d2, d3] = S.doors, e = S.WR - S.ARCH;
+  const P = rear ? [[d3, 1.25], [d3, 1.02], [S.WR - S.ARCH * 0.86, 0.95], [e - S.clad - 0.05, 0.72]] : [[d2 + 0.03, 1.25], [d2 + 0.03, 1], [d2 + 0.01, 0.65], [d2 - 0.01, 0.25]];
+  let a = 0, b = 1; for (let i = 0; i < 24; i++) { const t = (a + b) / 2; if (bez(P[0][1], P[1][1], P[2][1], P[3][1], t) > y) a = t; else b = t; }
+  return bez(P[0][0], P[1][0], P[2][0], P[3][0], a);
+}
+const GRIP = 0.105;                                           // половина длины ручки
+const grips = (S, G) => [false, true].map((rear) => { let x = S.doors[rear ? 2 : 1] - 0.2, y; for (let i = 0; i < 4; i++) { y = G.crease(x) + S.grip; x = Math.min(seamX(S, y - 0.035, rear), seamX(S, y + 0.03, rear)) - 0.05 - GRIP; } return [x, y]; });
 const sideMap = (S, G) => canvasMap(2048, 512, -2.6, 2.6, 0, 1.3, (g) => {
   const { WF, WR, WY } = S, A = S.ARCH, k = S.clad;         // k — ширина чёрной накладки арки
   g.fillStyle = BLACK; g.beginPath();
@@ -270,7 +280,6 @@ const sideMap = (S, G) => canvasMap(2048, 512, -2.6, 2.6, 0, 1.3, (g) => {
   line(g, (c) => { c.moveTo(d1 + 0.02, 1.25); c.bezierCurveTo(d1, 1, d1 - 0.03, 0.75, d1 + 0.02, lo(d1)); });
   line(g, (c) => { c.moveTo(d2 + 0.03, 1.25); c.bezierCurveTo(d2 + 0.03, 1, d2 + 0.01, 0.65, d2 - 0.01, lo(d2)); });
   line(g, (c) => { c.moveTo(d3, 1.25); c.bezierCurveTo(d3, 1.02, WR - A * 0.86, 0.95, WR - A - k - 0.05, 0.72); c.bezierCurveTo(WR - A - k - 0.09, 0.62, WR - A - k - 0.1, 0.5, WR - A - k - 0.1, lo(0.8)); });
-  for (const x of [d2 - 0.17, d3 - 0.2]) line(g, (c) => { c.roundRect(x - 0.13, G.crease(x) + S.grip - 0.026, 0.26, 0.052, 0.025); }, 0.006);
   if (S.sillTrim) line(g, [[d1 + 0.05, sill(d1) - 0.06], [WR - A - k - 0.1, sill(0.8) - 0.06]], 0.013, TRIM);
   if (k > 0.03) for (const x of [WF, WR]) line(g, (c) => { c.arc(x, WY, A + k * 0.4, 0, 7); }, 0.008, LIP);
   line(g, (c) => { c.roundRect(S.flap || WR + 0.36, G.crease(1.9) + 0.03, 0.15, 0.12, 0.03); }, 0.006);
@@ -366,6 +375,8 @@ function paint(uni, kind, maps, S) {
         INNER`.replace('GLASS_T', kind === 'inner' ? '.6' : '(.5 - .16 * gT)').replace('INNER', kind === 'inner' ? 'diffuseColor.rgb = mix(vec3(.05, .05, .052), vec3(.004), glass); kRough = .9; kMetal = 0.; kCoat = 0.;' : ''))
       // блик на стекле остаётся ярким, хотя само стекло прозрачное
       .replace('#include <opaque_fragment>', (kind === 'cabin' ? 'diffuseColor.a = min(1., diffuseColor.a + (vB.x < -.999 ? .08 : .3) * dot(totalSpecular + clearcoatSpecularDirect + clearcoatSpecularIndirect, vec3(.333)));\n' : '') + '#include <opaque_fragment>')
+      // изнанка и днище кузова не блестят;  лобовое стекло: без яркого пятна от студийной лампы, когда машина едет прямо на зрителя
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + (kind === 'cabin' ? 'reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, min(reflectedLight.indirectSpecular, vec3(.03)), gF); clearcoatSpecularIndirect = mix(clearcoatSpecularIndirect, min(clearcoatSpecularIndirect, vec3(.05)), gF);' : kind === 'body' ? 'if (!gl_FrontFacing || (n0.y < -.2 && vP.y < .5)) { reflectedLight.indirectSpecular *= .06; reflectedLight.directSpecular *= .06; clearcoatSpecularIndirect *= 0.; clearcoatSpecularDirect *= 0.; }' : ''))
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = kRough;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = kMetal;')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.clearcoat = clamp(kCoat, 0., 1.);');
@@ -464,7 +475,16 @@ function detail(S, G) {
   const { WF, WR, WY } = S, A = S.ARCH, [d1, d2, d3] = S.doors;
   for (const s of [-1, 1]) {
     if (S.win.trim !== 'none') add(S.win.trim || 'chrome', tube(G.ring.filter((_, i) => i % 2 === 0).map(([x, y]) => [x, y, s * (G.cabinZ(x, y) + 0.001)]), 0.0085, 170, true, 6));
-    for (const x of [d2 - 0.17, d3 - 0.2]) { const y = G.crease(x) + S.grip; add('painted', put(rbox(0.23, 0.026, 0.032, 0.012), x, y, s * (G.sideZ(x, y) + 0.004))); }
+    // ручки: скоба в цвет кузова над тёмной выемкой для пальцев
+    for (const [x, y] of grips(S, G)) {
+      const n = (r) => r ** 1.5, cup = (p, q) => { const a = p * Math.PI * 2, px = x + 0.062 * q * Math.cos(a), py = y - 0.004 + 0.03 * q * Math.sin(a); return new THREE.Vector3(px, py, s * (G.sideZ(px, py) + 0.0025)); };
+      add('gloss', quadGrid(36, 6, cup));
+      add('painted', quadGrid(40, 16, (p, q) => {
+        const u = p * 2 - 1, a = q * Math.PI * 2 * s, end = Math.sqrt(Math.max(0, 1 - Math.abs(u) ** 8)), px = x + u * GRIP, out = 0.004 + 0.026 * (1 - n(Math.abs(u) ** 2));
+        const f = (v) => Math.sign(v) * Math.abs(v) ** 0.75;
+        return new THREE.Vector3(px, y + 0.004 + f(Math.sin(a)) * 0.0135 * end, s * (G.sideZ(px, y) + out + f(Math.cos(a)) * 0.0085 * end));
+      }));
+    }
     // кромки арок: на внедорожниках — пластик, на легковых — тонкая тень
     for (const x of [WF, WR]) { const pt = []; for (let i = 0; i <= 26; i++) { const a = mix(-0.12, Math.PI + 0.12, i / 26), px = x + Math.cos(a) * (A + 0.004), py = WY + Math.sin(a) * (A + 0.004); pt.push([px, py, s * (G.sideZ(px, Math.max(py, G.bot(px) + 0.02)) - 0.004)]); } add('black', tube(pt, S.clad > 0.03 ? 0.015 : 0.007, 48, false, 6)); }
     // зеркало: корпус, чёрное основание, стекло, повторитель
@@ -504,7 +524,7 @@ function detail(S, G) {
   const seat = (x, z, w, bench) => {
     add('seats', put(rbox(0.5, 0.14, w, 0.05), x - 0.2, Y(0.98), z));
     add('seats', put(rbox(0.13, 0.56 * I[2], w, 0.05, (u, t, r) => [u * 0.065 - 0.035 * r * r, (t - 0.5) * 0.56 * I[2], r * w / 2 * (1 - 0.18 * t)]), x + 0.09, Y(1.17), z, 0, 0, -0.2));
-    for (const k of bench ? [-0.6, -0.2, 0.2, 0.6] : [-0.5, 0.5]) add('stitch', tube([[x - 0.0, Y(0.95), z + k * w / 2], [x + 0.018, Y(1.15), z + k * w / 2], [x + 0.08, Y(1.4), z + k * w * 0.42]], 0.006, 8, false, 5));
+    if (!bench) for (const k of [-0.5, 0.5]) add('stitch', tube([[x - 0.0, Y(0.95), z + k * w / 2], [x + 0.018, Y(1.15), z + k * w / 2], [x + 0.08, Y(1.4), z + k * w * 0.42]], 0.006, 8, false, 5));
     if (!bench) for (const k of [-1, 1]) add('seats', put(rbox(0.12, 0.4 * I[2], 0.07, 0.03), x + 0.03, Y(1.12), z + k * w * 0.46, 0, 0, -0.2));
   };
   const head = (x, z) => { add('seats', put(rbox(0.09, 0.14, 0.23, 0.035), x + 0.16, Y(1.5), z, 0, 0, -0.12)); for (const k of [-0.05, 0.05]) add('chrome', tube([[x + 0.14, Y(1.4), z + k], [x + 0.155, Y(1.46), z + k]], 0.006, 2, false, 5)); };
@@ -649,19 +669,28 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
   let cur = 0, aim = yaw, spin = 0, anim = null, raf = 0, last = 0, dead = false, drag = null, vel = 0;
   const from = new THREE.Color(), to = new THREE.Color(color); let mTo = uni.uMatte.value, mFrom = mTo, cT = 1, cT0 = 0;
   const syncMirror = () => { mPaint.color.copy(uni.uPaint.value); const m = uni.uMatte.value; mPaint.roughness = mix(0.38, 0.62, m); mPaint.metalness = mix(0.4, 0.12, Math.max(m, smooth(0.15, 0.7, uni.uPaint.value.g))); mPaint.clearcoat = 1 - m; };
-  let leanK = 0, leanS = 0, leanTo = 0, dive = 0;         // движение вслед за прокруткой: добавляется поверх остальных
+  let leanK = 0, leanS = 0, leanTo = 0, dive = 0, lean = 0, shot = null, fine = 1;         // движение вслед за прокруткой: добавляется поверх остальных
   const lights = (k) => { white.emissiveIntensity = 0.12 + 1.6 * k; eye.emissiveIntensity = 0.08 + 0.75 * k; red.emissiveIntensity = 0.35 + 1.1 * k; };
   const draw = () => {
     car.rotation.y = mix(cur, leanTo, leanK);
-    tilt.rotation.z = dive; tilt.position.y = 0;
+    tilt.rotation.z = dive; tilt.rotation.x = lean; tilt.position.y = 0;
     for (const s of spins) s.rotation.z = spin + leanS;
     renderer.render(scene, cam);
+  };
+  // Камера «как у дороги»: стоит на высоте h, машина в точке (x, z) перед ней. Кадр — окно шириной view метров вокруг машины,
+  // поэтому вблизи видно настоящую перспективу, а издалека машина видна почти прямо, на уровне глаз.
+  const aimCam = () => {
+    const { x, z, h, view: v, pad = 0, foot = 0.22 } = shot, n = 0.8, k = n / z, H = v / 2, a = v * (0.5 + pad);
+    cam.position.set(-x, h, z); cam.rotation.set(0, 0, 0); cam.near = n; cam.far = z + 12; cam.updateMatrixWorld();
+    cam.projectionMatrix.makePerspective((x - a) * k, (x + a) * k, (H * (1 - foot + pad) - h) * k, (-H * (foot + pad) - h) * k, n, cam.far);
+    cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   };
   const size = () => {
     const w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * fine);
     renderer.setSize(w, h, false);
+    if (shot) { aimCam(); draw(); return; }
     cam.aspect = w / h;
     // по ширине в кадр всегда помещается view метров
     const D = 17; cam.fov = 2 * Math.atan(view / 2 / D / cam.aspect) * 180 / Math.PI;
@@ -722,6 +751,8 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
     },
     // k — насколько машина повернулась (0…1) к углу a, metres — сколько проехала; без своей анимации, кадр в кадр с прокруткой
     steer(a) { steers.forEach((g) => { g.rotation.y = a; }); },   // повернуть передние колёса
+    // камера в точке дороги, наклон кузова (d — клевок носом, r — крен) и чёткость: маленькую вдали машину рисуем мельче, чтобы не рябила
+    ride(p, d = 0, r = 0, q = 1) { shot = p; dive = d; lean = r; if (q !== fine) { fine = q; const w = el.clientWidth, h = el.clientHeight; if (w && h) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * fine); renderer.setSize(w, h, false); } } aimCam(); },
     follow(k, metres, a = 0) { cur = Math.atan2(Math.sin(cur), Math.cos(cur)); leanK = k; leanS = metres / WY; leanTo = a; if (!raf && !dead) draw(); },
     turnTo(a = aim, ms = 1400) { const c0 = cur; run(ms, (t) => { cur = mix(c0, a, inOut(t)); }); },
     paint(hex, f, instant) {

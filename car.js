@@ -6,7 +6,7 @@
      pass  — для блоков ниже: въезжает справа, постоит посередине и уезжает влево, всё — от прокрутки. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inOut = (t) => t * t * (3 - 2 * t), outCubic = (t) => 1 - (1 - t) ** 3;
-let lib; const load = () => lib || (lib = import('./car3d.js?v=2'));
+let lib; const load = () => lib || (lib = import('./car3d.js?v=3'));
 const top0 = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
 const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLeft; return x; };
 
@@ -14,14 +14,14 @@ const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLef
    Считаем её как настоящую плоскость в перспективе (метры → пиксели), поэтому машина едет ровно по своей полосе.
    u — путь вдоль полосы в метрах: 0 — место остановки (середина поворота), минус — до него, плюс — после. */
 function bend(road, G) {
-  const D = 17, R = G.vw < 860 ? 9 : 11.5, X0 = R * (1 - Math.SQRT1_2), za = D + R * Math.SQRT1_2;
+  const D = 12.5, R = G.vw < 860 ? 8 : 9.5, X0 = R * (1 - Math.SQRT1_2), za = D + R * Math.SQRT1_2;
   const px = G.px, cx = G.x + G.w / 2, y0 = G.y + G.h * 0.78, hy = top0(road), h = (y0 - hy) / px;
   const at = (u, w = 0) => { // точка дороги; w — вбок от полосы машины, плюс — наружу поворота
     const a = Math.PI / 4 + u / R, t = clamp(a, 0, Math.PI / 2), s = Math.sin(t), c = Math.cos(t), over = (a - t) * R;
     return { x: X0 - R * (1 - c) - (a > t ? over : 0) + c * w, z: za - R * s - (a < t ? over : 0) - s * w, yaw: Math.PI / 2 - t };
   };
   const pr = (p) => { const k = D / Math.max(p.z, 3); return { x: cx + p.x * px * k, y: hy + h * px * k, k }; };
-  const kE = D / (za - R), out = (cx + G.w * 0.5 * kE + 30) / (px * kE);         // сколько метров до левого края экрана
+  const kE = D / (za - R), out = (cx + G.w * 0.62 * kE + 30) / (px * kE);         // сколько метров до левого края экрана
   const U = Math.PI / 4 * R + Math.max(0, out - (R - X0));
   const draw = () => {
     let cv = road.querySelector('canvas'); if (!cv) { cv = document.createElement('canvas'); road.append(cv); }
@@ -49,30 +49,44 @@ function bend(road, G) {
     const foot = g.createLinearGradient(0, hy + H * 0.84, 0, hy + H); foot.addColorStop(0, 'rgba(15,16,24,0)'); foot.addColorStop(1, '#0f1018');   // низ мягко уходит в фон каталога
     g.fillStyle = foot; g.fillRect(0, hy + H * 0.84, W, H * 0.16 + 1);
   };
-  return { at, pr, U, draw, x0: cx, y0 };
+  return { at, pr, U, R, h, draw, x0: cx, y0 };
 }
 
 function run(box) {
   const o = JSON.parse(box.dataset.car), move = box.dataset.move || 'drive', hero = move !== 'pass', yaw = o.yaw ?? 0.6, view = o.view || 5.6;
   const slope = move === 'climb' ? +(box.dataset.slope || 9) * Math.PI / 180 : 0;
   let c3 = null, begun = false, came = 1, pos = 0, vel = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null;
-  const MS = move === 'bend' ? 4800 : 3600, road = move === 'bend' ? box.closest('section').querySelector('.hero__road') : null;
+  const MS = move === 'bend' ? 5600 : 3600, road = move === 'bend' ? box.closest('section').querySelector('.hero__road') : null;
   let way = null;
+  // Подъезд: ровно едет около 60 км/ч, потом плавно тормозит до остановки. left — сколько метров ещё осталось в момент t (0…1).
+  const V = 17, CRUISE = 0.36, N = 2.1, left = (t) => { const T = MS / 1000, b = T * (1 - CRUISE); return t < CRUISE ? V * (T * (CRUISE - t) + b / N) : V * b / N * ((1 - t) / (1 - CRUISE)) ** N; };
+  // Подвеска: кузов — груз на пружине, сам клюёт носом при торможении, выпрямляется при остановке и кренится в повороте.
+  const sus = { d: 0, dv: 0, r: 0, rv: 0, u: null, v: 0 };
+  const swing = (u, dt) => {
+    const v = sus.u === null ? null : (u - sus.u) / dt, was = sus.v; sus.u = u; if (v === null) return true;
+    sus.v += (v - sus.v) * (1 - Math.exp(-dt * 14));
+    const acc = clamp((sus.v - was) / dt, -12, 12), curve = Math.sin(clamp(u / way.R + Math.PI / 4, 0, Math.PI / 2) * 2) / way.R;
+    const n = Math.ceil(dt / 0.008), h = dt / n, w = 8.5, D = -acc * 0.0034, L = clamp(sus.v * sus.v * curve * 0.006, 0, 0.045);
+    for (let i = 0; i < n; i++) { sus.dv += (w * w * (D - sus.d) - 0.7 * w * sus.dv) * h; sus.d += sus.dv * h; sus.rv += (w * w * (L - sus.r) - 0.9 * w * sus.rv) * h; sus.r += sus.rv * h; }
+    return Math.abs(sus.d) + Math.abs(sus.r) > 0.0003 || Math.abs(sus.dv) + Math.abs(sus.rv) > 0.002 || Math.abs(sus.v) > 0.02;
+  };
   const LAG = 0.75, TOP = hero ? (move === 'turn' ? 0.29 : 0.4) : 0.15;   // запаздывание за прокруткой (с) и предел скорости (доля пути в секунду)
   const measure = () => { const vw = document.documentElement.clientWidth; G = { vw, vh: innerHeight, w: box.offsetWidth, h: box.offsetHeight, x: left0(box), y: top0(box) }; G.px = G.w / view; if (road) { way = bend(road, G); way.draw(); } };
   const target = () => {
     if (hero) { const end = Math.max(260, Math.min(G.vh * 1.05, G.y + G.h * 0.8 - 60)); return clamp((scrollY - 20) / (end - 20)); }
     return clamp((scrollY + G.vh - G.y) / (G.vh + G.h));
   };
-  const place = () => {
-    let x = 0, y = 0, s = 1, turn = 0, to = 0, roll = 0;
+  const place = (dt = 0) => {
+    let alive = false, x = 0, y = 0, s = 1, turn = 0, to = 0, roll = 0;
     if (hero) {
       const e = 1 - came, away = G.x + G.w * 1.08, k = Math.pow(pos, 1.45);
-      if (way) { // строго по дороге: положение, размер и угол берём из её точки
-        const u = -150 * e + way.U * Math.pow(pos, 1.25), p = way.at(u), q = way.pr(p);
-        x = q.x - way.x0; y = q.y - way.y0; s = q.k; roll = u; to = p.yaw; turn = e > 0 ? 1 : clamp(pos * 12);
-        if (c3 && e === 0) c3.steer(0.34 * clamp(pos * 8) * clamp(p.yaw * 3));
-        box.style.setProperty('--beam', clamp((-u - 14) / 45).toFixed(3)); box.style.opacity = clamp((1 - e) * 7).toFixed(3);
+      if (way) { // строго по дороге: положение, размер и ракурс берём из её точки
+        const u = (e > 0 ? -left(came) : 0) + way.U * Math.pow(pos, 1.25), p = way.at(u), q = way.pr(p);
+        const ang = (d) => way.at(u + d).yaw, soft = (ang(-1.6) + ang(-0.8) + p.yaw + ang(0.8) + ang(1.6)) / 5;    // руль крутят плавно, а не рывком
+        x = q.x - way.x0; y = q.y - way.y0; s = q.k; roll = u; to = soft; turn = e > 0 ? 1 : clamp(pos * 12);
+        if (dt) alive = swing(u, dt);
+        if (c3) { c3.steer(clamp((ang(-0.6) - ang(2.6)) / 3.2 * 2.85, 0, 0.4)); c3.ride({ x: p.x, z: p.z, h: way.h, view, pad: 0.14 }, sus.d, sus.r, s < 0.3 ? 0.4 : s < 0.6 ? 0.7 : 1); }
+        box.style.setProperty('--beam', clamp((-u - 12) / 32).toFixed(3)); box.style.opacity = clamp((1 - e) * 8).toFixed(3);
       } else {
         x = e * path - k * away; roll = -x / G.px; turn = clamp(pos * 2.2);
         if (move === 'turn') { const p = clamp(pos / 0.55), q = clamp((pos - 0.3) / 0.7); x = e * path - Math.pow(q, 1.5) * away; roll = -x / G.px; turn = inOut(p); to = Math.PI * 2; }
@@ -87,29 +101,30 @@ function run(box) {
     }
     if (c3) c3.follow(turn, roll, to);
     box.style.visibility = Math.abs(x) > G.vw + G.w ? 'hidden' : '';
+    return alive;
   };
   const frame = (now) => {
     raf = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     let busy = false;
-    if (came < 1) { came = outCubic(clamp((now - t0) / MS)); if (now - t0 >= MS) came = 1; else busy = true; }
+    if (came < 1) { came = clamp((now - t0) / MS); if (!way) came = outCubic(came); if (now - t0 >= MS) came = 1; else busy = true; }
     // Машина «с весом»: мягко трогается, мягко останавливается и не едет быстрее TOP, как бы резко ни листали.
     const to = target(), w = 2 / LAG, q = 1 / (1 + w * dt + 0.48 * (w * dt) ** 2 + 0.235 * (w * dt) ** 3);
     const d = clamp(pos - to, -TOP * LAG, TOP * LAG), g = (vel + w * d) * dt, was = pos;
     vel = (vel - w * g) * q; pos = pos - d + (d + g) * q;
     if ((to - was) * (pos - to) > 0 || (Math.abs(to - pos) < 0.0006 && Math.abs(vel) < 0.004)) { pos = to; vel = 0; }
     if (pos !== to) busy = true;
-    place(); if (busy) wake();
+    if (place(dt)) busy = true; if (busy) wake();
   };
   const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
   const kick = () => { if (begun && !raf) { last = performance.now(); wake(); } };
   const make = async () => {
     const m = await load(); let k = await m.createCar(box, { ...o, view, yaw, onLost: () => { c3 = null; } });
-    k.face(yaw); c3 = k; if (begun) place();
+    k.face(yaw); c3 = k; if (begun || way) place();
   };
   const begin = () => {
     if (begun) return; begun = true; measure(); pos = target();
     path = G.vw - G.x + 30;
-    if (hero && pos < 0.05) { came = 0; t0 = last = performance.now(); if (c3) c3.driveIn(MS, 0, way ? yaw : 0, !!way); }
+    if (hero && pos < 0.05) { came = 0; t0 = last = performance.now(); if (c3 && !way) c3.driveIn(MS, 0, 0); }
     box.classList.add('is-on'); place(); wake();
     addEventListener('scroll', kick, { passive: true });
     new ResizeObserver(() => { measure(); kick(); }).observe(document.documentElement);

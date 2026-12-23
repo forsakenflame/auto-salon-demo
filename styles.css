@@ -947,8 +947,9 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 .hero__title span { display: block; } .hero__title em { color: #ff4552; }
 .hero__lead { margin-top: 18px; color: #c4c8da; max-width: 46ch; }
 .hero__btns { margin-top: 24px; } .hero__rating { color: #c4c8da; margin-top: 8px; } .hero__stars { color: #ff4552; }
-.hero .c3 { width: min(840px, 66vw); align-self: end; justify-self: end; margin: -15vh -3vw 3vh 0; }
+.hero .c3 { width: min(840px, 66vw); align-self: end; justify-self: end; margin: -15vh -3vw 7.5vh 0; }
 .hero .c3[data-move="bend"] { transform-origin: 50% 78%; }
+.c3[data-move="bend"] canvas { inset: -28% -14%; width: 128%; height: 156%; }   /* запас вокруг кадра: вблизи перспектива крупнее */
 @media (max-width: 860px) {
   .hero { background: linear-gradient(180deg, #080a18 0%, #141a3c 44%, #3a1f45 71%, #0c0d18 71.2%); }
   .hero__city { -webkit-mask: none; mask: none; bottom: 28.8%; height: 54px; opacity: .9; } .hero__road { height: 29%; }
