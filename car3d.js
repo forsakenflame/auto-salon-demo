@@ -65,10 +65,10 @@ const SPECS = {
       black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.43, 1.0, 0.41, 0.74, 0.375, 0, 0.375)],
       holes: [
         { type: 'grille', lo: C(0, 0.545, 0.35, 0.55, 0.6, 0.62), hi: C(0, 0.83, 0.4, 0.83, 0.68, 0.815), gems: [13, 8, 0.017], depth: 0.045, edge: 'chrome', edgeR: 0.006 },
-        { type: 'lamp', lo: C(0.75, 0.77, 0.95, 0.8, 1.2, 0.85), hi: C(0.74, 0.84, 0.95, 0.87, 1.23, 0.895), eyes: [[0.18, 0.5, 0.021], [0.4, 0.5, 0.021], [0.62, 0.5, 0.019]] },
+        { type: 'lamp', lo: C(0.75, 0.77, 0.95, 0.8, 1.2, 0.85), hi: C(0.74, 0.84, 0.95, 0.87, 1.23, 0.895), n: 40, depth: 0.045, eyes: [[0.21, 0.42, 0.0185], [0.38, 0.42, 0.018], [0.54, 0.42, 0.016]], neon: 1, drl: C(0.985, 0.86, 0.75, 0.87, 0.5, 0.87, 0.25, 0.87, 0.075, 0.86, 0.045, 0.76, 0.045, 0.5, 0.05, 0.24, 0.08, 0.13, 0.13, 0.11) },
         { type: 'vent', lo: C(0.8, 0.46, 0.98, 0.47), hi: C(0.83, 0.68, 0.96, 0.7), bars: 3, edge: 'chrome', edgeR: 0.004 },
         { type: 'grille', lo: C(0, 0.385, 0.62, 0.395), hi: C(0, 0.43, 0.6, 0.445), bars: 2, depth: 0.04 }],
-      lights: [{ p: C(0.74, 0.857, 0.95, 0.886, 1.24, 0.91), r: 0.008 }, { p: C(0.79, 0.45, 0.83, 0.6, 0.835, 0.7), r: 0.006 }],
+      lampX: 0.2, lights: [{ p: C(0.8, 0.47, 0.828, 0.6, 0.832, 0.68), r: 0.0062, glow: 1 }],
       trims: [{ p: C(0, 0.35, 0.4, 0.35, 0.62, 0.385), w: 0.03 }], seams: [C(0, 0.9, 0.6, 0.905, 1.0, 0.935)], dots: C(0.3, 0.49, 0.72, 0.52) },
     B: { plate: 0.72,
       black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.5, 0.95, 0.52, 0.6, 0.47, 0, 0.47)],
@@ -154,11 +154,11 @@ const SPECS = {
       black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.29, 1.0, 0.285, 0.66, 0.27, 0, 0.27)],
       holes: [
         { type: 'grille', lo: C(0, 0.44, 0.36, 0.445, 0.54, 0.5), hi: C(0, 0.655, 0.4, 0.655, 0.62, 0.645), bars: 7, barMat: 'chrome', barR: 0.0045, depth: 0.05, edge: 'chrome', edgeR: 0.007 },
-        { type: 'lamp', lo: C(0.67, 0.59, 0.9, 0.615, 1.16, 0.68), hi: C(0.67, 0.655, 0.9, 0.69, 1.18, 0.735), eyes: [[0.16, 0.5, 0.02], [0.38, 0.5, 0.022], [0.6, 0.5, 0.02]] },
+        { type: 'lamp', lo: C(0.665, 0.6, 0.9, 0.625, 1.1, 0.675, 1.25, 0.742), hi: C(0.66, 0.662, 0.9, 0.694, 1.1, 0.73, 1.26, 0.762), n: 40, depth: 0.04,
+          eyes: [[0.21, 0.42, 0.0165], [0.38, 0.42, 0.016], [0.54, 0.42, 0.0145]], neon: 1, drl: C(0.985, 0.86, 0.75, 0.87, 0.5, 0.87, 0.25, 0.87, 0.075, 0.86, 0.045, 0.76, 0.045, 0.5, 0.05, 0.24, 0.08, 0.13, 0.13, 0.11) },
         { type: 'grille', lo: C(0, 0.285, 0.55, 0.29), hi: C(0, 0.325, 0.55, 0.33), bars: 1, depth: 0.04 },
         { type: 'vent', lo: C(0.74, 0.31, 0.96, 0.325), hi: C(0.8, 0.45, 0.98, 0.475), bars: 3, depth: 0.045, edge: 'gloss' }],
-      lights: [{ p: C(0.67, 0.665, 0.9, 0.7, 1.19, 0.747), r: 0.007 }, { p: C(0.67, 0.665, 0.7, 0.62, 0.78, 0.6), r: 0.005 }],
-      trims: [{ p: C(0.74, 0.31, 0.8, 0.455), r: 0.006 }], seams: [C(0, 0.72, 0.5, 0.732, 0.85, 0.765)], dots: C(0.32, 0.42, 0.7, 0.45) },
+      trims: [], lights: [{ p: C(0.752, 0.322, 0.803, 0.45), r: 0.0062, glow: 1 }], lampX: 0.2, seams: [C(0, 0.72, 0.5, 0.732, 0.85, 0.765)], dots: C(0.32, 0.42, 0.7, 0.45) },
     B: { plate: 0.68,
       black: [C(0, 0.1, 1.44, 0.1, 1.44, 0.3, 0.95, 0.36, 0.55, 0.39, 0, 0.39)],
       holes: [{ type: 'tail', lo: C(0, 0.81, 0.5, 0.815, 0.62, 0.79, 1.22, 0.79), hi: C(0, 0.84, 0.5, 0.845, 0.62, 0.88, 1.24, 0.885), leds: [48, 0.2, 0.8], depth: 0.028 }],
@@ -330,7 +330,7 @@ function paint(uni, kind, maps, S) {
         vec3 kr = texture2D(tR, vec2(sR / 1.44, (vP.y - .1) / 1.2)).rgb;
         kf *= 1. - smoothstep(.62, .85, n0.y);
         kr *= 1. - smoothstep(.62, .85, n0.y);
-        float inF = step(vP.x, ${f(S.WF - S.ARCH - S.clad - 0.02)}) * step(sF, 1.43), inR = step(${f(S.WR + S.ARCH + S.clad + 0.02)}, vP.x) * step(sR, 1.43);
+        float inF = step(vP.x, ${f(S.WF - S.ARCH - S.clad - 0.02)} + ${f(S.F.lampX || 0)} * smoothstep(.6, .66, vP.y)) * step(sF, 1.43), inR = step(${f(S.WR + S.ARCH + S.clad + 0.02)}, vP.x) * step(sR, 1.43);
         vec3 kEnd = kf * inF + kr * inR;
         k = vec3(max(k.r * (1. - max(inF, inR) * step(${f(S.endBlack || 0.5)}, vP.y)), kEnd.r), 0., max(k.b * (1. - .0 * inF), kEnd.b));
         cut = min(cut, 1. - smoothstep(.35, .65, kEnd.g));
@@ -436,6 +436,7 @@ const quadGrid = (n, m, f) => { // сетка точек f(i/n, j/m) → пов�
 // перёд и корма: вырезы, фары, решётки, световые нити — всё стоит на поверхности кузова
 function endParts(G, F, e, B) {
   const add = (k, g) => { (B[k] ||= []).push(g); };
+  const neon = (pts, r, n) => { add('white', tube(pts, r, n, false, 8)); [1.9, 3, 4.4, 6.4].forEach((m, i) => add('glow' + i, tube(pts, r * m, n, false, 10))); };   // светящаяся нить и сияние вокруг неё
   for (const sd of [-1, 1]) {
     const P = (s, y, off) => G.skin(e, sd * s, y, off).p;
     const path = (pts, off, n = 28) => spline(pts, n).map(([s, y]) => P(s, y, off));
@@ -448,12 +449,14 @@ function endParts(G, F, e, B) {
       for (const k of h.lo[0][0] < 0.01 ? [1] : [0, 1]) add(back, quadGrid(6, 2, (v, j) => at(k, v, -dep * j + 0.002)));
       if (h.type === 'lamp' || h.type === 'tail') add(h.type === 'lamp' ? 'lens' : 'redLens', quadGrid(n, 8, (k, v) => at(k, v, 0.002 + 0.006 * Math.sin(Math.PI * v))));
       if (h.edge) for (const v of [0, 1]) add(h.edge, tube(Array.from({ length: n + 1 }, (_, i) => at(i / n, v, 0.002)), h.edgeR || 0.005, n, false, 6));
+      if (h.drl) neon(spline(h.drl, 90).map(([k, v]) => at(k, v, 0.004)), 0.0056, 90);
       // прожекторы: линза в кольце
       for (const [k, v, r] of h.eyes || []) {
         const p = at(k, v, -dep * 0.62), nn = G.skin(e, sd * mix(lo(k)[0], hi(k)[0], v), mix(lo(k)[1], hi(k)[1], v)).n;
         const d = nn.clone().lerp(new THREE.Vector3(e, 0, 0), 0.55).normalize(), qn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), d), M = new THREE.Matrix4().compose(p, qn, new THREE.Vector3(1, 1, 1));
-        const a = new THREE.SphereGeometry(r, 24, 16, 0, 7, 0, 1.25); a.rotateX(Math.PI / 2); a.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -r * 0.35))); add('eye', a);
-        const c = new THREE.CylinderGeometry(r * 1.32, r * 1.08, r * 1.1, 28, 1, true); c.rotateX(Math.PI / 2); c.applyMatrix4(M); add('chrome', c);
+        const a = new THREE.SphereGeometry(r, 24, 16, 0, 7, 0, 1.25); a.rotateX(Math.PI / 2); a.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -r * 0.35))); add(h.neon ? 'optic' : 'eye', a);
+        if (h.neon) { const q = new THREE.CircleGeometry(r * 0.42, 24); q.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, r * 0.68))); add('eye', q); }
+        const c = new THREE.CylinderGeometry(r * 1.32, r * 1.08, r * 1.1, 28, 1, true); c.rotateX(Math.PI / 2); c.applyMatrix4(M); add(h.neon ? 'gloss' : 'chrome', c);
         const c2 = new THREE.TorusGeometry(r * 1.3, r * 0.1, 8, 32); c2.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, r * 0.52))); add('white', c2);
         const bk = new THREE.CircleGeometry(r * 1.2, 24); bk.applyMatrix4(M.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, -r * 0.3))); add('gloss', bk);
       }
@@ -465,7 +468,7 @@ function endParts(G, F, e, B) {
       // светодиодные сегменты внутри фонаря
       if (h.leds) { const [nl, v0, v1] = h.leds; for (let i = 0; i < nl; i++) { const k = (i + 0.5) / nl, w = 0.36 / nl; add('red', quadGrid(1, 1, (a, b) => at(k + (a - 0.5) * 2 * w, mix(v0, v1, b), -dep * 0.45))); } }
     }
-    for (const l of F.lights || []) add(l.m || (e < 0 ? 'white' : 'red'), tube(path(l.p, l.off ?? 0.001, l.n || 34), l.r || 0.007, l.n || 34, false, 8));
+    for (const l of F.lights || []) l.glow ? neon(path(l.p, l.off ?? 0.004, l.n || 34), l.r, 34) : add(l.m || (e < 0 ? 'white' : 'red'), tube(path(l.p, l.off ?? 0.001, l.n || 34), l.r || 0.007, l.n || 34, false, 8));
     for (const l of F.trims || []) { const pt = path(l.p, l.off ?? 0, l.n || 30); add(l.m || 'chrome', l.w ? quadGrid(pt.length - 1, 1, (k, v) => { const [s, y] = along(l.p)(k); return P(s, y + (v - 0.5) * l.w, l.off ?? 0.003); }) : tube(pt, l.r || 0.007, l.n || 30, false, 8)); }
   }
 }
@@ -603,7 +606,7 @@ async function parts(id) {
 }
 
 /* Создать машину в элементе host. Возвращает (Promise) управление или ошибку (тогда остаётся SVG). */
-export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = null, film = 'gloss', yaw = 0.6, accent = '#0f8f86', bowColor = '#c4121f', seats = '#a08d78', plate = '', rimColor = '#c3c8ce', bow: withBow = false, view = 6.2, exposure = 1.12, shadow = 1, drag: canDrag = true, onLost } = {}) {
+export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = null, film = 'gloss', yaw = 0.6, accent = '#0f8f86', bowColor = '#c4121f', seats = '#a08d78', plate = '', rimColor = '#c3c8ce', light = '', bow: withBow = false, view = 6.2, exposure = 1.12, shadow = 1, drag: canDrag = true, onLost } = {}) {
   if (withBow) SPECS[body + '+'] = { ...SPECS[body], bow: SPECS[body].bowAt, rack: 0, rails: 0 };
   const P = await parts(body + (withBow ? '+' : '')), S = P.S, { WF, WR, WY } = S, ARCH = S.ARCH;
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -644,14 +647,15 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
     const c = new THREE.Mesh(g, niche); c.position.set(x, WY, 0); tilt.add(c);
   }
   const mPaint = new THREE.MeshPhysicalMaterial({ roughness: 0.38, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 });
-  const white = std({ color: 0xffffff, emissive: 0xeaf2ff, emissiveIntensity: 1.6, roughness: 0.4 }), red = std({ color: 0x7a0a10, emissive: 0xff1420, emissiveIntensity: 1.3, roughness: 0.35 });
+  const white = std({ color: light || 0xffffff, emissive: light || 0xeaf2ff, emissiveIntensity: 1.6, roughness: 0.4 }), red = std({ color: 0x7a0a10, emissive: 0xff1420, emissiveIntensity: 1.3, roughness: 0.35 });
   const eye = std({ color: 0xcfe0f2, emissive: 0xdfeaff, emissiveIntensity: 0.5, roughness: 0.03, metalness: 0.35 });
   const glassy = (c, o) => new THREE.MeshPhysicalMaterial({ color: c, transparent: true, opacity: o, roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02, depthWrite: false, side: THREE.DoubleSide });
+  const glow = (o) => new THREE.MeshBasicMaterial({ color: light || 0xeaf2ff, transparent: true, opacity: o, depthWrite: false, toneMapped: false });
   const mats = { chrome, black: std({ color: 0x0f1012, roughness: 0.6 }), gloss: std({ color: 0x08090a, roughness: 0.12 }), painted: mPaint, bezel: std({ color: 0x15171a, roughness: 0.22, metalness: 0.7 }), tailBack: std({ color: 0x24060a, roughness: 0.3, metalness: 0.4 }),
     seats: std({ color: seats, roughness: 0.75 }), stitch: std({ color: accent, roughness: 0.7 }), mirror: std({ color: 0xdfe5ea, roughness: 0.05, metalness: 1 }), amber: std({ color: 0xff9a2e, roughness: 0.3, emissive: 0x7a3a00 }),
-    white, red, eye, screen: std({ color: 0x0a1620, roughness: 0.2, emissive: 0x3a7f92, emissiveIntensity: 0.1 }), plates: std({ map: plateMap(plate), roughness: 0.5 }), lens: glassy(0xe8f0f8, 0.13), redLens: glassy(0xb00812, 0.34),
+    white, red, eye, optic: std({ color: 0x10161d, roughness: 0.06, metalness: 0.5 }), glow0: glow(0.32), glow1: glow(0.17), glow2: glow(0.09), glow3: glow(0.05), screen: std({ color: 0x0a1620, roughness: 0.2, emissive: 0x3a7f92, emissiveIntensity: 0.1 }), plates: std({ map: plateMap(plate), roughness: 0.5 }), lens: glassy(0xe8f0f8, 0.13), redLens: glassy(0xb00812, 0.34),
     copper: std({ color: accent, roughness: 0.25, metalness: 0.9 }), bow: new THREE.MeshPhysicalMaterial({ color: bowColor, roughness: 0.42, sheen: 1, sheenColor: new THREE.Color(bowColor).lerp(new THREE.Color(0xffffff), 0.35), sheenRoughness: 0.35, side: THREE.DoubleSide }) };
-  for (const k in T) if (T[k]) { const m = new THREE.Mesh(T[k], mats[k]); if (k === 'lens' || k === 'redLens') m.renderOrder = 3; tilt.add(m); }
+  for (const k in T) if (T[k]) { const m = new THREE.Mesh(T[k], mats[k]); if (k === 'lens' || k === 'redLens') m.renderOrder = 3; if (k.startsWith('glow')) m.renderOrder = 4; tilt.add(m); }
   // колёса
   const spins = [], steers = [], dish = std({ color: 0x0b0c0e, roughness: 0.9 });
   for (const x of [WF, WR]) for (const s of [-1, 1]) {

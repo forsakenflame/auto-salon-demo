@@ -6,7 +6,7 @@
      pass  — для блоков ниже: въезжает справа, постоит посередине и уезжает влево, всё — от прокрутки. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inOut = (t) => t * t * (3 - 2 * t), outCubic = (t) => 1 - (1 - t) ** 3;
-let lib; const load = () => lib || (lib = import('./car3d.js?v=4'));
+let lib; const load = () => lib || (lib = import('./car3d.js?v=5'));
 const top0 = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
 const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLeft; return x; };
 
@@ -87,7 +87,7 @@ function run(box) {
         x = q.x - way.x0; y = q.y - way.y0; s = q.k; roll = u; to = soft; turn = e > 0 ? 1 : clamp(pos * 12);
         if (dt) alive = swing(u, dt);
         if (c3) { c3.steer(clamp((ang(-0.6) - ang(2.6)) / 3.2 * 2.85, 0, 0.4)); c3.ride({ x: p.x, z: p.z, h: way.h, view, pad: 0.14 }, sus.d, sus.r, s < 0.3 ? 0.4 : s < 0.6 ? 0.7 : 1); }
-        box.style.setProperty('--beam', clamp((-u - 12) / 32).toFixed(3)); box.style.opacity = clamp((1 - e) * 8).toFixed(3);
+        box.style.setProperty('--beam', clamp((-u - 7) / 32).toFixed(3)); box.style.opacity = clamp((1 - e) * 8).toFixed(3);
       } else {
         x = e * path - k * away; roll = -x / G.px; turn = clamp(pos * 2.2);
         if (move === 'turn') { const p = clamp(pos / 0.55), q = clamp((pos - 0.3) / 0.7); x = e * path - Math.pow(q, 1.5) * away; roll = -x / G.px; turn = inOut(p); to = Math.PI * 2; }
