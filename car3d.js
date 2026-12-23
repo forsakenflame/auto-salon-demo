@@ -679,10 +679,11 @@ export async function createCar(host, { body = 'suv', color = '#4a4f55', roof = 
   };
   // Камера «как у дороги»: стоит на высоте h, машина в точке (x, z) перед ней. Кадр — окно шириной view метров вокруг машины,
   // поэтому вблизи видно настоящую перспективу, а издалека машина видна почти прямо, на уровне глаз.
+  // pad — запас вокруг кадра в долях ширины со всех сторон; в CSS у canvas он должен быть таким же (14% ширины = 28% высоты), иначе машину сплющит.
   const aimCam = () => {
     const { x, z, h, view: v, pad = 0, foot = 0.22 } = shot, n = 0.8, k = n / z, H = v / 2, a = v * (0.5 + pad);
     cam.position.set(-x, h, z); cam.rotation.set(0, 0, 0); cam.near = n; cam.far = z + 12; cam.updateMatrixWorld();
-    cam.projectionMatrix.makePerspective((x - a) * k, (x + a) * k, (H * (1 - foot + pad) - h) * k, (-H * (foot + pad) - h) * k, n, cam.far);
+    cam.projectionMatrix.makePerspective((x - a) * k, (x + a) * k, (H * (1 - foot + 2 * pad) - h) * k, (-H * (foot + 2 * pad) - h) * k, n, cam.far);
     cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   };
   const size = () => {

@@ -6,7 +6,7 @@
      pass  — для блоков ниже: въезжает справа, постоит посередине и уезжает влево, всё — от прокрутки. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inOut = (t) => t * t * (3 - 2 * t), outCubic = (t) => 1 - (1 - t) ** 3;
-let lib; const load = () => lib || (lib = import('./car3d.js?v=3'));
+let lib; const load = () => lib || (lib = import('./car3d.js?v=4'));
 const top0 = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
 const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLeft; return x; };
 
@@ -68,6 +68,7 @@ function run(box) {
     const acc = clamp((sus.v - was) / dt, -12, 12), curve = Math.sin(clamp(u / way.R + Math.PI / 4, 0, Math.PI / 2) * 2) / way.R;
     const n = Math.ceil(dt / 0.008), h = dt / n, w = 8.5, D = -acc * 0.0034, L = clamp(sus.v * sus.v * curve * 0.006, 0, 0.045);
     for (let i = 0; i < n; i++) { sus.dv += (w * w * (D - sus.d) - 0.7 * w * sus.dv) * h; sus.d += sus.dv * h; sus.rv += (w * w * (L - sus.r) - 0.9 * w * sus.rv) * h; sus.r += sus.rv * h; }
+    if (!Number.isFinite(sus.d + sus.r + sus.v)) Object.assign(sus, { d: 0, dv: 0, r: 0, rv: 0, u, v: 0 });   // страховка: иначе кузов пропадёт
     return Math.abs(sus.d) + Math.abs(sus.r) > 0.0003 || Math.abs(sus.dv) + Math.abs(sus.rv) > 0.002 || Math.abs(sus.v) > 0.02;
   };
   const LAG = 0.75, TOP = hero ? (move === 'turn' ? 0.29 : 0.4) : 0.15;   // запаздывание за прокруткой (с) и предел скорости (доля пути в секунду)
@@ -81,7 +82,7 @@ function run(box) {
     if (hero) {
       const e = 1 - came, away = G.x + G.w * 1.08, k = Math.pow(pos, 1.45);
       if (way) { // строго по дороге: положение, размер и ракурс берём из её точки
-        const u = (e > 0 ? -left(came) : 0) + way.U * Math.pow(pos, 1.25), p = way.at(u), q = way.pr(p);
+        const u = (e > 0 ? -left(came) : 0) + way.U * Math.pow(clamp(pos), 1.25), p = way.at(u), q = way.pr(p);
         const ang = (d) => way.at(u + d).yaw, soft = (ang(-1.6) + ang(-0.8) + p.yaw + ang(0.8) + ang(1.6)) / 5;    // руль крутят плавно, а не рывком
         x = q.x - way.x0; y = q.y - way.y0; s = q.k; roll = u; to = soft; turn = e > 0 ? 1 : clamp(pos * 12);
         if (dt) alive = swing(u, dt);
@@ -104,7 +105,7 @@ function run(box) {
     return alive;
   };
   const frame = (now) => {
-    raf = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    raf = 0; const dt = clamp((now - last) / 1000 || 0.016, 0.001, 0.05); last = now;   // время кадра бывает чуть раньше last — минус недопустим
     let busy = false;
     if (came < 1) { came = clamp((now - t0) / MS); if (!way) came = outCubic(came); if (now - t0 >= MS) came = 1; else busy = true; }
     // Машина «с весом»: мягко трогается, мягко останавливается и не едет быстрее TOP, как бы резко ни листали.
