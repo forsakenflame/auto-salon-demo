@@ -940,7 +940,10 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 .hero__road { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 45.7%; overflow: hidden; }
 .hero__road canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* свет фар, пока машина едет издалека */
-.c3[data-move="bend"]::after { content: ""; position: absolute; left: 50%; top: 56%; width: 56%; aspect-ratio: 2 / 1; transform: translate(-50%, -50%); pointer-events: none; opacity: var(--beam, 0); background: radial-gradient(closest-side, #fff 0 14%, rgba(110, 205, 255, .55) 30%, transparent) 0 50% / 62% 100% no-repeat, radial-gradient(closest-side, #fff 0 14%, rgba(110, 205, 255, .55) 30%, transparent) 100% 50% / 62% 100% no-repeat; }
+/* сияние фар: место каждой фары (--lx, --ly / --rx, --ry) считает car.js по перспективе, поэтому свет не съезжает при повороте */
+.c3[data-move="bend"]::before, .c3[data-move="bend"]::after { content: ""; position: absolute; z-index: 1; left: 50%; top: 78%; width: 32%; aspect-ratio: 1; margin: -16% 0 0 -16%; pointer-events: none; opacity: var(--beam, 0); background: radial-gradient(closest-side, #fff 0 13%, rgba(110, 205, 255, .55) 30%, transparent); }
+.c3[data-move="bend"]::before { transform: translate(var(--lx, 0), var(--ly, 0)) scale(var(--ls, 1)); }
+.c3[data-move="bend"]::after { transform: translate(var(--rx, 0), var(--ry, 0)) scale(var(--ls, 1)); }
 .hero__text { position: relative; z-index: 2; pointer-events: none; } .hero__text a { pointer-events: auto; }
 .hero__place { color: #c4c8da; font-size: 16px; font-weight: 500; }
 .hero__title { font: italic 800 clamp(42px, 6.6vw, 104px)/.95 var(--font-d); letter-spacing: -.04em; margin-top: 12px; }

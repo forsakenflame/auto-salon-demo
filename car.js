@@ -87,7 +87,13 @@ function run(box) {
         x = q.x - way.x0; y = q.y - way.y0; s = q.k; roll = u; to = soft; turn = e > 0 ? 1 : clamp(pos * 12);
         if (dt) alive = swing(u, dt);
         if (c3) { c3.steer(clamp((ang(-0.6) - ang(2.6)) / 3.2 * 2.85, 0, 0.4)); c3.ride({ x: p.x, z: p.z, h: way.h, view, pad: 0.14 }, sus.d, sus.r, s < 0.3 ? 0.4 : s < 0.6 ? 0.7 : 1); }
-        box.style.setProperty('--beam', clamp((-u - 7) / 32).toFixed(3)); box.style.opacity = clamp((1 - e) * 8).toFixed(3);
+        const beam = c3 ? clamp((-u - 7) / 32) : 0;   // на запасной картинке машина стоит боком — там сияние не к месту
+        if (beam > 0) for (const [k, side] of [['l', -1], ['r', 1]]) { // где на экране сейчас каждая фара: точка на кузове → поворот машины → перспектива
+          const fx = -2.17, fz = 0.66 * side, a = Math.cos(soft), b = Math.sin(soft), m = p.z / (p.z - (fz * a - fx * b));
+          box.style.setProperty(`--${k}x`, (((p.x + fx * a + fz * b) * m - p.x) * G.px).toFixed(1) + 'px');
+          box.style.setProperty(`--${k}y`, (((way.h - 0.655) * m - way.h) * G.px).toFixed(1) + 'px');
+        }
+        box.style.setProperty('--ls', (0.22 + 0.78 * beam).toFixed(3)); box.style.setProperty('--beam', beam.toFixed(3)); box.style.opacity = clamp((1 - e) * 8).toFixed(3);
       } else {
         x = e * path - k * away; roll = -x / G.px; turn = clamp(pos * 2.2);
         if (move === 'turn') { const p = clamp(pos / 0.55), q = clamp((pos - 0.3) / 0.7); x = e * path - Math.pow(q, 1.5) * away; roll = -x / G.px; turn = inOut(p); to = Math.PI * 2; }
