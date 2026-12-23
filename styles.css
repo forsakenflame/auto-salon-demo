@@ -211,7 +211,7 @@ main, .footer { overflow-x: clip; }
 .show__tab[aria-pressed="true"] { color: #fff; }
 .show__tab.is-zero:not([aria-pressed="true"]) { opacity: .5; }
 .show__tab:active { transform: scale(.94); }
-.show__ic { height: 22px; width: 22px; fill: currentColor; } .show__ic--car { width: min(62px, 92%); }
+.show__ic { height: 22px; width: 22px; margin-block: 10.5px; fill: currentColor; } .show__ic--car { margin-block: 0; width: min(104px, 100%); height: auto; aspect-ratio: 324 / 135; object-fit: contain; }
 .show__lbl { font-size: 13px; font-weight: 600; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .show__n { font-size: 13px; line-height: 1.2; min-height: 1.2em; font-variant-numeric: tabular-nums; }
 @media (hover: hover) {
@@ -239,7 +239,7 @@ main, .footer { overflow-x: clip; }
   .show__stage { margin-top: 0; }
   .show__nav { display: none; } /* на телефоне листают пальцем */
   .show__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* название крупно написано над машиной */
-  .show__tab { min-height: 58px; }
+  .show__tab { min-height: 58px; } .show__ic { margin-block: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .show__head.is-swap > * { animation: none; } .show__thumb, .budget__bars i { transition: none; } }
 
