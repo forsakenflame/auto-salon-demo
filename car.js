@@ -55,9 +55,10 @@ function bend(road, G) {
 function run(box) {
   const o = JSON.parse(box.dataset.car), move = box.dataset.move || 'drive', hero = move !== 'pass', yaw = o.yaw ?? 0.6, view = o.view || 5.6;
   const slope = move === 'climb' ? +(box.dataset.slope || 9) * Math.PI / 180 : 0;
-  let c3 = null, begun = false, came = 1, pos = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null;
-  const MS = move === 'bend' ? 3200 : 2200, road = move === 'bend' ? box.closest('section').querySelector('.hero__road') : null;
+  let c3 = null, begun = false, came = 1, pos = 0, vel = 0, raf = 0, last = 0, t0 = 0, path = 0, G = null;
+  const MS = move === 'bend' ? 4800 : 3600, road = move === 'bend' ? box.closest('section').querySelector('.hero__road') : null;
   let way = null;
+  const LAG = 0.75, TOP = hero ? (move === 'turn' ? 0.29 : 0.4) : 0.15;   // запаздывание за прокруткой (с) и предел скорости (доля пути в секунду)
   const measure = () => { const vw = document.documentElement.clientWidth; G = { vw, vh: innerHeight, w: box.offsetWidth, h: box.offsetHeight, x: left0(box), y: top0(box) }; G.px = G.w / view; if (road) { way = bend(road, G); way.draw(); } };
   const target = () => {
     if (hero) { const end = Math.max(260, Math.min(G.vh * 1.05, G.y + G.h * 0.8 - 60)); return clamp((scrollY - 20) / (end - 20)); }
@@ -79,7 +80,7 @@ function run(box) {
       }
       box.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(slope * 180 / Math.PI).toFixed(2)}deg) scale(${s.toFixed(4)})`;
     } else {
-      const a = 1 - outCubic(clamp((pos - 0.06) / 0.4)), b = Math.pow(clamp((pos - 0.62) / 0.36), 1.7);
+      const a = 1 - Math.sin(clamp((pos - 0.04) / 0.42) * Math.PI / 2), b = Math.pow(clamp((pos - 0.57) / 0.42), 1.5);
       x = a * (G.vw - G.x + 20) - b * (G.x + G.w + 20); roll = -x / G.px; turn = Math.max(inOut(a), clamp(b * 3)); to = b > 0 ? 0 : 0.05;
       // стоит посередине — медленно поворачивается вслед за прокруткой
       box.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
@@ -91,8 +92,11 @@ function run(box) {
     raf = 0; const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
     let busy = false;
     if (came < 1) { came = outCubic(clamp((now - t0) / MS)); if (now - t0 >= MS) came = 1; else busy = true; }
-    const to = target(), d = to - pos;
-    pos = Math.abs(d) < 0.0015 ? to : pos + d * (1 - Math.exp((G.vw > 900 ? -7.5 : -13) * dt)); // колесо мыши листает рывками — сглаживаем сильнее
+    // Машина «с весом»: мягко трогается, мягко останавливается и не едет быстрее TOP, как бы резко ни листали.
+    const to = target(), w = 2 / LAG, q = 1 / (1 + w * dt + 0.48 * (w * dt) ** 2 + 0.235 * (w * dt) ** 3);
+    const d = clamp(pos - to, -TOP * LAG, TOP * LAG), g = (vel + w * d) * dt, was = pos;
+    vel = (vel - w * g) * q; pos = pos - d + (d + g) * q;
+    if ((to - was) * (pos - to) > 0 || (Math.abs(to - pos) < 0.0006 && Math.abs(vel) < 0.004)) { pos = to; vel = 0; }
     if (pos !== to) busy = true;
     place(); if (busy) wake();
   };
