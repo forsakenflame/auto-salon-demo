@@ -1,6 +1,6 @@
 /* =====================================================================
-   Sat Auto — «ночной шоурум»
-   Цвета: глубокий тёмно-синий фон (как панель с логотипом в их зале), один акцент — красный, как буквы SAT AUTO.
+   Demo Auto — «ночной шоурум»
+   Цвета: глубокий тёмно-синий фон, один акцент — красный, как буквы DEMO AUTO.
    ===================================================================== */
 :root {
   --bg: #0a0b12;
@@ -778,13 +778,13 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 /* =====================================================================
-   Sat Auto: свои детали
+   Demo Auto: свои детали
    ===================================================================== */
-/* логотип: курсив, как на их вывеске; SAT — красным */
+/* логотип: курсив, первое слово — красным */
 .logo__word { font-style: italic; letter-spacing: .05em; }
-.logo__word .logo__sat { margin: 0 .3em 0 0; color: var(--accent-text); font-weight: 800; }
+.logo__word .logo__a { margin: 0 .3em 0 0; color: var(--accent-text); font-weight: 800; }
 
-/* первый экран: дорога под машиной («Дорога открыта каждому») и красная линия, как над буквами логотипа */
+/* первый экран: дорога под машиной и красная линия, как над буквами логотипа */
 .stage__road {
   position: absolute; left: -30%; right: -12%; bottom: 7.5%; height: 9%;
   overflow: hidden; pointer-events: none;
@@ -812,7 +812,7 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
   .stage__swoosh { animation: none; opacity: .9; transform: none; }
 }
 
-/* ---------- Одобрение: 1 заявка → 11 банков ---------- */
+/* ---------- Одобрение: 1 заявка → много банков ---------- */
 .approve { background: radial-gradient(70% 60% at 85% 40%, rgba(228, 43, 56, .08), transparent 70%), var(--bg); }
 .approve__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .approve__text .btn { margin-top: 30px; }
@@ -839,7 +839,7 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 .fan.is-on .fan__stamp--no { opacity: .12; transition-delay: 1.5s; }
 .fan.is-on .fan__stamp--yes { opacity: 1; transform: translate(-50%, -50%) rotate(-10deg) scale(1); transition-delay: 1.8s; transition-timing-function: cubic-bezier(.2, 1.4, .4, 1); }
 
-.fan__wires { width: 100%; height: 352px; overflow: visible; }
+.fan__wires { width: 100%; height: 256px; overflow: visible; }
 .fan__wires path { fill: none; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .fan__base path { stroke: rgba(255,255,255,.09); }
 .fan__hot path { stroke: var(--accent); opacity: 0; transition: opacity .45s var(--ease); transition-delay: calc(var(--i) * .1s); }
@@ -928,7 +928,7 @@ body.is-locked .cmpbar { opacity: 0; visibility: hidden; pointer-events: none; }
 @media (max-width: 520px) { .hero__btns .btn { flex: 1 1 auto; padding: 0 16px; } }
 @media (max-width: 400px) { .results__tools { flex-wrap: wrap; } .results__tools > * { flex: 1 1 auto; min-width: 150px; } }
 
-/* Sat Auto — «дорога»: курсив как в логотипе, скошенные кнопки, шоссе к зрителю */
+/* Demo Auto — «дорога»: курсив как в логотипе, скошенные кнопки, шоссе к зрителю */
 :root { --r: 12px; --font-d: 'Exo 2', system-ui, sans-serif; --font-t: 'Exo 2', system-ui, sans-serif; }
 .sec-title { font: italic 800 clamp(33px, 4.5vw, 62px)/1 var(--font-d); letter-spacing: -.03em; }
 .btn { border-radius: 9px 20px 9px 20px; }

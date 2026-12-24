@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Sat Auto — народный автосалон в Астане: кредит в 11 банках, trade-in, выкуп</title>
-  <meta name="description" content="Народный автосалон Sat Auto в Астане: новые и подержанные авто любых марок, заявка на кредит сразу в 11 банков, trade-in, выкуп и продажа вашей машины. пр. Мангилик Ел, 37.">
+  <title>Demo Auto — автосалон в Астане: кредит, trade-in, выкуп</title>
+  <meta name="description" content="Демо-сайт автосалона: новые и подержанные авто любых марок, заявка на кредит сразу в несколько банков, trade-in, выкуп и продажа вашей машины.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#080a18">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Sat Auto — дорога открыта каждому">
-  <meta property="og:description" content="Новые и с пробегом, любые марки. Одна заявка на кредит — сразу в 11 банков, оформление за день. Астана, пр. Мангилик Ел, 37.">
+  <meta property="og:title" content="Demo Auto — сайт автосалона">
+  <meta property="og:description" content="Каталог машин, расчёт кредита, заявка в несколько банков, trade-in и выкуп. Демо-версия сайта.">
   <meta property="og:url" content="https://forsakenflame.github.io/sat-auto-demo/">
-  <meta property="og:image" content="https://forsakenflame.github.io/sat-auto-demo/img/og.jpg?v=6">
+  <meta property="og:image" content="https://forsakenflame.github.io/sat-auto-demo/img/og.jpg?v=7">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,14 +20,12 @@
   {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
-    "name": "Sat Auto",
-    "description": "Народный автосалон в Астане: новые и подержанные авто, кредит, trade-in, выкуп.",
+    "name": "Demo Auto",
+    "description": "Демо-сайт автосалона: новые и подержанные авто, кредит, trade-in, выкуп.",
     "url": "https://forsakenflame.github.io/sat-auto-demo/",
-    "image": "https://forsakenflame.github.io/sat-auto-demo/img/og.jpg?v=6",
-    "telephone": "+7 700 020 75 55",
+    "image": "https://forsakenflame.github.io/sat-auto-demo/img/og.jpg?v=7",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "проспект Мангилик Ел, 37",
       "addressLocality": "Астана",
       "addressCountry": "KZ"
     },
@@ -46,10 +44,6 @@
         "opens": "10:00",
         "closes": "20:00"
       }
-    ],
-    "sameAs": [
-      "https://www.instagram.com/sat_auto_ast/",
-      "https://2gis.kz/astana/firm/70000001080403596"
     ]
   }
   </script>
@@ -57,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -73,7 +67,7 @@
         <stop offset=".5" stop-color="#000" stop-opacity=".12"/>
         <stop offset="1" stop-color="#000" stop-opacity=".6"/>
       </linearGradient>
-      <!-- cars:start — машины каталога и фильтра, собирает sat-auto-tools/cars_gen.py (правки — там) -->
+      <!-- cars:start — машины каталога и фильтра, собирает папка инструментов/cars_gen.py (правки — там) -->
       <linearGradient id="cShadeV" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".16" stop-color="#fff" stop-opacity=".16"/>
         <stop offset=".38" stop-color="#fff" stop-opacity=".02"/><stop offset=".47" stop-color="#000" stop-opacity=".1"/>
@@ -120,9 +114,9 @@
 
   <header class="header" id="header">
     <div class="header__in">
-      <a class="logo" href="#top" aria-label="SAT AUTO — наверх" data-i18n-aria="logoAria">
+      <a class="logo" href="#top" aria-label="DEMO AUTO — наверх" data-i18n-aria="logoAria">
         <svg class="logo__mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#08080c"/><circle cx="50" cy="50" r="46" fill="none" stroke="#e42b38" stroke-opacity=".55" stroke-width="2"/><path d="M14 55C24 44 38 37 54 36.5C68 36 79 40.5 87 48C77 44.6 66 43.4 55 44.4C41 45.6 27 50 14 55Z" fill="#e42b38"/><path d="M30 50.6C42 46.4 55 45.4 67 46.6C60 47.6 52 49.6 45 52.6Z" fill="#08080c"/><path d="M20 63.5H72" stroke="#e42b38" stroke-width="3.4" stroke-linecap="round"/><path d="M60 69.5H82" stroke="#fff" stroke-opacity=".85" stroke-width="2.6" stroke-linecap="round"/></svg>
-        <span class="logo__word"><b class="logo__sat">SAT</b><span class="logo__gap"> </span>AUTO</span>
+        <span class="logo__word"><b class="logo__a">DEMO</b><span class="logo__gap"> </span>AUTO</span>
       </a>
       <nav class="nav" id="nav" aria-label="Разделы" data-i18n-aria="navAria">
         <a href="#catalog" data-i18n="navCatalog">Каталог</a>
@@ -153,16 +147,16 @@
       <svg class="hero__city" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 210V150h40v-34h52v50h30v-70h34v-14h28v84h44v-44h60v60h34V96l24-16 24 16v88h40v-60h62v74h28v-96h16V70h34v112h50l60-104 8-26 8 26 66 104h34v-30h52v-40h40v70h40V84h22V60h24v24h20v98h36v-48h30l8-62a26 26 0 1 1 22 0l8 62h20v48h40V110h44V80h36v106h30v-52h60v40h36V96l34-20v110h44v-60h52v36h40v-52h44v100Z"/></svg>
       <div class="hero__road" aria-hidden="true"></div>
       <div class="hero__text">
-        <p class="hero__place up" style="--n:0" data-i18n="heroPlace">«Дорога открыта каждому» · Астана, Мангилик Ел, 37</p>
-        <h1 class="hero__title up" style="--n:1" id="heroTitle" data-i18n-html="heroTitle"><span>Один салон.</span> <span>11 банков.</span> <em>Ваша машина</em></h1>
-        <p class="hero__lead up" style="--n:2" data-i18n="heroLead">Новые и&nbsp;с&nbsp;пробегом, любые марки&nbsp;— от&nbsp;Changan и&nbsp;Haval до&nbsp;Toyota и&nbsp;Zeekr. Одна заявка на&nbsp;кредит уходит сразу в&nbsp;11&nbsp;банков, оформление&nbsp;— за&nbsp;один день.</p>
+        <p class="hero__place up" style="--n:0" data-i18n="heroPlace">Автосалон · Астана, ул. Примерная, 1</p>
+        <h1 class="hero__title up" style="--n:1" id="heroTitle" data-i18n-html="heroTitle"><span>Одна заявка.</span> <span>Много банков.</span> <em>Ваша машина</em></h1>
+        <p class="hero__lead up" style="--n:2" data-i18n="heroLead">Новые и&nbsp;с&nbsp;пробегом, любые марки&nbsp;— от&nbsp;Changan и&nbsp;Haval до&nbsp;Toyota и&nbsp;Zeekr. Одна заявка на&nbsp;кредит уходит сразу в&nbsp;несколько банков, оформление&nbsp;— за&nbsp;один день.</p>
         <div class="hero__btns up" style="--n:3">
             <a class="btn btn--accent" href="#catalog" data-i18n="ctaPick">Выбрать авто</a>
             <a class="btn btn--ghost" href="#approve" data-i18n="ctaApprove">Проверить шансы</a>
           </div>
-        <a class="hero__rating up" style="--n:4" id="heroRating" href="#" target="_blank" rel="noopener"><span class="hero__score">4,8</span><span class="hero__stars" aria-hidden="true">★★★★★</span><span data-i18n="heroRating">67 оценок в 2ГИС</span></a>
+        <a class="hero__rating up" style="--n:4" id="heroRating" href="#" target="_blank" rel="noopener"><span class="hero__score">5,0</span><span class="hero__stars" aria-hidden="true">★★★★★</span><span data-i18n="heroRating">Рейтинг в 2ГИС · пример</span></a>
       </div>
-      <div class="c3" data-move="bend" data-car='{"body": "sedan", "color": "#c8101e", "accent": "#e42b38", "plate": "SAT AUTO", "seats": "#2a2b31", "yaw": 0.78, "exposure": 1.25, "light": "#35bdff"}' aria-hidden="true"><img src="img/car.webp?v=3" width="1400" height="700" alt="" fetchpriority="high"></div>
+      <div class="c3" data-move="bend" data-car='{"body": "sedan", "color": "#c8101e", "accent": "#e42b38", "plate": "DEMO AUTO", "seats": "#2a2b31", "yaw": 0.78, "exposure": 1.25, "light": "#35bdff"}' aria-hidden="true"><img src="img/car.webp?v=4" width="1400" height="700" alt="" fetchpriority="high"></div>
     </section>
 
     <!-- ========== Каталог ========== -->
@@ -264,11 +258,11 @@
       </div>
     </section>
 
-    <!-- ========== Одобрение: одна заявка — 11 банков (из их Instagram) ========== -->
+    <!-- ========== Одобрение: одна заявка — много банков ========== -->
     <section class="section approve" id="approve" aria-labelledby="apTitle">
       <div class="wrap approve__grid">
         <div class="approve__text reveal">
-          <h2 class="sec-title" id="apTitle" data-i18n-html="apTitle">Отказали в&nbsp;банке? <em>Отправим заявку в&nbsp;11</em></h2>
+          <h2 class="sec-title" id="apTitle" data-i18n-html="apTitle">Отказали в&nbsp;банке? <em>Отправим заявку в&nbsp;другие</em></h2>
           <p class="sec-lead" data-i18n="apLead">Испорченная кредитная история&nbsp;— ещё не&nbsp;приговор. Если сейчас нет просрочек, подаём одну заявку сразу во&nbsp;все банки-партнёры и&nbsp;выбираем лучший ответ.</p>
           <ul class="ticks">
             <li data-i18n="ap1">Вы&nbsp;заполняете анкету один раз&nbsp;— не&nbsp;нужно ездить по&nbsp;банкам</li>
@@ -285,9 +279,9 @@
             <span class="fan__stamp fan__stamp--no" data-i18n="fanNo">Отказ</span>
             <span class="fan__stamp fan__stamp--yes" data-i18n="fanYes">Одобрено</span>
           </div>
-          <svg class="fan__wires" viewBox="0 0 100 352" preserveAspectRatio="none"><g class="fan__base"><path d="M0 176C46 176 54 14 100 14" style="--i:0"/><path d="M0 176C46 176 54 46 100 46" style="--i:1"/><path d="M0 176C46 176 54 78 100 78" style="--i:2"/><path d="M0 176C46 176 54 110 100 110" style="--i:3"/><path d="M0 176C46 176 54 142 100 142" style="--i:4"/><path d="M0 176C46 176 54 174 100 174" style="--i:5"/><path d="M0 176C46 176 54 206 100 206" style="--i:6"/><path d="M0 176C46 176 54 238 100 238" style="--i:7"/><path d="M0 176C46 176 54 270 100 270" style="--i:8"/><path d="M0 176C46 176 54 302 100 302" style="--i:9"/><path d="M0 176C46 176 54 334 100 334" style="--i:10"/></g><g class="fan__hot"><path d="M0 176C46 176 54 14 100 14" style="--i:0"/><path d="M0 176C46 176 54 46 100 46" style="--i:1"/><path d="M0 176C46 176 54 78 100 78" style="--i:2"/><path d="M0 176C46 176 54 110 100 110" style="--i:3"/><path d="M0 176C46 176 54 142 100 142" style="--i:4"/><path d="M0 176C46 176 54 174 100 174" style="--i:5"/><path d="M0 176C46 176 54 206 100 206" style="--i:6"/><path d="M0 176C46 176 54 238 100 238" style="--i:7"/><path d="M0 176C46 176 54 270 100 270" style="--i:8"/><path d="M0 176C46 176 54 302 100 302" style="--i:9"/><path d="M0 176C46 176 54 334 100 334" style="--i:10"/></g></svg>
-          <ol class="fan__banks"><li style="--i:0"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">1</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:1"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">2</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:2"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">3</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:3"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">4</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:4"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">5</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:5"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">6</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:6"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">7</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:7"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">8</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:8"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">9</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:9"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">10</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:10"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">11</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li></ol>
-          <p class="fan__sum"><b>1</b> <span data-i18n="fanSum1">заявка</span> → <b>11</b> <span data-i18n="fanSum2">банков</span></p>
+          <svg class="fan__wires" viewBox="0 0 100 256" preserveAspectRatio="none"><g class="fan__base"><path d="M0 128C46 128 54 14 100 14" style="--i:0"/><path d="M0 128C46 128 54 46 100 46" style="--i:1"/><path d="M0 128C46 128 54 78 100 78" style="--i:2"/><path d="M0 128C46 128 54 110 100 110" style="--i:3"/><path d="M0 128C46 128 54 142 100 142" style="--i:4"/><path d="M0 128C46 128 54 174 100 174" style="--i:5"/><path d="M0 128C46 128 54 206 100 206" style="--i:6"/><path d="M0 128C46 128 54 238 100 238" style="--i:7"/></g><g class="fan__hot"><path d="M0 128C46 128 54 14 100 14" style="--i:0"/><path d="M0 128C46 128 54 46 100 46" style="--i:1"/><path d="M0 128C46 128 54 78 100 78" style="--i:2"/><path d="M0 128C46 128 54 110 100 110" style="--i:3"/><path d="M0 128C46 128 54 142 100 142" style="--i:4"/><path d="M0 128C46 128 54 174 100 174" style="--i:5"/><path d="M0 128C46 128 54 206 100 206" style="--i:6"/><path d="M0 128C46 128 54 238 100 238" style="--i:7"/></g></svg>
+          <ol class="fan__banks"><li style="--i:0"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">1</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:1"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">2</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:2"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">3</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:3"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">4</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:4"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">5</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:5"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">6</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:6"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">7</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li><li style="--i:7"><svg class="fan__bank" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 5l8 4.5M5.5 10v7M10 10v7M14 10v7M18.5 10v7M4 19h16"/></svg><span class="fan__n">8</span><svg class="fan__ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></li></ol>
+          <p class="fan__sum"><b>1</b> <span data-i18n="fanSum1">заявка</span> → <b data-i18n="fanMany">много</b> <span data-i18n="fanSum2">банков</span></p>
         </div>
       </div>
     </section>
@@ -300,7 +294,7 @@
           <h2 class="sec-title" id="credTitle" data-i18n-html="credTitle">Посчитайте платёж <em>до визита</em></h2>
           <p class="sec-lead" data-i18n="credLead">Выберите цену машины, взнос и&nbsp;срок. Взнос можно поставить на&nbsp;ноль&nbsp;— кредит без первоначального взноса возможен, если его одобрит банк.</p>
           <ul class="ticks">
-            <li data-i18n="credT1">Одна заявка&nbsp;— сразу в&nbsp;11 банков-партнёров</li>
+            <li data-i18n="credT1">Одна заявка&nbsp;— сразу в&nbsp;несколько банков-партнёров</li>
             <li data-i18n="credT2">Одобрение и&nbsp;оформление&nbsp;— за&nbsp;один день</li>
             <li data-i18n="credT3">Платите картой, наличными, через банк или по&nbsp;QR</li>
           </ul>
@@ -330,15 +324,15 @@
       </div>
     </section>
 
-    <!-- ========== Как проходит покупка (по отзывам в 2ГИС и фото из салона) ========== -->
+    <!-- ========== Как проходит покупка ========== -->
     <section class="section gifts" id="gifts" aria-labelledby="giftsTitle">
       <div class="wrap">
         <h2 class="sec-title reveal" id="giftsTitle" data-i18n-html="giftsTitle">Ключи&nbsp;— <em>с красным бантом</em></h2>
-        <p class="sec-lead reveal" data-i18n="giftsLead">Как проходит покупка в&nbsp;Sat Auto&nbsp;— по&nbsp;отзывам покупателей в&nbsp;2ГИС и&nbsp;фото из&nbsp;салона:</p>
+        <p class="sec-lead reveal" data-i18n="giftsLead">Как проходит покупка в&nbsp;Demo&nbsp;Auto:</p>
         <ul class="gifts__list">
           <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/><path d="M8.5 21c5 1.5 10 2 15.5 2s10.5-.5 15.5-2M22 27.5l-5.5 11M26 27.5l5.5 11"/></svg></span><h3 data-i18n="g1">Тест-драйв</h3><p data-i18n="g1t">Сначала прокатитесь, потом решайте. Покажем и&nbsp;расскажем всё о&nbsp;машине.</p></li>
-          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4M19 6h10M24 6v4"/></svg></span><h3 data-i18n="g2">За один день</h3><p data-i18n="g2t">Многие покупатели оформляют машину и&nbsp;уезжают на&nbsp;ней в&nbsp;тот же день.</p></li>
-          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="19" width="32" height="8" rx="2"/><path d="M11 27v13h26V27M24 19v21M24 19c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3"/></svg></span><h3 data-i18n="g3">Подарки и&nbsp;бонусы</h3><p data-i18n="g3t">Покупатели пишут, что получили подарки и&nbsp;бонусы к&nbsp;машине.</p></li>
+          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4M19 6h10M24 6v4"/></svg></span><h3 data-i18n="g2">За один день</h3><p data-i18n="g2t">Оформляете машину и&nbsp;уезжаете на&nbsp;ней в&nbsp;тот же день.</p></li>
+          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="19" width="32" height="8" rx="2"/><path d="M11 27v13h26V27M24 19v21M24 19c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3"/></svg></span><h3 data-i18n="g3">Подарки и&nbsp;бонусы</h3><p data-i18n="g3t">К&nbsp;машине&nbsp;— подарки и&nbsp;бонусы от&nbsp;салона.</p></li>
           <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-6-9-16-11-16-4s10 5 16 4c6 1 16 3 16-4s-10-5-16 4Z"/><circle cx="24" cy="22" r="3"/><path d="M22 24.5 16 40l4-2 2 4 2.5-16.5M26 24.5 32 40l-4-2-2 4"/></svg></span><h3 data-i18n="g4">Красный бант</h3><p data-i18n="g4t">Машину вручаем с&nbsp;большим красным бантом&nbsp;— для фото на&nbsp;память.</p></li>
         </ul>
         <p class="gifts__note reveal" data-i18n="giftsNote">Набор подарков и&nbsp;бонусов зависит от&nbsp;машины и&nbsp;текущей акции&nbsp;— уточняйте у&nbsp;менеджера.</p>
@@ -348,7 +342,7 @@
     <!-- ========== Почему мы ========== -->
     <section class="section why" aria-labelledby="whyTitle">
       <div class="wrap">
-        <h2 class="sec-title reveal" id="whyTitle" data-i18n="whyTitle">Почему выбирают Sat Auto</h2>
+        <h2 class="sec-title reveal" id="whyTitle" data-i18n="whyTitle">Почему выбирают Demo&nbsp;Auto</h2>
         <ol class="why__list">
           <li class="why__item reveal">
             <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M12 30l4-9c1-2 2-3 5-3h6c3 0 4 1 5 3l4 9M10 30v6h5v-3h18v3h5v-6"/></svg>
@@ -358,7 +352,7 @@
           <li class="why__item reveal">
             <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/></svg>
             <h3 data-i18n="why2">Оформление за день</h3>
-            <p data-i18n="why2t">Кредит и&nbsp;документы&nbsp;— в&nbsp;день обращения. Об&nbsp;этом в&nbsp;отзывах пишут чаще всего.</p>
+            <p data-i18n="why2t">Кредит и&nbsp;документы&nbsp;— в&nbsp;день обращения. Не&nbsp;нужно приезжать несколько раз.</p>
           </li>
           <li class="why__item reveal">
             <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 10 12v10c0 9 6 16 14 19 8-3 14-10 14-19V12Z"/><path d="m18 24 4.5 4.5L31 20"/></svg>
@@ -367,8 +361,8 @@
           </li>
           <li class="why__item reveal">
             <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="8"/><path d="M20 33V16h6a5 5 0 0 1 0 10h-6"/></svg>
-            <h3 data-i18n="why4">Парковка на&nbsp;100 мест</h3>
-            <p data-i18n="why4t">Пр. Мангилик Ел,&nbsp;37. Рядом бесплатная парковка на&nbsp;100 машин&nbsp;— приезжайте на&nbsp;своей, оценим её&nbsp;для trade-in.</p>
+            <h3 data-i18n="why4">Удобно приехать</h3>
+            <p data-i18n="why4t">Рядом есть парковка&nbsp;— приезжайте на&nbsp;своей машине, оценим её&nbsp;для trade-in.</p>
           </li>
         </ol>
       </div>
@@ -380,14 +374,14 @@
       <div class="wrap">
         <div class="gis reveal">
           <div class="gis__score">
-            <b class="gis__num">4,8</b>
-            <span class="gis__stars" style="--p:96%"><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg><span><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg></span></span>
-            <span class="gis__k" data-i18n="ratingT">Рейтинг в 2ГИС</span>
+            <b class="gis__num">5,0</b>
+            <span class="gis__stars" style="--p:100%"><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg><span><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg></span></span>
+            <span class="gis__k" data-i18n="ratingT">Рейтинг в 2ГИС · пример</span>
           </div>
           <div class="gis__body">
             <h2 class="sec-title" id="revsTitle" data-i18n-html="revsTitle">Были у нас? <em>Расскажите, как прошло</em></h2>
             <p class="sec-lead" data-i18n="revsLead">Ваш отзыв поможет тем, кто сейчас выбирает машину. Там же, в 2ГИС, можно почитать, что пишут другие.</p>
-            <a class="btn btn--accent gis__btn" id="rating" href="https://2gis.kz/astana/firm/70000001080403596/tab/reviews" target="_blank" rel="noopener"><span data-i18n="revsAll">Оставить отзыв в 2ГИС</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn btn--accent gis__btn" id="rating" href="https://2gis.kz/astana" target="_blank" rel="noopener"><span data-i18n="revsAll">Оставить отзыв в 2ГИС</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
           </div>
         </div>
       </div>
@@ -397,10 +391,10 @@
     <section class="section sell" id="sell" aria-labelledby="sellTitle">
       <div class="wrap">
         <div class="sec-head reveal">
-          <h2 class="sec-title" id="sellTitle" data-i18n-html="sellTitle">Не&nbsp;получается продать авто? <em>Продадим за&nbsp;7&nbsp;дней</em></h2>
+          <h2 class="sec-title" id="sellTitle" data-i18n-html="sellTitle">Не&nbsp;получается продать авто? <em>Продадим за&nbsp;вас</em></h2>
           <p class="sec-lead" data-i18n="sellLead">Комиссионная продажа: ставим машину в&nbsp;салон, снимаем обзор и&nbsp;публикуем в&nbsp;нашем Instagram. Не&nbsp;хотите ждать&nbsp;— выкупим по&nbsp;рыночной цене или зачтём в&nbsp;новую по&nbsp;trade-in.</p>
         </div>
-        <div class="pass sell__car"><div class="c3" data-move="pass" data-car='{"body": "suv", "color": "#24324f", "accent": "#e42b38", "plate": "SAT AUTO", "seats": "#2a2b31", "yaw": 0.5, "exposure": 1.25, "roof": "#0b0c12", "light": "#35bdff"}' aria-hidden="true"><img src="img/car2.webp?v=3" width="1400" height="700" alt="" loading="lazy"></div></div>
+        <div class="pass sell__car"><div class="c3" data-move="pass" data-car='{"body": "suv", "color": "#24324f", "accent": "#e42b38", "plate": "DEMO AUTO", "seats": "#2a2b31", "yaw": 0.5, "exposure": 1.25, "roof": "#0b0c12", "light": "#35bdff"}' aria-hidden="true"><img src="img/car2.webp?v=4" width="1400" height="700" alt="" loading="lazy"></div></div>
         <div class="road" id="road">
           <div class="road__track" aria-hidden="true">
             <div class="road__fill" id="roadFill"></div>
@@ -409,15 +403,15 @@
           <ol class="road__steps">
             <li class="step"><span class="step__dot"></span><h3 data-i18n="s1">Заявка</h3><p data-i18n="s1t">Пишете в WhatsApp или оставляете заявку ниже.</p></li>
             <li class="step"><span class="step__dot"></span><h3 data-i18n="s2">Осмотр и цена</h3><p data-i18n="s2t">Проверяем машину и&nbsp;документы, вместе решаем, за&nbsp;сколько продавать.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s3">Реклама и&nbsp;показ</h3><p data-i18n="s3t">Публикуем обзор в&nbsp;Instagram (12&nbsp;тыс. подписчиков) и&nbsp;показываем в&nbsp;салоне. Покупателю поможем с&nbsp;кредитом.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s4">Деньги вам</h3><p data-i18n="s4t">Оформляем сделку и&nbsp;переводим деньги на&nbsp;ваш счёт&nbsp;— обычно в&nbsp;течение 7&nbsp;дней.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s3">Реклама и&nbsp;показ</h3><p data-i18n="s3t">Публикуем обзор в&nbsp;Instagram и&nbsp;показываем в&nbsp;салоне. Покупателю поможем с&nbsp;кредитом.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s4">Деньги вам</h3><p data-i18n="s4t">Оформляем сделку и&nbsp;переводим деньги на&nbsp;ваш счёт.</p></li>
           </ol>
         </div>
 
         <form class="form sell__form reveal" id="sellForm" novalidate>
           <h3 class="form__title" data-i18n="sellFormT">Оценить мою машину</h3>
           <div class="modes" role="radiogroup" aria-label="Как продать" data-i18n-aria="modeAria">
-            <label class="mode"><input type="radio" name="mode" value="com" checked><span><b data-i18n="mCom">Комиссия</b><small data-i18n="mComS">продадим за 7 дней</small></span></label>
+            <label class="mode"><input type="radio" name="mode" value="com" checked><span><b data-i18n="mCom">Комиссия</b><small data-i18n="mComS">продадим за вас</small></span></label>
             <label class="mode"><input type="radio" name="mode" value="buy"><span><b data-i18n="mBuy">Выкуп</b><small data-i18n="mBuyS">деньги сразу</small></span></label>
             <label class="mode"><input type="radio" name="mode" value="tin"><span><b data-i18n="mTin">Trade-in</b><small data-i18n="mTinS">зачтём в новую</small></span></label>
           </div>
@@ -455,7 +449,7 @@
         <div class="contacts__main reveal">
           <h2 class="sec-title" id="contTitle" data-i18n-html="contTitle">Приезжайте <em>посмотреть вживую</em></h2>
           <dl class="info">
-            <div><dt data-i18n="addrT">Адрес</dt><dd data-i18n="addr">Астана, пр. Мангилик Ел, 37 · рядом бесплатная парковка</dd></div>
+            <div><dt data-i18n="addrT">Адрес</dt><dd data-i18n="addr">Астана, ул. Примерная, 1</dd></div>
             <div><dt data-i18n="hoursT">Часы</dt><dd data-i18n="hours">Ежедневно 10:00–20:00</dd></div>
             <div id="phoneRow" hidden><dt data-i18n="phoneT">Телефон</dt><dd><a class="phone-link" id="phoneLink" href="#"></a></dd></div>
           </dl>
@@ -463,13 +457,13 @@
             <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="general" data-i18n="ctaWa">Написать в WhatsApp</a>
             <a class="btn btn--ghost" id="gisRoute" href="#" target="_blank" rel="noopener" data-i18n="route">Маршрут в 2ГИС</a>
           </div>
-          <a class="insta" href="https://www.instagram.com/sat_auto_ast/" target="_blank" rel="noopener">
+          <a class="insta" href="https://www.instagram.com/" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
-            @sat_auto_ast
+            Instagram
           </a>
         </div>
         <div class="map reveal">
-          <iframe id="mapFrame" title="Карта: Sat Auto" loading="lazy" tabindex="-1"></iframe>
+          <iframe id="mapFrame" title="Карта: Demo Auto" loading="lazy" tabindex="-1"></iframe>
           <span class="map__pin" aria-hidden="true"></span>
           <small class="map__copy">© OpenStreetMap</small>
         </div>
@@ -479,8 +473,8 @@
 
   <footer class="footer">
     <div class="wrap footer__in">
-      <span>© Sat Auto, Астана</span>
-      <span class="footer__demo" data-i18n="footDemo">Демо-версия сайта. Машины и цены условные.</span>
+      <span>© Demo Auto, Астана</span>
+      <span class="footer__demo" data-i18n="footDemo">Демо-версия сайта. Название, контакты, машины и цены условные.</span>
     </div>
   </footer>
 
@@ -554,9 +548,9 @@
     <button type="button" class="lb__btn lb__btn--next" id="lbNext" aria-label="Следующее фото" data-i18n-aria="nextPhoto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
     <button type="button" class="lb__x" id="lbX" aria-label="Закрыть" data-i18n-aria="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <script src="data.js?v=2" defer></script>
-  <script src="i18n.js?v=6" defer></script>
-  <script src="script.js?v=6" defer></script>
-  <script type="module" src="car.js?v=9"></script>
+  <script src="data.js?v=3" defer></script>
+  <script src="i18n.js?v=7" defer></script>
+  <script src="script.js?v=7" defer></script>
+  <script type="module" src="car.js?v=10"></script>
 </body>
 </html>

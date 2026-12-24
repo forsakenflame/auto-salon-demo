@@ -46,7 +46,7 @@
       el.setAttribute('aria-label', lang === 'kk' && kk ? kk : el.dataset.ruAria);
     });
     $$('.lang__btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    document.title = lang === 'kk' ? 'Sat Auto — Астанадағы халықтық автосалон: 11 банкте несие, trade-in, сатып алу' : 'Sat Auto — народный автосалон в Астане: кредит в 11 банках, trade-in, выкуп';
+    document.title = lang === 'kk' ? 'Demo Auto — Астанадағы автосалон: несие, trade-in, сатып алу' : 'Demo Auto — автосалон в Астане: кредит, trade-in, выкуп';
   };
   $$('.lang__btn').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.lang === lang) return;
@@ -115,7 +115,7 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
   const watch = (el) => (io ? io.observe(el) : el.classList.add('is-in'));
   $$('.reveal').forEach(watch);
-  // «11 банков»: провода и банки загораются по очереди, когда схема видна на экране
+  // «Много банков»: провода и банки загораются по очереди, когда схема видна на экране
   const fan = $('#fan');
   if (fan) {
     if (io) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { fan.classList.add('is-on'); o.disconnect(); } }, { threshold: 0.35 }).observe(fan);
@@ -258,7 +258,7 @@
   }
 
   /* ---------- Силуэт машины ---------- */
-  // Рисунки машин лежат в index.html (<symbol id="car-…">), их собирает sat-auto-tools/cars_gen.py
+  // Рисунки машин лежат в index.html (<symbol id="car-…">), их собирает <папка инструментов>/cars_gen.py
   const BODIES = ['sedan', 'suv', 'hatch', 'van'];
   const silSVG = (body, hex) => `<svg class="sil" viewBox="0 0 400 160" aria-hidden="true" style="--car:${hex}"><use href="#car-${BODIES.includes(body) ? body : 'suv'}"/></svg>`;
 
@@ -301,7 +301,7 @@
   const BARS = 16;
   let slides = ['all'], cur = 0, lock = -1, settleT = 0, bMin = 0, bMax = 1, STEP = 5e5;
   const mln = (v) => (v / 1e6).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
-  const bodyImg = (b, cls = '') => `<img class="${cls}" src="img/body-${b}.webp?v=2" alt="" width="1080" height="600" loading="lazy" decoding="async" draggable="false">`;
+  const bodyImg = (b, cls = '') => `<img class="${cls}" src="img/body-${b}.webp?v=3" alt="" width="1080" height="600" loading="lazy" decoding="async" draggable="false">`;
   const slideX = (i) => { const el = reel.children[i]; return el ? el.offsetLeft - (reel.clientWidth - el.offsetWidth) / 2 : 0; };
   // положение каждой машины зависит только от прокрутки: в центре крупная, по краям меньше и темнее
   const paintTrack = () => {
@@ -1331,9 +1331,8 @@
     $('#mapFrame').src = `https://www.openstreetmap.org/export/embed.html?bbox=${m.lon - dx},${m.lat - dy},${m.lon + dx},${m.lat + dy}&layer=mapnik`;
   }
   if (CFG.gis) {
-    $('#heroRating').href = CFG.gis + '/tab/reviews';
-    $('#rating').href = CFG.gis + '/tab/reviews';
-    const id = (CFG.gis.match(/firm\/(\d+)/) || [])[1];
+    const id = (CFG.gis.match(/firm\/(\d+)/) || [])[1], revs = CFG.gis + (id ? '/tab/reviews' : '');
+    $('#heroRating').href = $('#rating').href = revs;
     $('#gisRoute').href = id && m.lat ? `https://2gis.kz/astana/directions/points/%7C${m.lon}%2C${m.lat}%3B${id}` : CFG.gis;
   }
 
