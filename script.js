@@ -89,7 +89,7 @@
   ['wheel', 'touchstart', 'keydown'].forEach((ev) => window.addEventListener(ev, () => cancelAnimationFrame(scrollAnim), { passive: true }));
   const goTo = (id) => {
     const el = id === 'top' ? null : document.getElementById(id);
-    const y = el ? el.getBoundingClientRect().top + window.scrollY - header.offsetHeight + 1 : 0;
+    const y = el ? el.getBoundingClientRect().top + window.scrollY - header.offsetHeight + 1 - (id === 'calc' ? 18 : 0) : 0;
     smoothScrollTo(Math.max(0, y));
   };
   document.addEventListener('click', (e) => {
@@ -275,7 +275,7 @@
   /* ---------- Каталог ---------- */
   const carsEl = $('#cars');
   const moreBtn = $('#more');
-  const PAGE = 8;
+  const PAGE = matchMedia('(max-width: 640px)').matches ? 4 : 8; // на телефоне сначала 4 машины
   let fBody = 'all', fMax = Infinity, sortBy = 'new', shown = PAGE, fBrand = 'all', query = '', favOnly = false;
   // список сравнения (до 3 машин) тоже хранится в браузере
   let cmp = [];
@@ -1113,7 +1113,7 @@
     p.value = Math.min(+p.max, Math.max(+p.min, Math.round(modalCar.price / 10000) * 10000));
     closeModal();
     calc(true);
-    setTimeout(() => goTo('credit'), 120);
+    setTimeout(() => goTo('calc'), 120);
   });
 
   /* ---------- Калькулятор ---------- */

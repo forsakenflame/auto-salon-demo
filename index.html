@@ -51,7 +51,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,800&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -120,8 +120,7 @@
       </a>
       <nav class="nav" id="nav" aria-label="Разделы" data-i18n-aria="navAria">
         <a href="#catalog" data-i18n="navCatalog">Каталог</a>
-        <a href="#approve" data-i18n="navApprove">Одобрение</a>
-        <a href="#credit" data-i18n="navCredit">Кредит</a>
+        <a href="#approve" data-i18n="navCredit">Кредит</a>
         <a href="#sell" data-i18n="navSell">Продать авто</a>
         <a href="#contacts" data-i18n="navContacts">Контакты</a>
       </nav>
@@ -164,7 +163,7 @@
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 class="sec-title" id="catTitle" data-i18n="catTitle">Машины в наличии</h2>
-          <p class="sec-lead" data-i18n="catLead">Новые машины и&nbsp;с&nbsp;пробегом&nbsp;— все проверены и&nbsp;юридически чистые. Платёж в&nbsp;месяц посчитан без первоначального взноса.</p>
+          <p class="sec-lead" data-i18n="catLead">Новые и&nbsp;с&nbsp;пробегом. Платёж в&nbsp;месяц посчитан без первоначального взноса.</p>
         </div>
         <div class="finder reveal">
           <div class="show" id="show">
@@ -258,17 +257,12 @@
       </div>
     </section>
 
-    <!-- ========== Одобрение: одна заявка — много банков ========== -->
+    <!-- ========== Кредит: одна заявка — много банков + калькулятор (26.12.2026 объединены) ========== -->
     <section class="section approve" id="approve" aria-labelledby="apTitle">
       <div class="wrap approve__grid">
         <div class="approve__text reveal">
           <h2 class="sec-title" id="apTitle" data-i18n-html="apTitle">Отказали в&nbsp;банке? <em>Отправим заявку в&nbsp;другие</em></h2>
           <p class="sec-lead" data-i18n="apLead">Испорченная кредитная история&nbsp;— ещё не&nbsp;приговор. Если сейчас нет просрочек, подаём одну заявку сразу во&nbsp;все банки-партнёры и&nbsp;выбираем лучший ответ.</p>
-          <ul class="ticks">
-            <li data-i18n="ap1">Вы&nbsp;заполняете анкету один раз&nbsp;— не&nbsp;нужно ездить по&nbsp;банкам</li>
-            <li data-i18n="ap2">Показываем все ответы банков и&nbsp;честно говорим, нужен ли взнос</li>
-            <li data-i18n="ap3">Поможем подобрать машину под одобренную сумму</li>
-          </ul>
           <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="approve" data-i18n="apCta">Проверить шансы в WhatsApp</a>
           <p class="approve__note" data-i18n="apNote">Решение о&nbsp;кредите и&nbsp;первоначальном взносе всегда принимает банк&nbsp;— мы&nbsp;помогаем получить лучший из&nbsp;ответов.</p>
         </div>
@@ -284,22 +278,10 @@
           <p class="fan__sum"><b>1</b> <span data-i18n="fanSum1">заявка</span> → <b data-i18n="fanMany">много</b> <span data-i18n="fanSum2">банков</span></p>
         </div>
       </div>
-    </section>
-
-
-    <!-- ========== Кредит ========== -->
-    <section class="section credit" id="credit" aria-labelledby="credTitle">
-      <div class="wrap credit__grid">
-        <div class="credit__text reveal">
-          <h2 class="sec-title" id="credTitle" data-i18n-html="credTitle">Посчитайте платёж <em>до визита</em></h2>
-          <p class="sec-lead" data-i18n="credLead">Выберите цену машины, взнос и&nbsp;срок. Взнос можно поставить на&nbsp;ноль&nbsp;— кредит без первоначального взноса возможен, если его одобрит банк.</p>
-          <ul class="ticks">
-            <li data-i18n="credT1">Одна заявка&nbsp;— сразу в&nbsp;несколько банков-партнёров</li>
-            <li data-i18n="credT2">Одобрение и&nbsp;оформление&nbsp;— за&nbsp;один день</li>
-            <li data-i18n="credT3">Платите картой, наличными, через банк или по&nbsp;QR</li>
-          </ul>
-        </div>
-        <form class="calc reveal" id="calc" onsubmit="return false">
+      <div class="wrap">
+        <form class="calc calc--wide" id="calc" onsubmit="return false" aria-labelledby="credTitle">
+          <h3 class="calc__title" id="credTitle" data-i18n="credTitle">Посчитайте платёж до&nbsp;визита</h3>
+          <div class="calc__in">
           <div class="calc__row">
             <label for="cPrice" data-i18n="cPrice">Цена авто</label>
             <output id="cPriceOut"></output>
@@ -314,85 +296,27 @@
             <span class="calc__label" id="cTermLabel" data-i18n="cTerm">Срок</span>
             <div class="terms" id="terms" role="radiogroup" aria-labelledby="cTermLabel"></div>
           </div>
+          </div>
+          <div class="calc__out">
           <div class="calc__result">
             <span data-i18n="cMonthly">Платёж в месяц</span>
             <strong id="cMonthly">—</strong>
             <small id="cNote"></small>
           </div>
           <a class="btn btn--accent btn--wide wa-link" href="#" target="_blank" rel="noopener" data-wa="credit" data-i18n="cSend">Отправить расчёт менеджеру</a>
+          </div>
         </form>
+        <p class="perk reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-6-9-16-11-16-4s10 5 16 4c6 1 16 3 16-4s-10-5-16 4Z"/><circle cx="24" cy="22" r="3"/><path d="M22 24.5 16 40l4-2 2 4 2.5-16.5M26 24.5 32 40l-4-2-2 4"/></svg><span data-i18n-html="perk"><b>Ключи&nbsp;— с&nbsp;красным бантом.</b> Перед покупкой&nbsp;— тест-драйв, подарки&nbsp;— по&nbsp;текущей акции, уточняйте у&nbsp;менеджера.</span></p>
       </div>
     </section>
 
-    <!-- ========== Как проходит покупка ========== -->
-    <section class="section gifts" id="gifts" aria-labelledby="giftsTitle">
-      <div class="wrap">
-        <h2 class="sec-title reveal" id="giftsTitle" data-i18n-html="giftsTitle">Ключи&nbsp;— <em>с красным бантом</em></h2>
-        <p class="sec-lead reveal" data-i18n="giftsLead">Как проходит покупка в&nbsp;Demo&nbsp;Auto:</p>
-        <ul class="gifts__list">
-          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="4"/><path d="M8.5 21c5 1.5 10 2 15.5 2s10.5-.5 15.5-2M22 27.5l-5.5 11M26 27.5l5.5 11"/></svg></span><h3 data-i18n="g1">Тест-драйв</h3><p data-i18n="g1t">Сначала прокатитесь, потом решайте. Покажем и&nbsp;расскажем всё о&nbsp;машине.</p></li>
-          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4M19 6h10M24 6v4"/></svg></span><h3 data-i18n="g2">За один день</h3><p data-i18n="g2t">Оформляете машину и&nbsp;уезжаете на&nbsp;ней в&nbsp;тот же день.</p></li>
-          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="19" width="32" height="8" rx="2"/><path d="M11 27v13h26V27M24 19v21M24 19c-3-6-11-8-11-3s8 3 11 3c3 0 11 2 11-3s-8-3-11 3"/></svg></span><h3 data-i18n="g3">Подарки и&nbsp;бонусы</h3><p data-i18n="g3t">К&nbsp;машине&nbsp;— подарки и&nbsp;бонусы от&nbsp;салона.</p></li>
-          <li class="gift reveal"><span class="gift__ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 22c-6-9-16-11-16-4s10 5 16 4c6 1 16 3 16-4s-10-5-16 4Z"/><circle cx="24" cy="22" r="3"/><path d="M22 24.5 16 40l4-2 2 4 2.5-16.5M26 24.5 32 40l-4-2-2 4"/></svg></span><h3 data-i18n="g4">Красный бант</h3><p data-i18n="g4t">Машину вручаем с&nbsp;большим красным бантом&nbsp;— для фото на&nbsp;память.</p></li>
-        </ul>
-        <p class="gifts__note reveal" data-i18n="giftsNote">Набор подарков и&nbsp;бонусов зависит от&nbsp;машины и&nbsp;текущей акции&nbsp;— уточняйте у&nbsp;менеджера.</p>
-      </div>
-    </section>
-
-    <!-- ========== Почему мы ========== -->
-    <section class="section why" aria-labelledby="whyTitle">
-      <div class="wrap">
-        <h2 class="sec-title reveal" id="whyTitle" data-i18n="whyTitle">Почему выбирают Demo&nbsp;Auto</h2>
-        <ol class="why__list">
-          <li class="why__item reveal">
-            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M12 30l4-9c1-2 2-3 5-3h6c3 0 4 1 5 3l4 9M10 30v6h5v-3h18v3h5v-6"/></svg>
-            <h3 data-i18n="why1">Любые марки</h3>
-            <p data-i18n="why1t">Changan, Chery, Haval, Geely, Jetour, Zeekr, Toyota, Hyundai, Kia и&nbsp;другие&nbsp;— новые и&nbsp;с&nbsp;пробегом. Нет нужной&nbsp;— подберём под ваш бюджет.</p>
-          </li>
-          <li class="why__item reveal">
-            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/></svg>
-            <h3 data-i18n="why2">Оформление за день</h3>
-            <p data-i18n="why2t">Кредит и&nbsp;документы&nbsp;— в&nbsp;день обращения. Не&nbsp;нужно приезжать несколько раз.</p>
-          </li>
-          <li class="why__item reveal">
-            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7 10 12v10c0 9 6 16 14 19 8-3 14-10 14-19V12Z"/><path d="m18 24 4.5 4.5L31 20"/></svg>
-            <h3 data-i18n="why3">Юридически чистые</h3>
-            <p data-i18n="why3t">Машины с&nbsp;пробегом проверяем до&nbsp;продажи: залоги, аресты, ограничения. Юридическую чистоту гарантируем.</p>
-          </li>
-          <li class="why__item reveal">
-            <svg class="why__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="8"/><path d="M20 33V16h6a5 5 0 0 1 0 10h-6"/></svg>
-            <h3 data-i18n="why4">Удобно приехать</h3>
-            <p data-i18n="why4t">Рядом есть парковка&nbsp;— приезжайте на&nbsp;своей машине, оценим её&nbsp;для trade-in.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-
-    <!-- ========== Отзывы: только рейтинг и кнопка в 2ГИС. Тексты отзывов убраны по просьбе пользователя 23.12.2026, не возвращать ========== -->
-    <section class="section revs" id="reviews" aria-labelledby="revsTitle">
-      <div class="wrap">
-        <div class="gis reveal">
-          <div class="gis__score">
-            <b class="gis__num">5,0</b>
-            <span class="gis__stars" style="--p:100%"><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg><span><svg viewBox="0 0 120 24" aria-hidden="true"><g transform="translate(0 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(24 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(48 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(72 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g><g transform="translate(96 0)"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></g></svg></span></span>
-            <span class="gis__k" data-i18n="ratingT">Рейтинг в 2ГИС · пример</span>
-          </div>
-          <div class="gis__body">
-            <h2 class="sec-title" id="revsTitle" data-i18n-html="revsTitle">Были у нас? <em>Расскажите, как прошло</em></h2>
-            <p class="sec-lead" data-i18n="revsLead">Ваш отзыв поможет тем, кто сейчас выбирает машину. Там же, в 2ГИС, можно почитать, что пишут другие.</p>
-            <a class="btn btn--accent gis__btn" id="rating" href="https://2gis.kz/astana" target="_blank" rel="noopener"><span data-i18n="revsAll">Оставить отзыв в 2ГИС</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- ========== Продать авто ========== -->
     <section class="section sell" id="sell" aria-labelledby="sellTitle">
       <div class="wrap">
         <div class="sec-head reveal">
           <h2 class="sec-title" id="sellTitle" data-i18n-html="sellTitle">Не&nbsp;получается продать авто? <em>Продадим за&nbsp;вас</em></h2>
-          <p class="sec-lead" data-i18n="sellLead">Комиссионная продажа: ставим машину в&nbsp;салон, снимаем обзор и&nbsp;публикуем в&nbsp;нашем Instagram. Не&nbsp;хотите ждать&nbsp;— выкупим по&nbsp;рыночной цене или зачтём в&nbsp;новую по&nbsp;trade-in.</p>
+          <p class="sec-lead" data-i18n="sellLead">Поставим в&nbsp;салон и&nbsp;найдём покупателя. Не&nbsp;хотите ждать&nbsp;— выкупим сразу или зачтём в&nbsp;новую.</p>
         </div>
         <div class="pass sell__car"><div class="c3" data-move="pass" data-car='{"body": "suv", "color": "#2b4270", "accent": "#e42b38", "plate": "DEMO AUTO", "seats": "#d8cdbd", "yaw": 0.5, "exposure": 1.3, "mirror": 0.4, "roof": "#0b0c12", "light": "#35bdff"}' aria-hidden="true"><img src="img/car2.webp?v=5" width="1400" height="700" alt="" loading="lazy"></div></div>
         <div class="road" id="road">
@@ -401,10 +325,10 @@
             <svg class="road__car" id="roadCar" viewBox="0 0 64 28"><path d="M4 19c0-3 1-4 4-4.5L18 13c3-3.5 6-6 10-6h14c4 0 6 3 8.5 6.5L58 15c2 .5 3 1.5 3 3.5V22H4Z" fill="var(--accent)"/><circle cx="16" cy="22" r="4.5" fill="#0c0f13" stroke="var(--accent)" stroke-width="2"/><circle cx="48" cy="22" r="4.5" fill="#0c0f13" stroke="var(--accent)" stroke-width="2"/></svg>
           </div>
           <ol class="road__steps">
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s1">Заявка</h3><p data-i18n="s1t">Пишете в WhatsApp или оставляете заявку ниже.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s2">Осмотр и цена</h3><p data-i18n="s2t">Проверяем машину и&nbsp;документы, вместе решаем, за&nbsp;сколько продавать.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s3">Реклама и&nbsp;показ</h3><p data-i18n="s3t">Публикуем обзор в&nbsp;Instagram и&nbsp;показываем в&nbsp;салоне. Покупателю поможем с&nbsp;кредитом.</p></li>
-            <li class="step"><span class="step__dot"></span><h3 data-i18n="s4">Деньги вам</h3><p data-i18n="s4t">Оформляем сделку и&nbsp;переводим деньги на&nbsp;ваш счёт.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s1">Заявка</h3><p data-i18n="s1t">В&nbsp;WhatsApp или в&nbsp;форме ниже.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s2">Осмотр и цена</h3><p data-i18n="s2t">Проверяем машину, цену решаем вместе.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s3">Реклама и&nbsp;показ</h3><p data-i18n="s3t">Обзор в&nbsp;Instagram и&nbsp;место в&nbsp;салоне.</p></li>
+            <li class="step"><span class="step__dot"></span><h3 data-i18n="s4">Деньги вам</h3><p data-i18n="s4t">Оформляем сделку, переводим на&nbsp;счёт.</p></li>
           </ol>
         </div>
 
@@ -438,7 +362,7 @@
           </div>
           <button class="btn btn--accent btn--wide" type="submit" data-i18n="sellSend">Отправить в WhatsApp</button>
           <p class="form__ok" role="status" data-i18n="formOk" hidden>Готово! Открыли WhatsApp с вашей заявкой — осталось нажать «Отправить».</p>
-          <p class="form__note" data-i18n="sellNote">Условия и&nbsp;комиссию менеджер называет до&nbsp;того, как машина встанет в&nbsp;салон. Срок продажи зависит от&nbsp;машины и&nbsp;цены.</p>
+          <p class="form__note" data-i18n="sellNote">Условия и&nbsp;комиссию называем до&nbsp;того, как машина встанет в&nbsp;салон. Срок зависит от&nbsp;машины и&nbsp;цены.</p>
         </form>
       </div>
     </section>
@@ -457,6 +381,8 @@
             <a class="btn btn--accent wa-link" href="#" target="_blank" rel="noopener" data-wa="general" data-i18n="ctaWa">Написать в WhatsApp</a>
             <a class="btn btn--ghost" id="gisRoute" href="#" target="_blank" rel="noopener" data-i18n="route">Маршрут в 2ГИС</a>
           </div>
+          <!-- только рейтинг и ссылка в 2ГИС; тексты отзывов не возвращать -->
+          <p class="rate"><span class="rate__n">5,0 <span class="rate__st" aria-hidden="true">★★★★★</span></span> <span data-i18n="heroRating">Рейтинг в 2ГИС · пример</span> <a id="rating" href="https://2gis.kz/astana" target="_blank" rel="noopener" data-i18n="revsAll">Оставить отзыв</a></p>
           <a class="insta" href="https://www.instagram.com/" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
             Instagram
@@ -549,8 +475,8 @@
     <button type="button" class="lb__x" id="lbX" aria-label="Закрыть" data-i18n-aria="close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <script src="data.js?v=3" defer></script>
-  <script src="i18n.js?v=7" defer></script>
-  <script src="script.js?v=8" defer></script>
+  <script src="i18n.js?v=8" defer></script>
+  <script src="script.js?v=9" defer></script>
   <script type="module" src="car.js?v=11"></script>
 </body>
 </html>
