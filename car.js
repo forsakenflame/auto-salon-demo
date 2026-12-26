@@ -6,7 +6,7 @@
      pass  — для блоков ниже: въезжает справа, постоит посередине и уезжает влево, всё — от прокрутки. */
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), inOut = (t) => t * t * (3 - 2 * t), outCubic = (t) => 1 - (1 - t) ** 3;
-let lib; const load = () => lib || (lib = import('./car3d.js?v=5'));
+let lib; const load = () => lib || (lib = import('./car3d.js?v=6'));
 const top0 = (e) => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
 const left0 = (e) => { let x = 0; for (; e; e = e.offsetParent) x += e.offsetLeft; return x; };
 
@@ -89,9 +89,9 @@ function run(box) {
         if (c3) { c3.steer(clamp((ang(-0.6) - ang(2.6)) / 3.2 * 2.85, 0, 0.4)); c3.ride({ x: p.x, z: p.z, h: way.h, view, pad: 0.14 }, sus.d, sus.r, s < 0.3 ? 0.4 : s < 0.6 ? 0.7 : 1); }
         const beam = c3 ? clamp((-u - 7) / 32) : 0;   // на запасной картинке машина стоит боком — там сияние не к месту
         if (beam > 0) for (const [k, side] of [['l', -1], ['r', 1]]) { // где на экране сейчас каждая фара: точка на кузове → поворот машины → перспектива
-          const fx = -2.17, fz = 0.66 * side, a = Math.cos(soft), b = Math.sin(soft), m = p.z / (p.z - (fz * a - fx * b));
+          const fx = -2.2, fz = 0.72 * side, a = Math.cos(soft), b = Math.sin(soft), m = p.z / (p.z - (fz * a - fx * b));
           box.style.setProperty(`--${k}x`, (((p.x + fx * a + fz * b) * m - p.x) * G.px).toFixed(1) + 'px');
-          box.style.setProperty(`--${k}y`, (((way.h - 0.655) * m - way.h) * G.px).toFixed(1) + 'px');
+          box.style.setProperty(`--${k}y`, (((way.h - 0.71) * m - way.h) * G.px).toFixed(1) + 'px');
         }
         box.style.setProperty('--ls', (0.22 + 0.78 * beam).toFixed(3)); box.style.setProperty('--beam', beam.toFixed(3)); box.style.opacity = clamp((1 - e) * 8).toFixed(3);
       } else {
