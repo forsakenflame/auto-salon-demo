@@ -75,8 +75,10 @@ em { font-style: normal; color: var(--accent-text); }
 /* ---------- Шапка ---------- */
 .header {
   position: fixed; inset: 0 0 auto; z-index: 50; height: var(--head-h);
-  transition: background-color .3s var(--ease), box-shadow .3s var(--ease);
+  transition: background-color .3s var(--ease), box-shadow .3s var(--ease), transform .35s var(--ease);
 }
+.header.is-away { transform: translateY(calc(-100% - 2px)); }
+@media (prefers-reduced-motion: reduce) { .header { transition: none; } }
 .header.is-solid { background: rgba(10, 11, 18, .94); box-shadow: 0 1px 0 var(--line); }
 .header__in { height: 100%; width: min(1280px, 100% - 2 * var(--pad)); margin-inline: auto; display: flex; align-items: center; gap: 24px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; flex: none; }
@@ -493,7 +495,8 @@ input[type=range]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .insta { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; min-height: 44px; color: var(--ink-soft); text-decoration: none; text-underline-offset: 4px; }
 @media (hover: hover) { .insta:hover { color: var(--ink); text-decoration: underline; } }
 .map { position: relative; aspect-ratio: 4 / 3; border-radius: calc(var(--r) + 6px); overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
-.map iframe { position: absolute; top: -40px; left: -56px; width: calc(100% + 112px); height: calc(100% + 80px); border: 0; pointer-events: none; filter: invert(.92) hue-rotate(185deg) saturate(.6) brightness(.9) contrast(.95); }
+.map__tiles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; filter: invert(.92) hue-rotate(185deg) saturate(.6) brightness(.9) contrast(.95); }
+.map__tiles img { position: absolute; width: 256px; height: 256px; max-width: none; }
 .map__pin { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(228, 43, 56, .25); }
 .map__pin::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent); animation: ping 2.4s var(--ease) infinite; }
 @keyframes ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }

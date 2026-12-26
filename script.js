@@ -62,7 +62,17 @@
   const header = $('#header');
   const nav = $('#nav');
   const burger = $('#burger');
-  const onScrollHeader = () => header.classList.toggle('is-solid', window.scrollY > 10);
+  // На телефоне и планшете шапка прячется, когда листают вниз, и возвращается, когда листают вверх
+  const touchy = matchMedia('(max-width: 980px), (hover: none) and (pointer: coarse)');
+  let headY = 0;
+  const onScrollHeader = () => {
+    const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight)); // без «резинки» iPhone
+    header.classList.toggle('is-solid', y > 10);
+    if (!touchy.matches || y < 80 || nav.classList.contains('is-open')) { header.classList.remove('is-away'); headY = y; return; }
+    if (Math.abs(y - headY) < 8) return;
+    header.classList.toggle('is-away', y > headY); headY = y;
+  };
+  header.addEventListener('focusin', () => header.classList.remove('is-away'));
   const setMenu = (open) => {
     nav.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -1327,8 +1337,26 @@
   /* ---------- Карта и ссылки 2ГИС ---------- */
   const m = CFG.map || {};
   if (m.lat && m.lon) {
-    const dx = 0.006, dy = 0.0032;
-    $('#mapFrame').src = `https://www.openstreetmap.org/export/embed.html?bbox=${m.lon - dx},${m.lat - dy},${m.lon + dx},${m.lat + dy}&layer=mapnik`;
+    // Карта — обычные картинки, а не вставленная страница: та на iPhone забирала свайп себе, и сайт под пальцем не листался
+    const box = $('#mapFrame'), Z = 16, n = 2 ** Z, r = m.lat * Math.PI / 180;
+    const tx = (m.lon + 180) / 360 * n, ty = (1 - Math.asinh(Math.tan(r)) / Math.PI) / 2 * n, have = new Set();
+    const tiles = () => {
+      const w = box.clientWidth / 512, h = box.clientHeight / 512;
+      if (!w || !h) return;
+      for (let x = Math.floor(tx - w); x <= Math.floor(tx + w); x++) for (let y = Math.floor(ty - h); y <= Math.floor(ty + h); y++) {
+        const id = `${x}/${y}`;
+        if (have.has(id)) continue;
+        have.add(id);
+        const im = new Image(256, 256);
+        im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+        im.style.left = `calc(50% + ${Math.round((x - tx) * 256)}px)`; im.style.top = `calc(50% + ${Math.round((y - ty) * 256)}px)`;
+        im.onerror = () => im.remove();
+        im.src = `https://tile.openstreetmap.org/${Z}/${id}.png`;
+        box.append(im);
+      }
+    };
+    tiles();
+    if ('ResizeObserver' in window) new ResizeObserver(tiles).observe(box);
   }
   if (CFG.gis) {
     const id = (CFG.gis.match(/firm\/(\d+)/) || [])[1], revs = CFG.gis + (id ? '/tab/reviews' : '');
